@@ -6,7 +6,8 @@
 |---|---|
 | Does it have a positive, analytic density? | Yes for every nondegenerate limit in the model below, even with discrete splits. The density and all derivatives decay exponentially. |
 | Is it unimodal? | Binary examples have arbitrarily many strict local maxima, even with a positive smooth split density. [Allowing unary splits](geometric-peaks.md) gives infinitely many in one fixed law. |
-| Is it log-concave for symmetric Dirichlet splits? | [No for every integer binary parameter at least 13](beta-matrix.md) and [every real binary parameter at least 35](beta-range.md). The threshold and general unimodality question for beta splits remain open here. |
+| Is it log-concave for symmetric Dirichlet splits? | [No above a local transition near 12.009495398726](beta-transition.md) in the binary case. The global threshold is open. At [parameter 2](beta2.md) the highest point is unique and log-concavity holds on a large interval. |
+| Is the far left tail log-concave? | [Yes for all Dirichlet splits with positive parameters](beta-left-curvature.md), uniformly on compact parameter sets. |
 | Is skewness always positive? | A two-point mixture of binary split shapes gives negative third moment. |
 | Is the left tail doubly exponential? | [Yes, with a rate determined by the mean and maximum possible split entropy](split-tails.md). All Dirichlet splits with positive parameters admit a common periodic correction for the left tail and density. Constancy is a separate question for each law. |
 | Must high derivatives have extra sign changes? | Yes, with unbounded excess when a split never puts the whole mass on one child, by the tail bound and Paper 2. |

@@ -69,6 +69,10 @@ The entries below summarize proposed results. The [full index](notes/README.md) 
 * **Finite arrays.** Where does relative approximation break down for [tail probabilities](notes/rare-tails.md) and for [single lattice masses](notes/deviations.md)?
 * **Algorithm variants.** What are the sharp rates for moderate numbers of pivots, and how far does the [multiway entropy bound](notes/equal-keys.md#a-bounded-family-of-multiway-schemes) extend beyond its stated family?
 
+## Beyond uniform pivots
+
+For symmetric beta splits, a [computer-assisted proof](notes/beta-transition.md) locates a local loss of log-concavity near parameter 12.009495398726 and proves failure for every larger parameter. Whether this is the first failure anywhere in the density remains open. At [parameter 2](notes/beta2.md), strict log-concavity holds on an interval containing all but about $`4.013\times10^{-25}`$ of the probability. See the [split-tree research index](notes/README.md#split-tree-path-lengths) for the other families and tail results.
+
 ## Second adversarial audit
 
 The [eight reports](audit/README.md) cover twelve original notes and an auxiliary lemma. Their findings include a corrected [smoothing hypothesis](audit/transport.md) and a [reversed comparison of two input models](audit/equal-keys.md). The eight subsequent notes are identified in the [research index](notes/README.md). The earlier reports do not certify these extensions.

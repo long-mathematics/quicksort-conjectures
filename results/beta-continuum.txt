@@ -1,0 +1,6 @@
+[17, 35]  degree 17  nodes 225  sign intervals 2
+[16, 17]  degree 24  nodes 75  sign intervals 1
+[14, 16]  degree 40  nodes 142  sign intervals 1
+[13, 14]  degree 70  nodes 195  sign intervals 1
+[12.75, 13]  degree 90  nodes 176  sign intervals 1
+Every interval has a strict negative log-concavity test value.

@@ -49,8 +49,10 @@ Ordinary Quicksort is the uniform binary member of this family. These notes dist
 * [Density and shape](split-shape.md) gives an analytic density argument for every nondegenerate split-tree limit, examples with arbitrarily many modes and a negative-skewness example.
 * [Counting peaks and testing log-concavity](peak-criteria.md) gives necessary and sufficient criteria in terms of moments computed from the split law.
 * [Geometric strings of unary steps](geometric-peaks.md) yield a family with one peak near one end of its parameter range and infinitely many peaks near the other. The density is never log-concave.
-* [Concentrated beta splits](beta-shape.md) gives the large-parameter limit and first counterexample. The [polynomial test](beta-matrix.md) and [range certificate](beta-range.md) exclude log-concavity for every integer parameter at least 13 and every real parameter at least 35.
-* [Entropy and tails](split-tails.md) gives the left and right double-logarithmic rates and a periodic correction on the left for Dirichlet splits.
+* [A local threshold for beta splits](beta-transition.md) lies between 12.0094953987257 and 12.0094953987259. Every larger parameter fails global log-concavity. The matching global lower bound is open.
+* [The Beta(2,2) split](beta2.md) has a unique global maximum and strict log-concavity on a certified interval. Whether the same curvature sign holds on the entire line is open.
+* [Concentrated beta splits](beta-shape.md) gives the large-parameter limit and first counterexample. The [polynomial test](beta-matrix.md), [continuum certificate](beta-continuum.md) and [large-parameter argument](beta-range.md) together exclude log-concavity for all real parameters at least 12.75 without Fourier inversion.
+* [Entropy and tails](split-tails.md) gives the two double-logarithmic rates. The [left-tail analysis](beta-left-curvature.md) proves eventual strict log-concavity and multiplicative asymptotics for every positive Dirichlet parameter vector.
 
 ## Symbol comparisons
 
