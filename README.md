@@ -10,8 +10,8 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 
 | Manuscript (PDF) | Hexagon ID | Received (UTC) | Status on 8 Dec 2026 |
 |---|---|---|---|
-| [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) | `2612.00776` | 8 Dec 2026, 06:34 | Awaiting moderator review |
-| [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) | `2612.00777` | 8 Dec 2026, 06:39 | Awaiting moderator review |
+| [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) | [2612.00776v1](https://hexagonmath.org/2612.00776v1) | 8 Dec 2026, 06:34 | Published 8 Dec 2026 |
+| [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) | [2612.00777v1](https://hexagonmath.org/2612.00777v1) | 8 Dec 2026, 06:39 | Published 8 Dec 2026 |
 | [Sharp Kolmogorov and Wasserstein Rates for Quicksort](output/pdf/quicksort-convergence-rates.pdf) | `2612.00784` | 8 Dec 2026, 07:11 | Awaiting moderator review |
 
 <!-- After each confirmed Hexagon submission, update this table and papers/README.md from the receipt. Link the identifier to the public record once available. Keep private receipt URLs out of the repository. -->
