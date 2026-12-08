@@ -253,6 +253,16 @@ def gaussian_bands(polys, u0, u1):
         "42",
     ]
 
+    # Each triple is (far endpoint, near endpoint, left-shifted
+    # comparison point), expressed in Z coordinates. See rank-window.md.
+    bands = [
+        ("29", "28", "28.05", "4.5e-10", "1.4e-9", ".004"),
+        ("-5.29", "-5.2", "-5.24", "1.7e-10", "1.2e-9", ".3"),
+        ("36", "35", "35.05", "9e-13", "4.5e-12", ".003"),
+        ("-5.6", "-5.54", "-5.55", "9e-13", "4.5e-12", ".003"),
+    ]
+    points += ["-5.7", "41.95"] + [x for band in bands for x in band[:3]]
+
     def evaluate(x):
         c = round(float(x))
         p, err = polys[c - centers.start]
@@ -278,6 +288,24 @@ def gaussian_bands(polys, u0, u1):
         assert r["23"] - r["25"] > A(".009")
         assert r["25"] < A("-.75")
         assert f["22"] > A("1e-7") and f["26"] > A("5e-9")
+        # Use X=-Z, but index the point values by the original Z coordinate.
+        assert f["-5.7"] < A("4e-12") and f["41.95"] < A("1e-14")
+        for far, near, width, lower, upper, gain in bands:
+            # Bounds for the two tail probabilities and the integrated
+            # negative second derivative of the translated CDF in the note.
+            a = A(far)
+            if a > 0:
+                mass_lo = f[far] * (1 - (a - 42).exp())
+                mass_hi = A("8e-14") + f[near] / (-r[near])
+                gap = (r[width] - r[far]) * A("-.05").exp()
+                assert r[near] < 0
+            else:
+                mass_lo = f[far] * (1 - (-23 * (a + A("5.75"))).exp()) / 23
+                mass_hi = A("8e-14") + f[near] / r[near]
+                gap = r[width] - r[near]
+                assert r[near] > 0
+            assert mass_lo > A(lower) and mass_hi < A(upper) and gap > A(gain)
+    print("Rank comparison bands verified on 64 parameter intervals.")
     print("Gaussian comparison band bounds verified on 64 parameter intervals.")
 
 

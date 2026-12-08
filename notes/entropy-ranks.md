@@ -2,6 +2,8 @@
 
 **Research note · 8 December 2026.** Proposed proof awaiting independent review. The test below uses only comparisons of leaf entropies. It gives a sequence converging to the first failure parameter without assuming a single transition. Computing the probabilities can be very expensive.
 
+The [explicit bounds](rank-window.md) verify the count inequalities on a range of sizes. [Deletion](rank-deletion.md) gives a nested version, [conditioning](rank-conditioning.md) explains cancellation at the threshold, and the [parameter argument](parameter-count.md) bounds the convergence rate if the first failure parameter is positive.
+
 ## The experiment
 
 Start with mass one. At each vertex split the mass in proportions $`U,1-U`$ using independent $`U\sim\operatorname{Beta}(a,a)`$. At depth $`d`$ let
