@@ -2,6 +2,8 @@
 
 The [shape proof verifier](papers/shape/REPRODUCE.txt) runs separately with FLINT, GMP and python-flint. Use the command `bash papers/shape/verify/run.sh` from the repository root.
 
+The [beta-split counterexample](notes/beta-shape.md) uses only Python and `python-flint==0.9.0`. Run `python3 scripts/check_beta_shape.py` and compare with the [recorded output](results/beta-shape.txt). This standalone check does not require the full shape verifier.
+
 From the repository root, use Python 3.10 or later with assertions enabled. The basic suite needs only the Python standard library, a POSIX shell and diff.
 
 ```sh

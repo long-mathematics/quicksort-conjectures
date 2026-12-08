@@ -25,6 +25,21 @@ On 8 December 2026 the arXiv all-fields query above still listed 147 records, wi
 * **Symbol costs.** [Neininger](https://arxiv.org/pdf/1207.4556#page=3) studies the key-comparison residual. The [fair-bit calculation](../notes/symbol-progress.md) accounts for repeated comparisons at nested prefix levels and the additional error from a random sample size.
 * **Algorithm conventions.** The [new pivot note](../notes/pivot-progress.md) specifies a schedule for the adaptive question in [Knudsen–Stöckel, §6](https://arxiv.org/pdf/1502.05729#page=11) and fixes both sorting routines in the model of [Holmgren et al., v2](https://arxiv.org/pdf/2503.22334v2). The [sorting](../notes/noise-progress.md) and [selection](../notes/noise-find.md) arguments separate the different extensions proposed in [Fouz et al., conclusion](https://arxiv.org/pdf/0904.3898#page=21).
 
+## Split-tree path-length limits
+
+**8 December 2026.** We checked the primary papers below and searched combinations of split trees, path length, smoothing transforms, median-of-sample Quicksort, beta splits, large sample size, analytic density, characteristic function decay, skewness, unimodality, log-concavity and double-exponential tails. The search covered indexed papers and author copies. It does not rule out earlier results in the wider literature on recursive distributions.
+
+| Source | What it supplies |
+|---|---|
+| [Broutin and Holmgren (2012), eqs. (2), (5) and Theorem 2.1](https://arxiv.org/pdf/1102.2541#page=5) | Path-length limit and entropy toll. A vertex atom requires care when interpreting finiteness of exponential moments. See the [direct argument](../notes/split-shape.md#exponential-moments). |
+| [Leckey, Theorem 4.11](https://arxiv.org/pdf/1604.05787#page=16) and [Zacharovas, Theorem 1](https://arxiv.org/pdf/1605.04018) | Schwartz density under a power bound near vertices for split trees, and exponential Fourier decay for ordinary Quicksort, respectively. |
+| [Alsmeyer and Dyszewski, Theorems 3.4 and 4.1](https://arxiv.org/pdf/1510.06451#page=8) | The domain of exponential moments and, under the endpoint conditions, right-tail asymptotics. The right-tail coefficient for Dirichlet splits in our note is a direct application. |
+| [Bobkov and Madiman, Corollary 3.2](https://arxiv.org/pdf/1012.5457#page=8) | Log-concavity of normalized nonnegative moments, applied after restriction to the positive half-line. |
+| [Fill and Hung, Lemma 2.1](https://arxiv.org/pdf/1808.00643#page=4) | The half-line derivative interpolation bound used in the tail argument. |
+| [Long, Paper 1](https://hexagonmath.org/pdf/2612.00776v1) and [Paper 2, Section 3](https://hexagonmath.org/pdf/2612.00777v1) | The binary periodic-tail proof and the criterion for bounded excess of derivative sign changes. These are our earlier AI-assisted papers. |
+
+We did not locate a general unimodality or log-concavity theorem for the beta family in the sources checked. The [new arguments](../notes/split-shape.md) include an explicit negative answer for log-concavity. Unimodality for every symmetric beta split remains open in this project.
+
 ## Recent papers that affect interpretation
 
 | Date or version | What was checked | Effect on the register |
