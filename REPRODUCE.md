@@ -31,3 +31,17 @@ OPENBLAS_NUM_THREADS=1 python3 code/shape.py
 The [floating-point output](results/shape.txt) is for comparison only. It also evaluates the exact finite-size probability-generating recurrence in floating point, at frequency one in the normalization of [the rates note](notes/rates.md). The proposed scaled error moves toward the predicted complex value slowly. The finite-size evidence cannot certify an asymptotic constant.
 
 For the suite plus the optional experiment, run `./check.sh --numeric`. Last-place differences in the numerical experiment can depend on the numerical libraries. None of these checks constitutes formal verification of a whole proof.
+
+## Optional live GitHub math check
+
+The [browser check](scripts/check_github_math.py) compares this checkout with the public pages on the main branch. Run it after pushing, from a checkout matching that branch. It requires network access, Python Playwright and Chromium. Use a virtual environment if desired.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/check_github_math.py
+```
+
+To use an installed Chrome instead of downloading Chromium, set the environment variable `CHROME_BIN` to its executable path. The script reads every tracked Markdown file and checks the number, order and LaTeX of the rendered MathML elements after normalizing whitespace. It also checks for error messages and unparsed dollar signs. It depends on GitHub's current HTML structure. It cannot judge mathematical correctness or detect every visual layout issue.
+
+Use GitHub's backtick-protected inline syntax and fenced math blocks. Keep spaces around less-than signs before letters in displays. The original website silently changed some norms to absolute values and some thin spaces to commas. It also rejected the operator-name macro. The live check catches changes that a local LaTeX syntax check can miss.
