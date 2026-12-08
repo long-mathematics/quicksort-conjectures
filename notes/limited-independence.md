@@ -123,3 +123,5 @@ s_{t+1}\le s_t-\tfrac13\mathbb E m_t^2\le s_t-s_t^2/(3n^2),
 because $`S_t\le n m_t`$. Taking reciprocals gives $`s_t\le 3n^2/(t+3)`$. Over each block of steps $`t=j,\ldots,\min(2j-1,k-1)`$ the expected sum of sizes is at most $`\sqrt{3j s_j}=O(n)`$ by Cauchy–Schwarz and telescoping. Sum over powers of two and include the root. The entire remainder costs at most $`S_k/2`$ comparisons even with worst possible pivots. This gives the claimed estimate, which is optimal in order for $`k\ge n/\log n`$.
 
 It does not decide the case of constant $`k`$ or a prescribed depth-first schedule. In particular, the chain proof uses an empty rank interval in the **global** priority order. A time-indexed random fraction has no fixed global rank before its subarray is known.
+
+The [adaptive follow-up](pivot-progress.md) proves a proposed pairwise threshold for largest-first on monotone inputs and constructs bad laws at every fixed independence level for a stable depth-first schedule consuming draws on singletons. The traversal and input restrictions are essential to the respective arguments.

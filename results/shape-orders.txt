@@ -1,0 +1,28 @@
+step 0.0125, nodes 96, cutoff 65, iterations 55
+Sampled sign changes on [-2, 4] at step 0.01, orders 1 to 8: 1 2 3 4 5 6 7 10
+x and estimated eighth derivative
+-2.00  6030.64
+-1.70 -81660.9
+-1.40  225057
+-1.09 -199972
+-0.75  89042.3
+-0.30 -27143
+ 0.20  3909.55
+ 0.56 -140.83
+ 0.90  297.17
+ 1.50 -43.9317
+ 3.50  0.268589
+step 0.00625, nodes 150, cutoff 65, iterations 55
+Sampled sign changes on [-2, 4] at step 0.01, orders 1 to 8: 1 2 3 4 5 6 7 10
+x and estimated eighth derivative
+-2.00  6030.64
+-1.70 -81660.9
+-1.40  225057
+-1.09 -199972
+-0.75  89042.3
+-0.30 -27143
+ 0.20  3909.55
+ 0.56 -140.83
+ 0.90  297.17
+ 1.50 -43.9317
+ 3.50  0.268589

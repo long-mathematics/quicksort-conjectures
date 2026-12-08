@@ -75,6 +75,6 @@ In particular, in a subproblem wholly inside a band, the median of the two endpo
 
 This grows faster than $`n\log n`$. The construction is the two-arm arrangement used for an adverse pivot order, with the additional feature that the same arrangement survives in many separated bands.
 
-## Remaining question
+## Subsequent results
 
-A natural further question is which additional shape assumptions on the noise density suffice for the classic Quicksort bound, for example log-concavity. All the constructions here use disconnected supports. See the [audit](../audit/adaptive.md) for the source check and finite tests.
+The [sorting follow-up](noise-progress.md) proposes the classic bound under unimodality and gives the sharp order for unrestricted densities with the [matching median-of-three construction](noise-median-lower.md). The [selection follow-up](noise-find.md) treats the worst rank and explains how the median question differs even for connected supports. See the [audit](../audit/adaptive.md) for the source check and finite tests.

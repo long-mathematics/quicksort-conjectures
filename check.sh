@@ -3,6 +3,7 @@
 set -eu
 cd "$(dirname "$0")"
 unset PYTHONOPTIMIZE
+export PYTHONDONTWRITEBYTECODE=1
 python3 -c 'assert __debug__'
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
@@ -25,6 +26,11 @@ check code/symbol_integral_check.py symbol-integral-check
 check code/variant_checks.py variant-checks
 check code/adaptive_noise_audit.py adaptive-noise-audit
 check scripts/check_bands.py bands
+check scripts/check_signs.py signs
+check code/pivot_progress_check.py pivot-progress
+check code/noise_domination.py noise-domination
+check code/symbol_residual_check.py symbol-residual
 if [ "${1-}" = "--numeric" ]; then
     OPENBLAS_NUM_THREADS=1 python3 code/shape.py
+    OPENBLAS_NUM_THREADS=1 python3 code/shape_orders.py
 fi

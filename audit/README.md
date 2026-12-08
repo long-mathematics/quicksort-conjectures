@@ -1,5 +1,7 @@
 # Second adversarial proof audit
 
+This audit records the results at the baselines below. The [subsequent research drafts](../README.md#further-results-on-the-open-questions) extend several of them, including the identification of a specific 64-pivot implementation.
+
 ## Remaining eight notes
 
 **8 December 2026** · [Baseline c262c06](https://github.com/long-mathematics/quicksort-conjectures/tree/c262c06) · [Reproduction instructions](../REPRODUCE.md)

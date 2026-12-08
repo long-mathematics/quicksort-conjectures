@@ -58,7 +58,7 @@ D^k\sup_{s\ge x}|L^{(k)}(s)|\ge |\Delta_D^k L(x)| \ge L(x)/2
 
 for large $`x`$. This completes the proof.
 
-**Boundary of the result.** It leaves open whether the bounded term converges to a constant, as predicted by Knessl and Szpankowski, and does not supply pointwise signs or pointwise lower bounds for higher derivatives. The distinction between the tail supremum and the value at $`x`$ matters.
+**Boundary of the result.** It leaves open whether the bounded term converges to a constant, as predicted by Knessl and Szpankowski, and does not supply pointwise signs or pointwise lower bounds for higher derivatives. The later [stopped-tree argument](left-derivatives.md) addresses the pointwise question.
 
 ## 2. Infinite divisibility
 
@@ -118,4 +118,4 @@ The [diagnostic](../code/shape.py) iterates the characteristic-function fixed po
 
 Neither conclusion is certified between samples or outside the grid. A direct attempt to bootstrap log-concavity stalls at the random split. For each fixed split, convolution and scaling preserve log-concavity, but the resulting densities have different shifts and scales. On mixing, the log-curvature is the posterior mean of the component log-curvatures **plus** the posterior variance of the component scores. This follows by differentiating the log of the mixture twice. To prove the desired sign one needs to control that nonnegative variance. Even the right-tail derivative equivalents cancel at leading order in $`f''/f-(f'/f)^2`$.
 
-For a further analytical step on the other side, see [the left-tail refinement](left-refinement.md). Its periodic correction could be constant. Deciding this and controlling pointwise left derivatives remain distinct problems.
+For a further analytical step on the other side, see [the left-tail refinement](left-refinement.md). Its periodic correction could be constant. The [pointwise derivative proof](left-derivatives.md) does not assume constancy. The [sign-change note](sign-changes.md) proposes $`s_{11}\ge13`$ and diverging excess, with numerical evidence of an earlier exception.

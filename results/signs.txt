@@ -1,0 +1,3 @@
+Derivative 11, moments through order 90, polynomial degree 44.
+Integer bounds on square test: [-67275493, -67275492].
+The eleventh derivative has at least thirteen sign changes.

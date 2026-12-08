@@ -101,3 +101,5 @@ Consequently $`T(x)/h(x)=O_A(1+\ln n)`$ throughout the polynomial range. Use (2)
 ```
 
 at lattice points. This is a statement about every fixed polynomial probability level. It gives no uniform estimate over the entire support or at superpolynomially rare levels.
+
+The [martingale argument](rare-tails.md) extends the tail comparison beyond the polynomial range. A relative local limit theorem there is still missing.

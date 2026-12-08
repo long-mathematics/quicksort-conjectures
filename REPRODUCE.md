@@ -6,7 +6,7 @@ From the repository root, use Python 3.10 or later with assertions enabled. The 
 ./check.sh
 ```
 
-The script creates a temporary directory, runs the fourteen programs below and compares their output with the saved text files. It does not fetch data or change the checkout.
+The script creates a temporary directory, runs the eighteen programs below and compares their output with the saved text files. It does not fetch data or change the checkout.
 
 | Program | Scope of the check |
 |---|---|
@@ -24,6 +24,10 @@ The script creates a temporary directory, runs the fourteen programs below and c
 | [Base sorters and finite tails](code/variant_checks.py) | Two exact methods for the first two leaf-count moments, four size-63 base costs and discrete extrapolation tests. [Output](results/variant-checks.txt) |
 | [Adaptive and noise checks](code/adaptive_noise_audit.py) | Exact small-tree coupling and comparison witnesses under bounded-density noise. [Output](results/adaptive-noise-audit.txt) |
 | [Noise bands](scripts/check_bands.py) | Dynamic programming over every permitted split with zero, one or two exposed sides through size 512, for ten rank bounds. [Output](results/bands.txt) |
+| [Derivative signs](scripts/check_signs.py) | An exact interval test through moment 90 for a degree-44 polynomial. The proof connecting the negative interval to sign changes is in the [note](notes/sign-changes.md). [Output](results/signs.txt) |
+| [Pivot rules](code/pivot_progress_check.py) | Exhaustive small path and marginal checks, root bounds, coefficient estimates and beta identities for the specified sorter. [Output](results/pivot-progress.txt) |
+| [Noise comparison](code/noise_domination.py) | Sorting and selection inequalities for all permutations and target ranks through size eight. [Output](results/noise-domination.txt) |
+| [Symbol residual](code/symbol_residual_check.py) | Frozen-tree identities, record distributions and independence of two restricted depths on seven points. [Output](results/symbol-residual.txt) |
 
 ## Optional comparison of cumulant recurrences
 
@@ -38,7 +42,7 @@ print("Both recurrences agree through order 40.")
 PY
 ```
 
-## Optional numerical experiment
+## Optional numerical experiments
 
 With NumPy and SciPy installed, run the following command. The recorded run used NumPy 2.3.5 and SciPy 1.16.3.
 
@@ -48,7 +52,9 @@ OPENBLAS_NUM_THREADS=1 python3 code/shape.py
 
 The [floating-point output](results/shape.txt) is for comparison only. It also evaluates the exact finite-size probability-generating recurrence in floating point, at frequency one in the normalization of [the rates note](notes/rates.md). The proposed scaled error moves toward the predicted complex value slowly. The finite-size evidence cannot certify an asymptotic constant.
 
-For the suite plus the optional experiment, run `./check.sh --numeric`. Last-place differences in the numerical experiment can depend on the numerical libraries. None of these checks constitutes formal verification of a whole proof.
+The [derivative experiment](code/shape_orders.py) runs the same Fourier iteration at two resolutions and counts sampled sign changes for orders one through eight. Its [saved values](results/shape-orders.txt) have no interval error bounds.
+
+For the suite plus both optional experiments, run `./check.sh --numeric`. Last-place differences in the numerical experiment can depend on the numerical libraries. None of these checks constitutes formal verification of a whole proof.
 
 ## Optional live GitHub math check
 

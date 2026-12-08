@@ -1,0 +1,246 @@
+# Worst-rank selection under arbitrary bounded densities
+
+**Proposed proofs, 8 December 2026.** For the stable first-pivot algorithm and the stable first-middle-last median-of-three algorithm, the general upper bound for Hoare's Find survives arbitrary i.i.d. noise with a density cap. This part of the [Fouz–Kufleitner–Manthey–Zeini Jahromi conjecture, §7](https://arxiv.org/pdf/0904.3898#page=21) behaves differently from [sorting and selection of the median](smoothed.md). The latter is a question about a smaller, rank-specific upper bound.
+
+**Median selection.** Sections 3–6 also give a proposed sharp bound for log-concave noise of cap $`\phi\le1/2`$. The worst expected comparison cost for either named rule is $`\Theta(n\log(1+\min\{n,1/(1-2\phi)\}))`$, taking the minimum to be $`n`$ at equality. Uniform noise gives the matching lower bound. Unimodality alone does not give a uniform linear bound at fixed cap below $`1/2`$.
+
+## 1. General result
+
+Fix $`n\ge2`$ and arbitrary $`s_i\in[0,1]`$. Let $`X_i=s_i+\xi_i`$ for independent noises of a common density $`f\le\phi`$ on the line. Write $`F_P(X,k)`$ for the number of partition comparisons to select rank $`k`$ under pivot rule $`P`$. Each strict sublist retains the original order. Write $`q=\min(1,\phi)`$. Then
+
+```math
+\mathbb E\max_{1\le k\le n}F_P(X,k)
+=O\left(n+nq\sqrt{n\phi}\right).
+\tag{1}
+```
+
+The constant is absolute. The maximum is **inside** the expectation. The result holds for every rule choosing a pivot value between the current first and last values, by the [deterministic comparison with two first-pivot runs](noise-progress.md#4-endpoint-domination-for-sorting-and-selection) and reversal of the shifts. The probabilistic proof below only has to treat the first pivot. It does not assume that the positions chosen along a search path remain independent after that path is revealed.
+
+For $`\phi\le n`$ this has the sharp worst-case order for both named algorithms, since $`q\asymp\phi/(1+\phi)`$ and uniform noise of width $`d=1/\phi`$ gives the [first-pivot lower bound, Theorem 2.1](https://arxiv.org/pdf/0904.3898#page=7) and [median-of-three lower bound, Theorem 5.1](https://arxiv.org/pdf/0904.3898#page=18). If $`\phi>n`$ take the quadratic ceiling and use the lower bound at cap $`n`$, an admissible density for the larger cap.
+
+## 2. Block estimate for the first pivot
+
+Charge the first pivot separately at cost at most $`n`$. For each power of two $`t < n`$ consider the **original positions** $`t+1,\ldots,\min(2t,n)`$. After the prefix of $`t`$ keys, take the $`t+1`$ intervals between consecutive sorted prefix values, including the two unbounded intervals. Call these gaps.
+
+A search path uses pivots in strictly increasing order of input position. If its first pivot after the prefix exists, the current list has no prefix key and is a contiguous interval of ranks containing the target. It is therefore contained in one gap. Every later subproblem on the path stays in this gap. In the block the pivots below the target have strictly increasing values and those above it have strictly decreasing values. There may also be one pivot equal to the target. These deterministic statements hold for every target simultaneously.
+
+Put $`L=\log(t+1)`$. We prove that with failure probability $`O((t+1)^{-4})`$, simultaneously for all gaps,
+
+* the gap contains $`O(n(q+L/t))`$ keys after the prefix,
+* every target's path in the gap uses $`O(\sqrt{t\phi}+L)`$ pivots in the block.
+
+**Empty raw intervals.** For a gap $`(a,b)`$ the interval $`D=(a,b-1)`$ contains no raw prefix value $`\xi_i`$. A raw value there would shift into the gap. Use the empty set when $`b-1\le a`$ and the natural convention at infinite endpoints. With the stated probability bound every such interval has raw probability mass $`O(L/t)`$. Indeed the probability integral transform sends the raw prefix to $`t`$ independent uniforms, and every empty interval has mass at most the largest uniform spacing, almost surely. For $`0\le u\le1`$ the probability that this spacing exceeds $`u`$ is at most $`(t+1)(1-u)^t`$, by the uniform simplex law of the spacings. Take $`u=8L/t`$ when this is below one. Flat parts of the raw CDF do not affect the bound.
+
+**Number of remaining keys.** Besides raw values in $`D`$, every later key in the gap must have shifted value in one of
+
+```math
+(a,a+1],\qquad [b-1,b).
+```
+
+Omit a strip at an infinite endpoint. This follows by considering raw values at most $`a`$ and at least $`b-1`$. Each strip has probability at most $`q`$ for each key, conditionally on the prefix. Thus the mean number in the gap after the prefix is at most $`n(2q+O(L/t))`$. The mean number with raw value in $`D`$ in the next block alone is $`O(L)`$. Both are sums of conditionally independent indicators. For a sum $`S`$ with mean $`\mu`$, $`\mathbb E e^S\le e^{(e-1)\mu}`$ gives $`\Pr(S>2\mu+8L)\le e^{-8L}`$. A union bound over gaps proves the first assertion and bounds the block's raw exceptions per gap by $`O(L)`$.
+
+**Monotone subsequences.** Condition only on the prefix, so each strip is fixed. For a prescribed set of $`j`$ block positions the probability of increasingly ordered shifted values in the strip is at most $`\phi^j/j!`$, by integrating the product density over the ordered simplex of a unit interval. Thus the probability that such an increasing subsequence exists is at most
+
+```math
+\binom tj\frac{\phi^j}{j!}
+\le \left(\frac{e^2 t\phi}{j^2}\right)^j.
+```
+
+The same holds for decreasing subsequences. For $`j=\lceil 10(\sqrt{t\phi}+L)\rceil`$ the event is impossible if $`j>t`$ and otherwise the bound is at most $`e^{-2j}`$. Union over all strips, orientations and gaps proves the second assertion by the two monotone sequences on any path, allowing all the raw exceptions and one terminal pivot.
+
+**Sum over blocks.** On a bad block use the deterministic bound $`nt`$. Hence its expected contribution to the maximum path cost, including both good and bad outcomes, is at most
+
+```math
+C n\left((q+L/t)(\sqrt{t\phi}+L)+t(t+1)^{-4}\right).
+```
+
+The maximum of a sum is at most the sum of maxima. Summing over dyadic $`t`$ gives, after division by $`n`$,
+
+```math
+O\big(1+q\sqrt{n\phi}+q\log^2(n+1)+\sqrt\phi\big),
+```
+
+since $`\sum L^2/t`$ and $`\sum L/\sqrt t`$ converge over these powers. Here $`\sqrt\phi\le1+q\sqrt{n\phi}`$. If $`n\phi\ge\log^4(n+1)`$ the logarithmic term is at most $`q\sqrt{n\phi}`$. Otherwise it is bounded by $`\log^6(n+1)/n=O(1)`$. This proves (1).
+
+## 3. A linear median bound for log-concave noise
+
+For each fixed $`\phi < 1/2`$ and every log-concave density bounded by $`\phi`$, we obtain
+
+```math
+\mathbb E F_P(X,\lceil n/2\rceil)=O_\phi(n)
+\tag{2}
+```
+
+for the same pivot rules. The constant is uniform over these densities and shifts. This treats the fixed-width linear regime of [Theorem 3.1](https://arxiv.org/pdf/0904.3898#page=9). The argument in this section alone does not give the sharp dependence on $`1-2\phi`$ as the cap approaches the boundary. Sections 5 and 6 address that regime.
+
+Let $`G,Q`$ be the raw CDF and quantile function. Choose $`\epsilon=(1/2-\phi)/2`$ and put
+
+```math
+I=[Q(1/2-\epsilon),\,1+Q(1/2+\epsilon)],\qquad
+J=[Q(1/2-\epsilon/2),\,1+Q(1/2+\epsilon/2)].
+```
+
+For $`x\in I`$ and $`s\in[0,1]`$, the cap gives $`\epsilon\le G(x-s)\le1-\epsilon`$. In this region the densities $`f(x-s)`$ are all within a factor $`R=1/\epsilon`$ of one another. To see this, for two such arguments $`v < w`$ use
+
+```math
+\frac{1-G(w)}{f(w)}\le\frac{1-G(v)}{f(v)},\qquad
+\frac{G(v)}{f(v)}\le\frac{G(w)}{f(w)}.
+```
+
+The first inequality follows by integrating the decreasing-in-$`v`$ ratio $`f(v+h)/f(v)`$ for $`h\ge0`$, by log-concavity. Use reflection for the second. The arguments are interior to the support, and these two inequalities bound the density ratio in both directions.
+
+The sample median lies in $`J`$ except with probability $`O(e^{-c_\phi n})`$. At its left endpoint every shifted CDF is at most $`1/2-\epsilon/2`$, and at its right endpoint each is at least $`1/2+\epsilon/2`$. Apply a bounded independent sum inequality. Each of the two intervals of $`I`$ outside $`J`$ has probability at least $`\epsilon/(2R)`$ under **every** shifted density, by comparison with shift zero on the left and shift one on the right. With failure probability $`O_\phi(e^{-c_\phi t})`$ both contain prefix keys. Then any gap containing the median lies inside $`I`$, unless the median is already a prefix key, in which case no later pivots are needed.
+
+On $`I`$ the raw mass of every interval empty of shifted prefix keys is $`O_\phi(L/t)`$ with failure probability $`O_\phi((t+1)^{-5})`$. For detail, partition $`I`$ into consecutive bins of raw mass $`8RL/t`$ and possibly one shorter final bin. Each full bin is hit by any given prefix observation with probability at least $`8L/t`$, by density comparison. Union over at most $`t`$ full bins, using independence. An interval missing every prefix key can intersect at most two partial bins and the possible remainder, unless some full bin was missed. The assertion is automatic if the prescribed mass exceeds one.
+
+Conditioning only on the prefix as before, every gap contained in $`I`$ now has probability $`O_\phi(L/t)`$ for each later key. Simultaneously for these gaps, the counts in the block and after the prefix are $`O_\phi(L)`$ and $`O_\phi(nL/t)`$, respectively, by the same exponential bound as in §2. Thus the cost in the block is $`O_\phi(nL^2/t)`$ except on events of probability $`O_\phi((t+1)^{-4})`$. These are unconditional failure estimates. In particular we never condition the future keys on the event locating the median. Summing the dyadic bounds with the same $`nt`$ fallback proves (2).
+
+## 4. What unimodality alone buys
+
+For any **one fixed unimodal** density with cap below $`1/2`$, (2) still holds with an implied constant allowed to depend on the density. Indeed all the arguments $`x-s`$ used on $`I`$ lie in a compact subinterval of the interior of its support. A unimodal density with a monotone representative on either side of a mode is bounded below there by a positive constant, up to null sets. This supplies a finite ratio $`R`$ in the same proof.
+
+Uniformity over the density is essential. At fixed cap $`1/4`$, take the nonincreasing density on its support given by
+
+```math
+f_n(x)=
+\begin{cases}
+1/4 & 0\le x\le 2,\\[3pt]
+n^{-3} & 2 < x\le2+n^3/2,\\[3pt]
+0 & \text{elsewhere}.
+\end{cases}
+```
+
+This has connected support and is unimodal. Use odd $`n\ge3`$ and the shifts in the [fixed two-interval counterexample](smoothed.md#a-fixed-density-for-the-related-median-selection-claim). Couple the lower versus upper labels with exactly the same probabilities, keep the same lower values, and replace each upper raw value $`5+2U`$ by $`2+n^3 U/2`$ using the same independent uniform $`U`$. Except with probability at most $`n^{-2}`$ all new upper raw values exceed 3, above every shifted lower value. The proof there only uses the separation of the two labels and the lower keys, not the relative order of the upper keys. Discarding this event of failure costs at most $`n^2 n^{-2}=1`$ in its comparison lower bound. Thus first-pivot **median** selection can still require $`\Omega(n^{3/2})`$ expected comparisons over the class of unimodal densities of fixed cap $`1/4`$.
+
+## 5. The critical cap for log-concave noise
+
+At $`\phi=1/2`$ the upper bound for median selection becomes
+
+```math
+\mathbb E F_P(X,\lceil n/2\rceil)=O(n\log n)
+\tag{3}
+```
+
+uniformly over log-concave densities and shifts, for the same rules. This order is attained for the first pivot by [uniform noise of width two, Theorem 3.1 and §3.4](https://arxiv.org/pdf/0904.3898#page=9). We again prove the bound for the first pivot. If $`\sup f\le 1/4`$, use §3 at cap $`1/4`$. Otherwise write $`m=Q(1/2)`$. We work with the continuous density on the interior of its support, choosing one-sided limits at finite support endpoints. All pointwise density bounds below can equivalently be read almost everywhere.
+
+### A central density bound
+
+The inequalities in §3 imply $`\sup f\le2f(m)`$, by using the upper tail ratio to the left of $`m`$ and the lower tail ratio to its right. Thus $`f(m)>1/8`$. We claim
+
+```math
+ f(x)\ge f(m)/e\ge c=1/(8e)
+ \quad\text{on }[m-1,m+1].
+\tag{4}
+```
+
+To prove the left half, put $`a=m-1`$. The support cannot start to the right of $`a`$, since the mass to the left of $`m`$ is $`1/2`$ and the density cap is $`1/2`$. If it starts at $`a`$, the density is $`1/2`$ throughout that unit interval. Otherwise $`a`$ is interior. Suppose $`f(a) < f(m)/e`$. A supporting line for the concave function $`\log f`$ at $`a`$ has slope $`\lambda>1`$ by the secant to $`m`$. Hence for all $`u`$,
+
+```math
+ f(a+u)\le\min(1/2,\,f(a)e^{\lambda u}).
+```
+
+Write $`b=\log(1/(2f(a)))>1`$. If $`b\ge\lambda`$, integrating the exponential up to $`u=1`$ bounds $`G(m)`$ by $`1/(2\lambda) < 1/2`$. If $`b < \lambda`$, integrate the minimum, switching at $`u=b/\lambda`$. This gives $`G(m)\le(1+(1-b)/\lambda)/2 < 1/2`$. Both are contradictions. Log-concavity between $`a`$ and $`m`$, and then reflection, prove (4).
+
+### A short interval around the median
+
+Choose $`h\in[m,m+1]`$ such that $`n^{-1}\sum_i G(h-s_i)=1/2`$, which exists by continuity and the two endpoint inequalities. Let
+
+```math
+ \delta=D\sqrt{\log(n)/n},\qquad T=\lceil K n\delta\rceil,
+```
+
+for sufficiently large absolute constants $`K,D`$. Take $`n`$ sufficiently large that $`\delta < 1/8`$ and $`T < n`$. Call an index good if its shifted density is at least $`c`$ throughout $`[h-2\delta,h+2\delta]`$.
+
+There are at most $`2n\delta/c`$ indices that are not good. If $`h`$ is at least $`2\delta`$ from both ends of $`[m,m+1]`$, all indices are good by (4). If $`h < m+2\delta`$, then
+
+```math
+ c\,n^{-1}\sum_i s_i
+ \le n^{-1}\sum_i\big(G(h)-G(h-s_i)\big)
+ =G(h)-1/2\le\delta.
+```
+
+Here (4) applies throughout every integration interval. Thus at most $`2n\delta/c`$ shifts exceed $`1/2`$, and all others are good by (4). The case $`h>m+1-2\delta`$ is the reflection, replacing each shift by $`1-s_i`$.
+
+Choose $`K\ge4/c`$. At least half the first $`T`$ positions and at least half of all positions are good. The following events hold together with failure probability $`O(n^{-4})`$ for large enough $`D`$.
+
+* The sample median lies in $`[h-\delta,h+\delta]`$. At its endpoints the mean empirical CDF differs from $`1/2`$ in the required directions by at least $`c\delta/2`$, so Hoeffding's inequality applies.
+* There is a prefix key in each of $`[h-2\delta,h-\delta]`$ and $`[h+\delta,h+2\delta]`$. A given interval is missed with probability at most $`\exp(-c\delta T/2)`$.
+* The entire interval $`[h-2\delta,h+2\delta]`$ contains $`O(n\delta)`$ keys. Use the density cap and the exponential bound from §2.
+
+As a result any search for the sample median continuing beyond the prefix has at most $`O(n\delta)`$ active keys left by the gap property. Even quadratic remaining work is $`O(n\log n)`$.
+
+### Early pivots
+
+Within the first $`T`$ positions, the expected number of keys in $`[h-\delta,h+\delta]`$ is at most $`T\delta=O(\log n)`$. On the event locating the median, each pivot below this interval is a record among all values below the fixed threshold $`y=h-\delta`$, scanning in input order. Indeed any earlier key between it and $`y`$ would still be in its current rank interval and would have been taken first. Likewise every pivot above the interval is a decreasing record above $`h+\delta`$.
+
+Here is a bound of $`O(\log n)`$ for the expected total of these records, without conditioning on the median. For the lower ones put
+
+```math
+ v_i=y-s_i,\qquad \lambda_i(z)=f(v_i-z),\qquad
+ A_i(z)=\int_0^z\lambda_i(u)\,du,\qquad z>0 .
+```
+
+Then $`\lambda_i(z)\le 2e A_i(z)/z`$. In fact if $`v_i\le m`$, the segment $`[v_i-z,v_i]`$ lies between $`v_i-z`$ and $`m`$, so log-concavity and $`f(m)\ge\sup f/2`$ bound the density throughout it below by $`f(v_i-z)/2`$. If $`v_i>m`$, use $`v_i\le m+1`$ and (4) at $`v_i`$ instead, giving the factor $`1/(2e)`$. Both arguments are trivial if $`f(v_i-z)=0`$.
+
+By independence the expected number of lower records is
+
+```math
+ \int_0^\infty\sum_{i=1}^T
+ \lambda_i(z)\prod_{j < i}(1-A_j(z))\,dz.
+```
+
+On $`[1/n,n]`$ the integrand is at most $`2e/z`$ since $`\sum_i A_i\prod_{j < i}(1-A_j)\le1`$ by telescoping. Below $`1/n`$ the bound $`T/2`$ suffices. Above $`n`$ bound the contribution by $`T G(m+1-n)=O(1)`$, since the lower tail ratio in §3 gives $`f(v)/G(v)\ge 2f(m)`$ for $`v\le m`$ in the support, hence $`G(m-r)\le e^{-2f(m)r}/2`$ for $`r\ge0`$. Reflecting the variables gives the upper record estimate as well, because $`h+\delta\ge m`$.
+
+In all, the expected prefix cost on the good event is at most $`n`$ times $`O(\log n)`$, and the failed event costs at most $`n^2`$ times its probability. Together with the quadratic bound after the prefix this proves (3).
+
+## 6. Sharp dependence as the width approaches two
+
+In fact §§3 and 5 yield a uniform crossover law. For $`0 < \phi\le1/2`$ put $`\eta=1-2\phi`$ and $`A=\min(n,1/\eta)`$ with $`1/0=+\infty`$. For **every** stable rule choosing a pivot between the two current endpoint values, the worst expected number of partition comparisons for median selection, over shifts and common log-concave noise densities bounded by $`\phi`$, is
+
+```math
+\Theta\big(n\log(1+A)\big).
+\tag{5}
+```
+
+The constants are absolute. Uniform noise of width $`d=1/\phi`$ suffices for the lower bound. Thus (5) also gives the sharp dependence for that particular noise law, with $`1/\eta=d/(d-2)`$ for $`d>2`$. The [published upper bound, Lemma 3.4](https://arxiv.org/pdf/0904.3898#page=11) gives a linear estimate when the width stays bounded away from two. Here the width is allowed to approach two at any rate, including equality.
+
+### Upper bound
+
+As before it is enough to prove this for the first pivot. If $`\eta=0`$ use §5. When $`\eta`$ is bounded below by an absolute positive constant use §3 at the corresponding fixed cap. If $`\sup f\le1/4`$ use §3 at cap $`1/4`$. Thus take $`\eta>0`$ sufficiently small and $`\sup f>1/4`$. For $`n\le\eta^{-6}`$ the bound (3) suffices since $`\log n\le6\log(1+A)`$. Suppose henceforth $`n>\eta^{-6}`$.
+
+Apply (4) after multiplying the raw variable by $`2\phi`$. Its new density cap is $`1/2`$, and its supremum still exceeds $`1/4`$. Scaling the ratio in (4) back gives $`f\ge f(m)/e\ge c`$ on $`[m-1/(2\phi),m+1/(2\phi)]`$. Since $`1/(2\phi)\ge1+\eta`$, every shifted density is at least $`c`$ throughout $`[h-\eta,h+\eta]`$, for the same population median $`h`$ as in §5.
+
+Let $`T`$ be the least power of two at least $`\eta^{-2}`$ and take $`\delta=D\sqrt{\log(n)/n}`$ as in §5. We have $`T < 2\eta^{-2} < n`$, $`\delta\le\eta/4`$ and $`T\delta=O(1)`$, using $`n>\eta^{-6}`$ and the decrease of $`(\log n)/n`$. The sample median differs from $`h`$ by at most $`\delta`$ except with probability $`O(n^{-4})`$. In the first $`T`$ positions the expected number in this short interval is $`O(T\delta)`$. The record argument at the end of §5 bounds the expected number of possible outside pivots on the median event by $`O(1+\log T)`$, using $`1/T,T`$ instead of $`1/n,n`$ as the two integration cutoffs. Charge $`n`$ per pivot. The failed median event costs at most $`n^2`$ times its probability over the whole algorithm.
+
+For each subsequent doubling block with $`t\ge T`$, except with probability $`2e^{-c\eta t/2}`$ both shoulders $`[h-\eta,h-\eta/2]`$ and $`[h+\eta/2,h+\eta]`$ contain a prefix key. Thus any active gap for the median lies in the interval of common lower density. Simultaneously every prefix gap contained in this interval has length $`O(\log(t+1)/t)`$ with failure probability $`O((t+1)^{-5})`$. Indeed use bins of length $`8\log(t+1)/(ct)`$, with one possible shorter bin. The chance any given full bin is missed is at most $`(t+1)^{-8}`$, as in §3. The density cap and the conditional count bounds of §2 then bound the cost by $`O(n\log^2(t+1)/t)`$ except with another failure probability $`O((t+1)^{-5})`$.
+
+Use the $`nt`$ fallback on these block failures. Their extra expected cost summed over the blocks is $`O(n)`$, since even summing over **all** integers $`t\ge T`$ gives
+
+```math
+\sum_{t\ge T} t e^{-c\eta t/2}
+\le e^{-c\eta T/4}\sum_{t\ge1}t e^{-c\eta t/4}
+=O\big(e^{-c/(4\eta)}\eta^{-2}\big)=O(1).
+```
+
+The ordinary block costs are summable over powers of two. Together with $`1+\log T=O(\log(1+A))`$ this proves the upper bound in (5).
+
+### Lower bound for every endpoint rule
+
+Use uniform raw noise of width $`d=1/\phi`$. Put
+
+```math
+ t=\left\lfloor\frac{\min(\sqrt n,1/\eta)}{20}\right\rfloor,
+ \qquad y=d\left(\frac12+\frac4{\sqrt n}\right).
+```
+
+It suffices to treat $`t`$ above a fixed large absolute constant. Otherwise $`A`$ is bounded by an absolute constant and the first partition suffices. For large $`t`$, $`\log t\asymp\log(1+A)`$ since $`\min(\sqrt n,1/\eta)\ge\sqrt A`$.
+
+Give the first and last $`t`$ positions shift one and all others shift zero. Call the two end segments the arms, each read from its outer end inward. Consider the event on which all arm keys exceed $`y`$ and at least $`\lceil n/2\rceil`$ interior keys are below $`y`$. The two requirements are independent. Each arm key fails with probability $`\eta/2+4/\sqrt n`$, and $`2t(\eta/2+4/\sqrt n)\le 9/20`$. The mean number of interior keys below $`y`$ is $`(n-2t)(1/2+4/\sqrt n)\ge n/2+3\sqrt n`$ for large $`n`$, giving the second requirement with probability bounded away from zero by Chebyshev's inequality. Hence the joint event has probability bounded below by an absolute constant.
+
+Condition on this event. The two arms are still independent lists of i.i.d. uniforms on $`(y,d+1)`$. Rescale these values to $`(0,1)`$. As long as both arms have surviving keys, the pivot lies above $`y`$, the median stays in the child of smaller values, and every interior key below $`y`$ remains. Each partition therefore costs at least $`\lceil n/2\rceil`$ comparisons. In each arm, survival is exactly the condition of falling below the current upper cutoff, initially 1 in rescaled units.
+
+The fastest possible decrease of the cutoff is obtained by taking the **smaller** endpoint at each step. Indeed the first value of an arm below a cutoff is nondecreasing in the cutoff whenever defined. Taking the minimum over arms retains that monotonicity. Inductively, as long as both arms survive for the greedy rule, they survive for every allowed rule and the latter's cutoff is at least the greedy cutoff. This comparison is pathwise and permits the rule to use information from the whole list.
+
+Extend each arm independently by infinitely many uniforms. For the greedy process on these infinite arms, the ratios of successive cutoffs are independent copies of $`V=\min(U_1,U_2)`$ for two independent standard uniforms. At a step both exposed values are discarded, since the smaller is chosen. The unread parts of the arms are fresh independent sequences. The first value in each below the new cutoff is uniform below it, independently between arms and after rescaling independently of the past. This proves the ratio assertion by induction.
+
+Since $`\mathbb E[-\log V]=3/2`$ by integration, for $`k=\lfloor(\log t)/10\rfloor`$ the infinite-arm cutoff after $`k`$ steps is at least $`t^{-1/2}`$ with probability at least $`7/10`$, by Markov's inequality. Also with failure probability at most $`2e^{-\sqrt t}`$ each finite arm contains a value below $`t^{-1/2}`$. On their intersection the finite greedy process agrees with the infinite one through those steps, because both finite arms have eligible values at every preceding cutoff. All allowed rules consequently pay $`\Omega(n\log t)`$ on an event of probability bounded away from zero. This proves (5).

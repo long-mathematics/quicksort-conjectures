@@ -4,6 +4,7 @@ All intervals are outward enclosures. No floating-point operations are used.
 See audit/limit-law.md for the two coefficient identities and error bounds.
 """
 from fractions import Fraction as Q
+from functools import lru_cache
 from math import comb, factorial
 
 # Coefficients in ascending order, found by a numerical moment-matrix search.
@@ -49,14 +50,21 @@ def parts(order):
     return [Q(0)] + [factorial(i-1)*c[i] for i in range(1, order+1)]
 
 
-def cumulant_interval(k, rational):
-    """Enclose SCALE times kappa_k, k >= 2, by integers."""
-    weight = total = 0
-    for j in range(TERMS, 0, -1):
-        weight += comb(TERMS, j)
-        total += ((-1)**(j-1) * weight) // j**k
-    factor = Q((-2)**k * factorial(k-1), 2**TERMS) / (1 - Q(1, 2**(k-1)))
-    ends = [SCALE * (rational - v * factor) for v in (total, total + TERMS + 1)]
+@lru_cache(None)
+def binomial_tails(terms):
+    tail = 0
+    result = []
+    for j in range(terms, 0, -1):
+        tail += comb(terms, j)
+        result.append((j, (-1)**(j-1) * tail))
+    return tuple(result)
+
+
+def cumulant_interval(k, rational, scale=SCALE, terms=TERMS):
+    """Enclose scale times kappa_k, k >= 2, by integers."""
+    total = sum(weight // j**k for j, weight in binomial_tails(terms))
+    factor = Q((-2)**k * factorial(k-1), 2**terms) / (1 - Q(1, 2**(k-1)))
+    ends = [scale * (rational - v * factor) for v in (total, total + terms + 1)]
     return min(ends) // 1, -((-max(ends)) // 1)
 
 

@@ -229,6 +229,6 @@ The [independent integral check](../code/symbol_integral_check.py) tests the uns
 
 ## Further questions
 
-- Which regularity conditions bridge the gap between the power hypothesis and the [endpoint counterexample](endpoint.md)?
+- The [iterated-logarithm test](symbol-progress.md) narrows the gap to the [endpoint counterexample](endpoint.md). Is there a characterization for individual sources?
 - For independent fair bits, is there a useful closed form for $`V`$? The explicit series gives certified arithmetic bounds conditional on the derivation, without a closed-form simplification.
-- What are the sharp fluctuation scale and limiting law of the fixed-size residual $`(S_n-\mathbb E S_n)/n-Y`$ under the same coupling? The analogous key-comparison estimates do not by themselves account for dependence across prefix levels.
+- What are the sharp fluctuation scale and limiting law of the fixed-size residual $`(S_n-\mathbb E S_n)/n-Y`$ under the same coupling? The [fair-bit residual proof](symbol-progress.md) proposes a Gaussian limit and compares it with the Poisson model.

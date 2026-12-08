@@ -1,0 +1,6 @@
+5040 permutations, 40320 frozen-tree identities
+query  7/64: full record law matches, variance = 22451/3600
+query 13/64: full record law matches, variance = 815/144
+query 30/64: full record law matches, variance = 4301/900
+query 41/64: full record law matches, variance = 6551/3600
+Queries 13/64 and 41/64 have independent depths after removing level zero.

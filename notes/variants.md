@@ -1,6 +1,6 @@
 # Optimal multi-pivot Quicksort and the effect of small lists
 
-**Research draft, 7 December 2026.** The argument below addresses the conjectures in [Holmgren, Ischebeck, Krenn, Lesny and Neininger, v2, 30 April 2026](https://arxiv.org/pdf/2503.22334v2), abbreviated HIKLN. The [second audit](../audit/variants.md) strengthens the counterexample and records its scope. It is existential over a short list of ordinary sorting routines. It does not identify the exact rate for a specified implementation.
+**Research draft, 7 December 2026.** The argument below addresses the conjectures in [Holmgren, Ischebeck, Krenn, Lesny and Neininger, v2, 30 April 2026](https://arxiv.org/pdf/2503.22334v2), abbreviated HIKLN. The [second audit](../audit/variants.md) strengthens the counterexample and records its scope. The proof here is existential over a short list of ordinary sorting routines. A [subsequent calculation](pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions) gives a specific example using selection sort throughout. It does not identify the exact rate for a specified implementation.
 
 ## What is known and what is asked?
 
