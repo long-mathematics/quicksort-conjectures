@@ -9,6 +9,8 @@ Let $`Y_a=\mu_a X_a`$ be the centered binary beta-split limit in entropy units a
 ```
 The factor 48 converts the integral to the scale of $`-Y_a`$ by the chain rule. This is the [limit of the total downward variation of the ranks](entropy-ranks.md#how-much-does-the-rank-sequence-decrease), also the monotone limit of the [deletion statistics](rank-deletion.md). Global log-concavity is equivalent to $`A=0`$.
 
+The [full split response](split-response.md) gives two necessary alternatives for an earlier singularity and a geometric bound for truncating the sum over generations.
+
 ## The first singularity in either direction
 
 **Theorem.** On $`0<a<\infty`$, $`A`$ is continuously differentiable and locally semiconvex. The set $`S`$ of parameters at which it has no smooth neighborhood is locally finite. Let $`[l,r]\cap(0,\infty)`$ be the component of $`\{A=0\}`$ containing 1. Then

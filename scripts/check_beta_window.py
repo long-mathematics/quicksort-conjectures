@@ -143,7 +143,7 @@ def verify(data, *, polynomials_only=False):
                 + A("1e-42") * 29 ** (k + 1) / fac(k)
             )
         err = []
-        for j in range(3):
+        for j in range(5 if polynomials_only else 3):
             u = sum(e[k] * fac(k) / fac(k - j) / 2 ** (k - j) for k in range(j, J + 1))
             err.append(
                 A(
