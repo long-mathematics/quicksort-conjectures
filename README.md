@@ -73,7 +73,7 @@ The entries below summarize proposed results. The [full index](notes/README.md) 
 
 For symmetric beta splits we obtain [global strict log-concavity on an open interval around parameter 1](notes/beta-right-curvature.md). At [parameter 2](notes/beta2.md), strict log-concavity holds on an interval containing all but about $`4.013\times10^{-25}`$ of the probability.
 
-A [local transition](notes/beta-transition.md) near 12.009495398726 rules out global log-concavity for every larger parameter. From 12 through this transition a [certified window](notes/beta-window.md) covers all but less than $`8\times10^{-14}`$ of the mass. Whether log-concavity holds everywhere up to the transition is open. The [Gaussian test](notes/gaussian-criterion.md) and [uniform tail bounds](notes/README.md#split-tree-path-lengths) give two ways to approach the remaining problem.
+A [local transition](notes/beta-transition.md) near 12.009495398726 rules out global log-concavity for every larger parameter. From 12 through this transition a [certified window](notes/beta-window.md) covers all but less than $`8\times10^{-14}`$ of the mass. Whether log-concavity holds everywhere up to the transition is open. In the same parameter range, the [Gaussian test](notes/gaussian-criterion.md) now [excludes contacts](notes/gaussian-window.md) on $`[-5.2,31]`$ in the scale $`48\mu X_a`$ for every positive smoothing variance. The [uniform tail bounds](notes/README.md#split-tree-path-lengths) give no explicit cutoff yet.
 
 ## Second adversarial audit
 

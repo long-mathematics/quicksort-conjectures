@@ -2,3 +2,4 @@ Fourier tails [5.92862e-22 +/- 3.48e-29] [1.81266e-20 +/- 1.13e-26] [5.76964e-19
 Sign boxes outside the contact window 20644
 Probability outside [-5.75, 42] [7e-14 +/- 5.73e-15]
 All signs are strictly negative outside the contact window in the tested range.
+Gaussian comparison band bounds verified on 64 parameter intervals.

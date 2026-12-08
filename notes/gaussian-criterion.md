@@ -2,6 +2,8 @@
 
 **Research note · 8 December 2026.** This is an alternative to the [polynomial characterization](beta-matrix.md#a-one-variable-criterion). It applies in particular to every symmetric beta split. The equations below involve expectations of bounded functions of the limit variable. They require no choice of polynomial degree and no differentiation of its density.
 
+Subsequent results give a [centered test with variance below one](gaussian-tilts.md), [uniform exclusion on a spatial interval near the transition](gaussian-window.md), and [score restrictions near parameter zero](gaussian-endpoint.md). A [counterexample for the split operator](gaussian-split-obstruction.md) explains why conditional log-concavity alone leaves a gap.
+
 ## The test
 
 Let $`X`$ have a positive smooth density $`f`$ with $`f,f',f''`$ bounded and exponentially decreasing at both ends. For $`s>0`$ and $`y\in\mathbb R`$ put

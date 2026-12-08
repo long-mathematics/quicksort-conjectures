@@ -232,6 +232,54 @@ def verify(data):
         "All signs are strictly negative outside the contact window in the tested range."
     )
 
+    gaussian_bands(polys, u0, u1)
+
+
+def gaussian_bands(polys, u0, u1):
+    """Certify the point data in notes/gaussian-window.md."""
+    points = [
+        "-5.75",
+        "-5.1",
+        "-5",
+        "-4.85",
+        "-4.75",
+        "-4.7",
+        "0",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "42",
+    ]
+
+    def evaluate(x):
+        c = round(float(x))
+        p, err = polys[c - centers.start]
+        z = A(x) - c
+        f = sum(pk * z**k for k, pk in enumerate(p))
+        g = sum(k * pk * z ** (k - 1) for k, pk in enumerate(p) if k)
+        return f, g, err
+
+    data = [evaluate(x) for x in points]
+    for j in range(64):
+        u = (u0 + (u1 - u0) * j / 64).union(u0 + (u1 - u0) * (j + 1) / 64)
+        f, r = {}, {}
+        for x, (p, g, err) in zip(points, data):
+            val = p(u) + err[0]
+            f[x] = val / A.pi()
+            r[x] = (g(u) + err[1]) / val
+        assert r["-5.75"] < 23 and r["42"] > -1
+        assert r["-4.7"] > 0 and A("-.4") < r["0"] < 0
+        assert r["-5"] - r["-4.85"] > 1
+        assert r["-4.85"] - r["-4.75"] > A(".6")
+        assert f["-5.1"] > A("5e-8") and f["-4.75"] > A("2e-6")
+        assert r["22"] - r["23"] > A(".005")
+        assert r["23"] - r["25"] > A(".009")
+        assert r["25"] < A("-.75")
+        assert f["22"] > A("1e-7") and f["26"] > A("5e-9")
+    print("Gaussian comparison band bounds verified on 64 parameter intervals.")
+
 
 if __name__ == "__main__":
     if not __debug__:

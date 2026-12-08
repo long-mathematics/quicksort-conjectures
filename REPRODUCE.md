@@ -8,7 +8,7 @@ The following checks use the same Python dependency. The beta window, transition
 
 | Run from the repository root | Mathematical argument | Output |
 |---|---|---|
-| `python3 scripts/check_beta_window.py --jobs 32` | [Wider spatial interval from 12 through the transition](notes/beta-window.md) | [Curvature and mass](results/beta-window.txt) |
+| `python3 scripts/check_beta_window.py --jobs 32` | [Wider spatial interval from 12 through the transition](notes/beta-window.md) | [Curvature, mass and score bounds](results/beta-window.txt) for the [Gaussian window](notes/gaussian-window.md) |
 | `python3 scripts/check_beta_transition.py --jobs 26` | [Local beta threshold and failure up to 12.75](notes/beta-transition.md) | [Interval tests](results/beta-transition.txt) |
 | `python3 scripts/check_beta_continuum.py --jobs 20` | [All real beta parameters from 12.75 through 35](notes/beta-continuum.md) | [Polynomial tests](results/beta-continuum.txt) |
 | `python3 scripts/check_beta2.py` | [Highest point and compact curvature at 2](notes/beta2.md) | [Inversion check](results/beta2.txt) |
