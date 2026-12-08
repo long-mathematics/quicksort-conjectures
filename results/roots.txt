@@ -1,0 +1,8 @@
+Second recursion confirms the rational part and sign of cumulant 12.
+m = 2: degree 20 square test, expectation <= -77662092546066375336684
+m = 3: degree 14 square test, expectation <= -540772619462
+m = 5: degree 10 square test, expectation <= -308167
+m = 7: degree 9 square test, expectation <= -424
+m >= 8: upper bounds on coefficients after multiplying by m^8, in powers of m-8
+[-18572309, -111437587, -60832420, -13910109, -1630255, -99359, -2744, -18]
+No iid convolution root of any integer order >= 2. Orders 4 and 6 follow by grouping.

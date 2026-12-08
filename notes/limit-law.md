@@ -33,7 +33,7 @@ Define $`m(t)=\min(1,\min_{0\le y\le t}f(-y))`$, positive for each finite $`t`$.
 m(t+a-\delta)\ge b\delta^{3/2}m(t)^2.
 ```
 
-Indeed, consider $`t<y\le t+a-\delta`$ and restrict the split to $`|u-1/2|\le d\sqrt\delta`$, where $`d>0`$ is small enough that $`1/3\le u\le2/3`$ and $`0\le g(u)+a\le\delta/2`$. Such a fixed $`d`$ exists by Taylor's theorem at the minimum. Then $`s=y+g(u)`$ lies in $`[t-a,t-\delta/2]`$. By symmetry of the split and conditioning on the first child, the density identity reads
+Consider $`t<y\le t+a-\delta`$ and restrict the split to $`|u-1/2|\le d\sqrt\delta`$, where $`d>0`$ can be taken as $`1/6`$, so that $`1/3\le u\le2/3`$ and $`0\le g(u)+a\le\delta/2`$. Indeed $`g''(u)\le9`$ on this interval and Taylor's theorem applies at the minimum. Then $`s=y+g(u)`$ lies in $`[t-a,t-\delta/2]`$. By symmetry of the split and conditioning on the first child, the density identity reads
 
 ```math
 f(-y)=\int_0^1\int_{\mathbb R}
@@ -98,6 +98,8 @@ The Taylor series of $`\log\Gamma`$ now gives
 ```
 
 The [standard-library Python certificate](../scripts/check_cumulant.py) uses rational arithmetic for all comparisons, enclosing $`\zeta(12)`$ between its first 100 terms and that sum plus $`1/(11\cdot100^{11})`$. It verifies $`-0.860<\kappa_{12}(Z)<-0.859`$. Run it with assertions enabled.
+
+**Stronger audited claim.** For every integer $`m\ge2`$, the limit law fails to be an $`m`$-fold convolution of a single probability law. This is stronger than failure of infinite divisibility. The [second audit](../audit/limit-law.md) derives a different recurrence for the rational cumulant parts, constructs integer polynomials whose squares would have negative expectation under the putative roots, and proves coverage of all orders. See the [exact verifier](../scripts/check_roots.py). The claim allows the possibility of a decomposition into nonidentically distributed summands.
 
 ## 3. Right tail and density shape
 

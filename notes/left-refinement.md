@@ -143,6 +143,29 @@ f(-x)\ge C^{-1}\big[L(x-a+\delta)-L(x-a+2\delta)\big]^2.
 
 At $`x=ma+y`$ the scaled negative log has upper limit at most $`2I(y-a+\delta)=I(y+\delta)`$ by strict increase and (1). Let $`\delta\downarrow0`$. All the bounds in this section are uniform on compact $`y`$ sets because (1) is uniform there and, for any fixed positive shift, the corresponding increase of $`I`$ has a positive minimum on a compact set. This completes the proposed refinement.
 
+### 5. A quantitative one-sided bound
+
+The [second audit](../audit/limit-law.md) gives a useful estimate in the direction that does not require a rate of compact convergence. For large $`t`$, apply the inequality from §1 at $`2^j t`$ and divide by $`2^j`$. Subtract the linear scaling term $`jat`$. Telescoping as $`j`$ goes from 1 to infinity yields
+
+```math
+K(t)\le \Lambda(t)+\sum_{j\ge1}2^{-j}\left(\tfrac12\log(2^jt)+C\right)
+=\Lambda(t)+\tfrac12\log t+O(1).
+```
+
+The constant is uniform because the same split window works at every sufficiently large argument. At $`x=ma+y`$, $`0\le y<a`$, choose any maximizer $`s`$ for $`I(y)`$. All these choices stay in a single compact subinterval of $`(0,\infty)`$ by the derivative range and monotonicity. Then $`t=2^m s`$ maximizes the dual expression at $`x`$ and $`t`$ is comparable to $`I(x)=2^m I(y)`$. Exponential Markov thus gives
+
+```math
+L(x)\le C I(x)^{1/2}\exp(-I(x)).
+```
+
+For each fixed $`k\ge1`$ we also get
+
+```math
+\sup_{s\ge x}|L^{(k)}(s)|\le C_k I(x)^{2k+1/2}\exp(-I(x)).
+```
+
+Indeed [Zacharovas, Theorem 1](https://arxiv.org/pdf/1605.04018#page=2) gives exponential Fourier decay. Integration of $`|t|^{n-1}e^{-\eta |t|}`$ in Fourier inversion bounds $`\|L^{(n)}\|_\infty`$ by $`C^n(n-1)!`$. Take $`n=\lceil I(x)\rceil`$ in the interpolation inequality in §4. Its constant is $`O_k(n^k)`$ for $`n\ge2k`$ by [Fill–Hung, Lemma 2.1](https://arxiv.org/pdf/1808.00643#page=4). The derivative norm to the power $`k/n`$ costs another $`O_k(n^k)`$, and replacing the exponent 1 on the tail bound by $`1-k/n`$ costs only a bounded factor. These are upper bounds. They give neither the matching polynomial factors nor the exact leading constants.
+
 ## The unresolved step
 
 A constant $`r(t)=-\beta`$ gives $`I(y)=(b/e)\exp((y+\beta)/b)`$ by optimization. Conversely a constant $`P`$ forces $`I`$ to be a pure exponential, and $`\Lambda(t)=\sup_y(ty-I(y))`$ by choosing $`y=\Lambda'(t)`$. This forces a constant $`r`$. Thus the existence of a single constant in the double-log tail is equivalent to constancy of the dyadic limit of $`K(t)/t-b\log t`$.
