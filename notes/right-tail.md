@@ -15,7 +15,7 @@ J(t)=\int_1^t 2e^s\,\frac{ds}{s},\quad
 S(x)=-xw+J(w),\qquad H(x)=S(x)-w^2-\beta w-\tfrac12\log w.
 ```
 
-Here $`\gamma_E`$ is Euler's constant. [Knessl and Szpankowski (1999)](https://dmtcs.episciences.org/en/articles/252) derived predictions by formal asymptotics. We use the corrected versions in [Fill and Hung (2019), Remarks 1.4 and 2.2](https://arxiv.org/pdf/1903.07775). The latter's Theorem 1.3 gives upper bounds $`\log f(x)\le S(x)+O(\sqrt{x\log x})`$ and $`\log(1-F(x))\le S(x)-w^2+O(w)`$. Their Proposition 2.1 implies $`\log\psi(w)=O(x)`$, where $`\psi(t)=\mathbb E e^{tZ}`$. These are the only right-tail estimates used here.
+Here $`\gamma_E`$ is Euler's constant. [Knessl and Szpankowski (1999)](https://dmtcs.episciences.org/en/articles/252) derived predictions by formal asymptotics. We use the corrected versions in [Fill and Hung (2019), Remarks 1.4 and 2.2](https://arxiv.org/pdf/1903.07775). The latter's Theorem 1.3 gives upper bounds $`\log f(x)\le S(x)+O(\sqrt{x\log x})`$ and $`\log(1-F(x))\le S(x)-w^2+O(w)`$. Their Proposition 2.1 implies $`\log\psi(w)=O(x)`$, where $`\psi(t)=\mathbb E e^{tZ}`$. Section 6 also uses [Theorem 1.3(b)](https://arxiv.org/pdf/1903.07775#page=3) at order $`k+1`$ for the survival function to bound the density derivative of order $`k`$. These are the only right-tail estimates used here.
 
 **Proposed result.** For some $`A\in(0,\infty)`$,
 

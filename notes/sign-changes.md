@@ -6,13 +6,13 @@
 s_{11}\ge13,\qquad s_n-n\longrightarrow+\infty.
 ```
 
-Neither lower bound uses the proposed sharp tail equivalents. The [left](left-derivatives.md) and [right](right-tail.md) derivative arguments together with [analyticity](https://arxiv.org/pdf/1605.04018#page=2) would also make every $`s_n`$ finite. The first exceptional order is at most 11. The exact first order and the growth rate of the excess remain open here.
+Both lower bounds use published properties of the law and the arguments below. They require none of the other proposed tail results. The [left](left-derivatives.md) and [right](right-tail.md) derivative arguments together with [analyticity](https://arxiv.org/pdf/1605.04018#page=2) would also make every $`s_n`$ finite. The first exceptional order is at most 11. The exact first order and the growth rate of the excess remain open here.
 
 [Fill's question](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) asks about derivative sign changes. The [earlier argument](limit-law.md#3-right-tail-and-density-shape) shows that $`s_n\ge n`$ and that the excess is nondecreasing. The obstruction to infinite divisibility and [Kwaśnicki–Simon, Corollary 1.4](https://arxiv.org/pdf/1910.07752#page=3) imply an excess somewhere. Here we adapt the polynomial and transform argument in [their proof of Theorem 1.3, equations (2.8)–(2.9)](https://arxiv.org/pdf/1910.07752#page=13). We allow a fixed positive number of extra changes and retain the polynomial terms that would vanish at the minimum.
 
 ## 1. The sign polynomial
 
-Write $`Z`$ for the variable with density $`f`$ and $`\psi(z)=\mathbb E e^{zZ}`$. We use the [Schwartz density](https://arxiv.org/abs/math/0005235), all real exponential moments and the growth of $`\log\psi(-t)`$ established below. Suppose $`s_n=n+d`$ is finite, $`n\ge1`$. Then $`d`$ is even. The ultimate right sign of $`f^{(n)}`$ is $`(-1)^n`$, since integrating toward infinity $`n`$ times recovers the positive density with that sign factor. Similarly its far-left sign is positive. Analyticity excludes intervals of zeros. Write the sign-changing points as $`n\alpha_j`$ and set
+Write $`Z`$ for the variable with density $`f`$ and $`\psi(z)=\mathbb E e^{zZ}`$. We use the [Schwartz density](https://arxiv.org/abs/math/0005235), all real exponential moments and the growth of $`\log\psi(-t)`$ established below. Suppose $`s_n=n+d`$ is finite, $`n\ge1`$. Then $`d`$ is even. At sufficiently large positive arguments $`(-1)^n f^{(n)}\ge0`$. Indeed a finite alternation count gives an eventual weak sign, and integrating $`n`$ times from the right recovers the strictly positive density with sign factor $`(-1)^n`$. Similarly $`f^{(n)}\ge0`$ sufficiently far to the left. This reasoning allows zeros at which the sign stays the same. Analyticity excludes intervals of zeros. Write the sign-changing points as $`n\alpha_j`$ and set
 
 ```math
 P_n(z)=\prod_{j=1}^{n+d}(1-\alpha_j z),\quad
@@ -124,7 +124,14 @@ Those limiting moments must vanish at every positive order. Indeed if the zeroth
 
 In particular $`P`$ has only finitely many zeros. Divide them out to obtain a zero-free entire function $`e^g`$ with $`g`$ entire. The displayed growth bound gives $`\mathrm{Re}\,g(z)\le C(1+|z|^2)`$. For completeness, on a circle of radius $`R`$, the positive part of $`\mathrm{Re}\,g`$ has integral $`O(1+R^2)`$ in angle, and the signed integral is fixed by its value at zero. The same bound therefore holds for the integral of its absolute value. Extracting its Fourier coefficients shows $`|[z^j]g|\le C(1+R^2)/R^j`$ for $`j\ge1`$, forcing all degrees above two to vanish. Since $`P`$ divides the polynomial $`P\psi`$ as an entire function, $`\psi`$ is a polynomial times $`e^{-g}`$.
 
-This is impossible. By [the bounded-error left-tail bound](left-refinement.md#1-the-scaled-transform), $`\log\psi(-t)=bt\log t+O(t)`$ with $`b>0`$. The logarithm of the modulus of a nonzero polynomial times an exponential quadratic on that ray is a real quadratic plus $`O(\log t)`$. This contradiction rules out every fixed excess on an infinite subsequence and proves the claim.
+This is impossible using just the published left-tail upper bound. Write $`b=2-1/\log 2`$. By [Janson, Theorem 1.1(i)](https://arxiv.org/pdf/1508.07230#page=2), $`\Pr(-Z>x)\le C\exp(-c e^{x/b})`$ for $`x\ge0`$ after enlarging $`C`$. Integrating the tail and substituting $`u=c e^{x/b}`$ gives, for $`t>0`$,
+
+```math
+\psi(-t)\le1+Ct\int_0^\infty e^{tx-c e^{x/b}}\,dx
+\le1+Cbt\,c^{-bt}\Gamma(bt).
+```
+
+Thus $`\log\psi(-t)=O(t\log t)`$ by Stirling's formula. On the other hand, $`\psi(-t)\ge e^{Mt}\Pr(-Z>M)`$ for every fixed $`M>0`$, and the probability is positive by strict positivity of the density. Hence $`\log\psi(-t)/t\to\infty`$. The log modulus of a polynomial times an exponential quadratic on that ray is a real polynomial of degree at most two plus $`O(\log t)`$. The upper bound forces its quadratic coefficient to vanish, and the lower bound then rules out every remaining possibility. This contradiction excludes each fixed excess along an infinite subsequence.
 
 ## 4. Numerical candidate for the first exception
 
