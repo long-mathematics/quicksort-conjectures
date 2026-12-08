@@ -1,5 +1,5 @@
 \section{A nonconstant oscillation in the left tail}\label{sec:dual}
-Write $\ell=\log2$, $a=2\ell-1$, $b=a/\ell$. The formal prediction of Knessl and Szpankowski \cite[eqs.~(59), (63), (86)]{ks}, in the form given in \cite[eq.~(1.1)]{fhleft}, would give a constant limit for $\log[-\log f(-x)]-x/b$. The bounded-error and periodic results of \cite{left} leave constancy undecided.
+Write $\ell=\log2$, $a=2\ell-1$, $b=a/\ell$. Knessl and Szpankowski \cite[(59), (63), (86)]{ks} assume an expansion of $k(s)$ whose term of order $s$ after $bs\log s$ has a constant coefficient. Fill and Janson \cite[Remark~1.1(c)]{fj} singled out this assumption. It would give a constant limit for $\log[-\log h(x)]-x/b$, with $h$ either the left-tail probability \cite[(1.6)]{J} or the density \cite[(1.1)]{fhleft}. Theorem~2 and Corollary~11 of \cite{left} give the periodic scale, derivative ratios and one-sided bounds while leaving constancy undecided. The next result gives full equivalents and distinguishes the phases.
 
 \begin{theorem}\label{th:osc}
 There is a smooth positive function $I$ with $I'>0$, $I''>0$ and $I(x+a)=2I(x)$. Write $s=I'(x)$ and $v=s/I''(x)$. As $x\to\infty$,
@@ -27,7 +27,7 @@ All moments exist for every $u$ because $1.417/r\le B''(r)\le2/r$. The convoluti
 \[
  W'(u)=W(u-1)^2,\qquad \log m(u)=2L(u-1)-L(u).
 \]
-Under the probability density $\exp(ur-B(r)-L(u))$ the mean is $m$ and variance $m'>0$. In particular $m(u)<2m(u-1)$ by differentiation.
+This real delay equation is related to the imaginary shift in the Laplace transform of Zacharovas \cite[eq.~(1)]{Zacharovas}. Here the transform integrates the negative real axis of $\psi$, which permits a probability interpretation. Under the probability density $\exp(ur-B(r)-L(u))$ the mean is $m$ and variance $m'>0$. In particular $m(u)<2m(u-1)$ by differentiation.
 
 Let $R$ be the solution of $B'(R)=u$. As $u\to\infty$, $R\to\infty$. Relative to its maximum at $R$ the density lies between $e^{-2D}$ and $e^{-1.417D}$, where $D=r\log(r/R)-r+R$, by integration of the curvature bounds. On $[R/2,2R]$, $D$ is comparable to $(r-R)^2/R$, and outside it grows at least linearly with distance from this interval starting at a positive multiple of $R$. Consequently the maximum is comparable to $R^{-1/2}$ and all fixed absolute moments about $R$ of order $j$ are $O_j(R^{j/2})$. Thus $m=R+O(\sqrt R)$ and $m'\asymp R$. For the variance lower bound a sufficiently short interval of length $\delta\sqrt R$ about the mean has probability at most $1/2$.
 
@@ -111,3 +111,5 @@ The stationary points correspond bijectively. The two certified intervals now gi
  \max P-\min P=a^{-1}\log(\max H/\min H)>9\cdot10^{-9} .
 \]
 This proves Theorem~\ref{th:osc}. \hfill$\square$
+
+In particular $I(x)=\lim_{j\to\infty}-2^{-j}\log f(-x-ja)$, identifying it with the rate in \cite[Theorem~2]{left}. Each fixed derivative has the same double-log correction, since $\log s=O(x)$ and $I(x)$ grows exponentially. This rules out the constant in \cite[(1.8)]{fhleft} at every fixed order. More directly, if $\Lambda(s)/s-b\log s$ were constant, its Legendre transform would be a constant multiple of $e^{x/b}$. Thus the coefficient of $s$ in the transform ansatz itself must vary with the phase. The conclusions concern the limiting distribution throughout.

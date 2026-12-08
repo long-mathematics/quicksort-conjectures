@@ -1,5 +1,5 @@
 \section{The first excess zeros}\label{sec:orders}
-\begin{theorem}
+\begin{theorem}\label{th:zeros}
 For $1\le k\le8$ every real zero of $f^{(k)}$ is simple. In increasing order of $k$, the numbers of zeros are
 \[
  1,\quad 2,\quad 3,\quad 4,\quad 5,\quad 6,\quad 7,\quad 10.
@@ -39,7 +39,7 @@ For the compact interval of $x$ we use a second inversion, independent of the ti
  U(y)=e^{2\ii y\log y}\psi(\ii y),\quad U(0)=1,\qquad
  y e^{-\ii y}U(y)=(U*U)(y),\qquad |U(y)|\le h(y).
 \]
-This convolution identity follows directly from the fixed point. Keep $U$ exact on $[0,1]$. On $n\le y\le n+1$, $1\le n<120$, \file{panels.py} constructs a polynomial $P_n(y-n)$ of degree below $N=80$. Write $P$ for the resulting piecewise approximation. At common endpoints either adjacent bound applies to its own polynomial.
+This is the convolution identity of Zacharovas \cite[Section~2, display before (1)]{Zacharovas}, obtained by changing variables in the fixed point. Keep $U$ exact on $[0,1]$. On $n\le y\le n+1$, $1\le n<120$, \file{panels.py} constructs a polynomial $P_n(y-n)$ of degree below $N=80$. Write $P$ for the resulting piecewise approximation. At common endpoints either adjacent bound applies to its own polynomial.
 
 Use nodes $x_i=(1+\cos((2i+1)\pi/(2N)))/2$, $0\le i<N$. For exact data the interpolation error is at most
 \[
@@ -86,7 +86,7 @@ $80^2 L^9e^{-.8L}/(.8-8/L)$ by the tangent bound for $\log y$. Otherwise designa
 Thus $J_\infty<10^{-18}$ by monotone convergence.
 
 Compute $\pi f^{(k)}(x)$, $0\le k\le9$, by the real part of the integral of
-$(-\ii y)^k\psi(\ii y)e^{-\ii xy}$ on the positive half-axis. Use 64-point Gauss--Legendre quadrature in each unit interval. After multiplication by $L^{9-k}$ the sum of all absolute errors is below $10^{-16}$, using the following bounds.
+$(-\ii y)^k\psi(\ii y)e^{-\ii xy}$ on the positive half-axis. Use 64-point Gauss--Legendre quadrature in each unit interval, using positivity and exactness through degree 127 \cite{dlmf}. After multiplication by $L^{9-k}$ the sum of all absolute errors is below $10^{-16}$, using the following bounds.
 \begin{itemize}
 \item The tail costs at most $J_\infty$. For the true integrand on the circle of radius two about each midpoint the modulus is at most $122^k e^{20}$ for $|x|\le9$. Taylor truncation after degree 127, exactness and positivity of the quadrature give a total scaled error at most $4Le^{20}122^9/4^{128}$.
 \item Recover $\psi(\ii y)$ at the nodes by removing the phase from $P$. On the first interval use its Taylor series through degree 149 with error at most $(4/3)e^{17}4^{-150}$. The total scaled substitution error is below $2L^{10}10^{-41}$.

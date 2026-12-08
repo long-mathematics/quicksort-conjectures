@@ -19,3 +19,9 @@ With $A=e^{C_*}/(2\sqrt\pi)$ and $w$ as above, it follows that
 \]
 Indeed \eqref{eq:qedge} at zero gives $f(x)=e^{K(t)-tx}(2\pi m a_t)^{-1/2}(1+O(t/m))$. Replacing $t$ by $w$ in the exponent costs $O(w^2/x)$ since $J_0'(w)=x$, $J_0''(s)=O(x)$ between $t$ and $w$, and $t-w=O(w/x)$. The corresponding relative loss in the prefactor is $O(w/x)$. Finally
 $\Pr(Z>x)=f(x)t^{-1}(1+O(1/(mt)))$. For this last estimate write $f(x+v)/f(x)=e^{-tv}p_t(x+v)/p_t(x)$. The normalized tilted density in \eqref{eq:qedge} has value bounded below at zero, derivative $O(m^{-1/2})$ there and bounded second derivative everywhere. Its ratio at displacement $v/\sqrt m$ differs from one by $O((v+v^2)/m)$, which integrates against the exponential as claimed.
+
+Since $w=\log x+\log\log x-\log2+o(1)$ and $J_0(w)\sim 2e^w/w=x$, the derivative estimate of the preceding subsection gives, for each fixed $k\ge0$,
+\[
+ (-1)^k f^{(k)}(x)=\exp\{-x\log x-x\log\log x+(1+\log2)x+o(x)\}.
+\]
+This proves the right-hand prediction \cite[(1.9)]{fhleft}. Combining the eventual signs on both sides with analyticity \cite[Corollary~2]{Zacharovas} also shows that every fixed derivative has only finitely many real zeros.

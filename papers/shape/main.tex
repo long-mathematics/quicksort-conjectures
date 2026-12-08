@@ -1,7 +1,18 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
-\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153E56}
+\definecolor{accent}{HTML}{006568}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Strict Log-Concavity, Derivative Zeros, and Periodic Tail Asymptotics of the Limiting Quicksort Density},pdfauthor={Christopher D. Long}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}C. D. Long}
+\fancyhead[R]{\small\color{ink}Shape and tails of the Quicksort density}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\E}{\mathbb E}
@@ -9,41 +20,64 @@
 \newcommand{\V}{\operatorname{Var}}
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\ii}{\mathrm i}
-\newcommand{\dd}{\,d}
+\newcommand{\dd}{\,\mathrm d}
 \newcommand{\file}[1]{\texttt{#1}}
 \allowdisplaybreaks
-\title{Strict log-concavity, derivative zeros and tails of the limiting Quicksort density}
-\author{Research draft with a computer-assisted proof}
-\date{8 December 2026}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title{\bfseries\color{ink}Strict Log-Concavity, Derivative Zeros, and\\
+Periodic Tail Asymptotics of the Limiting\\Quicksort Density}
+\author{Christopher D. Long}
+\date{December 8, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the centered Quicksort comparison count divided by the input size, we obtain strictly negative log-density curvature everywhere in the limit. The test is negativity of the second derivative of an exponentially tilted density at a prescribed point. A finite calculation with Arb covers a compact range of tilts. For negative tilts we estimate the variance lost by conditioning on a stopped splitting tree. For positive tilts a contour deformation gives a differential equation with a small error in the central frequency range and a contraction at higher frequencies. We count all real zeros of the first eight derivatives. Order eight has ten simple zeros, the first excess. A second exponential family gives left-tail equivalents with a nonconstant periodic correction on the double-log scale. We also give a right-tail curvature estimate and a conditional extension to Dirichlet splits. The accompanying source code is part of the proof.
+The limiting density of the centered Quicksort comparison count divided by the input size has strictly negative logarithmic curvature everywhere. This answers the unimodality and log-concavity questions of Fill and Janson. We count all real zeros of the first eight derivatives. The first seven have the minimum possible number, while the eighth has ten simple zeros. We also obtain multiplicative equivalents for both tails. On the left, the double logarithm of the reciprocal density has a nonconstant periodic correction with least period $2\log 2-1$, ruling out a constant in a formal asymptotic prediction of Knessl and Szpankowski. The proof combines Fourier inversion under exponential tilting, a stopped splitting tree, a delay equation and rigorous interval computations.
 \end{abstract}
-\section{The test}
-Let $Z$ be the limit in law of $(X_n-\E X_n)/n$ for the number $X_n$ of key comparisons in classical random-pivot Quicksort on $n$ distinct keys. Write $\psi(z)=\E e^{zZ}$, $K(t)=\log\psi(t)$, and $\mu(t)=K'(t)$ on the real axis. The recursion, with independent copies and an independent uniform split, is
+
+\section{The shape questions}
+In their study of the limiting Quicksort density, Fill and Janson
+\cite[Remark~1.1(b)]{fj} asked whether the density is unimodal, whether it is log-concave and how often its derivatives change sign. The first two questions were motivated by the numerical density in Tan and Hadjicostas \cite[Fig.~4]{tan}. A plot can locate a plausible peak, but it gives little information about the second derivative of the logarithm where the density is extremely small.
+
+Let $X_n$ count the key comparisons in Quicksort \cite{Hoare} on $n$ distinct keys, with a fresh uniform pivot at each call and one comparison of the pivot with each other key in the sublist. By R\'egnier \cite[Theorem~1]{Reg} and R\"osler \cite[Theorem~3.1]{Ros}, $(X_n-\E X_n)/n$ converges in law to a random variable $Z$. Its distribution solves
 \[
  Z\stackrel d=UZ_1+(1-U)Z_2+g(U),\qquad
- g(u)=1+2u\log u+2(1-u)\log(1-u).
+ g(u)=1+2u\log u+2(1-u)\log(1-u),
 \]
-We use the classical facts that all real exponential moments exist and that the density $f$ is smooth and everywhere positive \cite{fj,fh}. In particular $\psi$ is entire, $K''>0$, and $\mu$ maps $\R$ onto $\R$ by convexity and full support. Fill and Janson \cite{fj} ask about both unimodality and log-concavity.
+where $Z_1,Z_2$ are independent copies of $Z$ and $U$ is independent and uniform on $(0,1)$. All logarithms are natural. This is the unique centered finite-variance solution, and it has all real exponential moments \cite[Theorems~2.1 and 4.2]{Ros}. Fill and Janson \cite[Theorem~3.1 and Corollary~4.2]{fj} showed that its density $f$ is a strictly positive Schwartz function. Zacharovas \cite[Theorem~1 and Corollary~2]{Zacharovas} proved exponential decay of the characteristic function and analyticity of $f$ in a strip.
 
-\begin{theorem}
-For every real $x$, $f(x)f''(x)-f'(x)^2<0$. There is one mode in $(-0.2717,-0.2716)$, with strictly positive derivative to its left and strictly negative derivative to its right.
+\begin{theorem}\label{th:shape}
+For every real $x$,
+\[
+ f(x)f''(x)-f'(x)^2<0 .
+\]
+There is one mode $x_*\in(-0.2717,-0.2716)$. The derivative is strictly positive to its left and strictly negative to its right.
 \end{theorem}
-Set
+
+\paragraph{The first excess sign changes.}
+Any positive Schwartz density has at least $k$ sign changes of its $k$th derivative, by repeated use of the mean value theorem. Equality at every order is the strict bell-shape property \cite[Section~1]{bell}. For Quicksort, the excess over $k$ tends to infinity, and an earlier moment test gives at least thirteen changes at order eleven \cite[Theorem~1]{roots}. Theorem~\ref{th:zeros} identifies the first exception. The counts at orders one through eight are $1,2,3,4,5,6,7,10$. We prove that every one of these zeros is simple and give much narrower enclosures of the mode and its height.
+
+\paragraph{The two tails.}
+The contrast between the tails is already visible in the bounds of Janson \cite[Theorem~1.1]{J} and Fill and Hung \cite[Theorems~1.1 and 1.2]{fhleft}. Put $b=2-1/\log 2$. On the left, for $h(x)=f(-x)$ or $h(x)=\Pr(Z\le-x)$, the earlier result \cite[Theorem~2]{left} gives
+\[
+ \log[-\log h(x)]=x/b+P(x)+o(1)
+\]
+with a common periodic function $P$. A constant $P$ would agree with the formal prediction of Knessl and Szpankowski \cite{ks}. We prove that $P$ is smooth and nonconstant, identify its least period and recover the multiplicative factors lost on the double-logarithmic scale (Theorem~\ref{th:osc}). On the right we obtain the corrected saddle-point equivalents discussed by Fill and Hung \cite[Remarks~1.4 and 2.2]{fh}. In particular, the two derivative predictions in \cite[Remark~1.3(b)]{fhleft} have different outcomes. Equation (1.8) there needs a periodic term, whereas (1.9) holds as stated.
+
+\subsection{A tilted inversion test}
+Write $\psi(z)=\E e^{zZ}$, $K(t)=\log\psi(t)$ and $\mu(t)=K'(t)$ for real $t$. Then $\psi$ is entire, $K''>0$ and $\mu$ maps $\R$ onto $\R$ by convexity and full support. To prove Theorem~\ref{th:shape}, set
 \[
  C(t,y)=\psi(t+\ii y)/\psi(t),\qquad
  I(t,x)=\int_0^\infty y^2\re\{e^{-\ii xy}C(t,y)\}\dd y .
 \]
-It suffices for each $x$ to find one $t$ with $I(t,x)>0$ and absolute convergence. Indeed $p_t(x)=e^{tx-K(t)}f(x)$ has $p_t''(x)=-I(t,x)/\pi$ by Fourier inversion. Hence
+It suffices for each $x$ to find one $t$ with $I(t,x)>0$ and absolute convergence. Keeping $t$ fixed when differentiating, $p_t(x)=e^{tx-K(t)}f(x)$ has $p_t''(x)=-I(t,x)/\pi$ by Fourier inversion. Hence
 \[
  (\log f)''(x)=(\log p_t)''(x)=p_t''(x)/p_t(x)-(p_t'(x)/p_t(x))^2<0 .
 \]
-A positive integrable density with strictly decreasing logarithmic derivative has the stated unique mode. Sections 2--5 prove this theorem independently of all further results. The proof covers $x<\mu(-64)$ in Section~\ref{sec:left} and $x>\mu(6.5)$ in Section~\ref{sec:right}, using $x=\mu(t)$. In the middle we allow $x$ to vary over intervals at fixed $t$.
+A positive integrable density with strictly decreasing logarithmic derivative has the stated unique mode. Sections 2--5 prove Theorem~\ref{th:shape} independently of the later results. The proof covers $x<\mu(-64)$ in Section~\ref{sec:left} and $x>\mu(6.5)$ in Section~\ref{sec:right}, using $x=\mu(t)$. In the middle we allow $x$ to vary over intervals at fixed $t$.
 
 \paragraph{Organization of the finite checks.}
-All terminating decimals in inequalities specify rational constants. Section~\ref{sec:finite} gives the procedure for enclosing $\psi$ on bounded sets. We list the tests where they are used. The scripts in \file{verify/} implement these tests. The entire calculation can be run with \file{bash verify/run.sh}. No tail equivalent or numerical fit is used.
+All terminating decimals in inequalities specify rational constants. Section~\ref{sec:finite} gives the procedure for enclosing $\psi$ on bounded sets. We list the tests where they are used. The verifier \cite{code} is part of the proof. The directory \file{verify/} contains the scripts for these tests. The entire calculation can be run with \file{bash verify/run.sh}. No tail equivalent or numerical fit is used to establish the curvature sign. Section~\ref{sec:orders} adds an independent inversion on a compact interval. Section~\ref{sec:dual} uses a second exponential family to study the left tail. Section~\ref{sec:extensions} gives the right-tail argument and extensions.
 
 \section{Negative tilts}\label{sec:left}
 Write $s=-t>0$, $k(s)=K(-s)$, and $V(s)=k''(s)$. Under this tilt the two child tilts are $-su$ and $-s(1-u)$. The split density is proportional to
@@ -71,7 +105,7 @@ For $R$ with density proportional to $A(r)A(s-r)$ on $(0,s)$,
  B''(s)\ \ge\
  \E\frac{B''(R)B''(s-R)}{B''(R)+B''(s-R)}-\frac1{s^2}.
 \end{equation}
-Here are details concerning the endpoints. First replace $B(r)$ in the convolution by $b(r)=B(r)+\varepsilon/r$ on $r>0$. For fixed $s$ differentiate the negative logarithm of the convolution twice. This gives the expectation of $b''(s-R)$ less the variance of $b'(s-R)$ under the modified density. For a law proportional to $e^{-W}$ on an interval with $W''>0$, the variance of $h$ is at most $\E(h'^2/W'')$. On a compact subinterval, center $h$, solve $j'-W'j=h$ with $j=0$ at both ends, and integrate by parts to obtain
+We give the one-dimensional Brascamp--Lieb argument \cite{bl} with the endpoint justification needed here. First replace $B(r)$ in the convolution by $b(r)=B(r)+\varepsilon/r$ on $r>0$. For fixed $s$ differentiate the negative logarithm of the convolution twice. This gives the expectation of $b''(s-R)$ less the variance of $b'(s-R)$ under the modified density. For a law proportional to $e^{-W}$ on an interval with $W''>0$, the variance of $h$ is at most $\E(h'^2/W'')$. On a compact subinterval, center $h$, solve $j'-W'j=h$ with $j=0$ at both ends, and integrate by parts to obtain
 $\E h^2=-\E jh'$ and $\E h^2=\E(j'^2+W''j^2)$. Cauchy--Schwarz and exhaustion give the assertion. Apply it to $W=b(r)+b(s-r)$ and $h=b'(s-r)$. As $\varepsilon\downarrow0$ the convolution and its first two derivatives converge at $s$. To see this, split it as twice the integral on $(0,s/2)$ so that derivatives under the integral act away from zero. Fatou's lemma gives the lower bound for the convolution. The term $-1/s^2$ comes from $\log s$.
 
 The density of $R$ is symmetric about $s/2$ and its negative log has second derivative at least $4c/s$. Consequently $|R-s/2|$ is stochastically bounded by $|N(0,s/(4c))|$, by a decreasing density ratio on the positive half-axis. Thus
@@ -108,7 +142,7 @@ For $16\le r\le64$, $0\le b\le.84$, \file{cert.py} gives for the centered charac
  e^{-.282 b^2r}\le |L|\le e^{-.231 b^2 r},\qquad
  |\arg L|\le .1 b^3r .
 \end{equation}
-Start with mass $s>64$ and split according to the tilted laws until each mass is at most 64. The tree is finite almost surely. Indeed the split is more central than uniform, so the expected sum of squared masses still active after $j$ generations is at most $s^2(2/3)^j$. Iterating the conditional recursion is justified first at bounded depth and then by this probability estimate. Conditional on the tree, $sZ$ under tilt $-s$ is a shift plus independent $rZ_r$ over the leaves, with $Z_r$ tilted by $-r$.
+As in the stopped recursion of \cite[Section~3]{left}, start with mass $s>64$ and split according to the tilted laws until each mass is at most 64. The tree is finite almost surely. Indeed the split is more central than uniform, so the expected sum of squared masses still active after $j$ generations is at most $s^2(2/3)^j$. Iterating the conditional recursion is justified first at bounded depth and then by this probability estimate. Conditional on the tree, $sZ$ under tilt $-s$ is a shift plus independent $rZ_r$ over the leaves, with $Z_r$ tilted by $-r$.
 
 Let $B_0$ be the total mass in leaves below 16. Then
 \begin{equation}\label{eq:bad}
@@ -189,7 +223,7 @@ This bounds the probability of $v\ge j\Delta$. Indeed $\log F$ is convex on the 
 \[
  c_*\left(\max(D_i,d_0)+\sum_{j=1}^N(d_j-d_{j-1})P_j\right)+R_*<D_i.
 \]
-This proves \eqref{eq:D} by induction, since for any fixed $y\ge Y_*$ a maximum exceeding $D_i$ within the block would obey the same upper bound with that maximum in place of $D_i$ on the left, and $c_*<1$. At the left endpoint the same estimate applies directly, since $2(t-v)>T$ except at a single endpoint of integration. The construction also checks
+This proves \eqref{eq:D} by induction, since for any fixed $y\ge Y_*$ a maximum exceeding $D_i$ within the block would contradict the strict inequality. Indeed, replacing $D_i$ by this maximum on both sides increases the right side by at most $c_*$ times the increase on the left, and $c_*<1$. At the left endpoint the same estimate applies directly, since $2(t-v)>T$ except at a single endpoint of integration. The construction also checks
 \begin{equation}\label{eq:seedhigh}
  D_i\le 1.02\,10^{-7} e^{2(6.5-T-\Delta)}\qquad(T\ge5).
 \end{equation}
@@ -321,10 +355,10 @@ For $q\le6$ we have $e^{-.505q^2}\le |G_*|\le e^{-.38q^2}$ and a continuous argu
 Hence the integral of $q^2\re G$ up to 6 exceeds $1.23-.032-.655$. Here the first number bounds the integral of $q^2e^{-.505q^2}$ from below, and the two losses bound the argument cost via $1-\cos w\le w^2/2$ and the displayed error, extended to infinity. The power part of $H_0$ costs at most $216e^{-10.8}<.005$. Finally \eqref{eq:highpos} costs at most $17m^{3/2}E(t)<.006$ since $\int_0^\infty y^2h(y)\dd y<17$ by the beta integral. Thus $m^{3/2}I(t,\mu(t))>0$.
 
 \section{Finite verification}\label{sec:finite}
-We give the computational details, including the truncation arguments. Files with suffix \file{.cpp} use FLINT's real and complex balls. The Python programs use the same type of outward enclosures via python-flint. No external table of moments or density values is needed. The short script \file{constants.py} checks numerical margins in the two analytic tails, including the Gaussian integrals.
+We give the computational details, including the truncation arguments. Files with suffix \file{.cpp} use the real and complex ball arithmetic of Arb and FLINT \cite{arb,flint}. The Python programs use the same type of outward enclosures via python-flint \cite{pyflint}. No external table of moments or density values is needed. The short script \file{constants.py} checks numerical margins in the two analytic tails, including the Gaussian integrals.
 
 \subsection{Real bounds for the analytic continuation}
-For the proof of Theorem 1 we need only
+For the proof of Theorem~\ref{th:shape} we need only
 \[
 \begin{array}{c|rrrrrr}
  r&1&2&4&4.8&5.5&7.5\\ \hline
@@ -339,7 +373,7 @@ For either sign $\sigma$, on a mesh of width $h=1/60$, suppose $a_j$ bounds $K(\
 \[
  a_j+a_{i-j}-a_i+\sigma[t+2(v\log v+(t-v)\log(t-v)-t\log t)] .
 \]
-For positive sign the chords majorize the normalized log integrand at a hypothetical contact. For negative sign add $h$ on the first and last subintervals, and $(h/4)(1/j+1/(i-1-j))$ on interior subinterval $j$. These are the chord errors for the entropy terms, by the second-derivative bound and $\max_{[0,h]}v\log(h/v)=h/e$. Integrate the exponentials of the chords exactly, dividing by $t$. An upper result below one proves the bound since increasing the hypothetical $K(\sigma t)$ only decreases the normalized chord integrals. This is \file{rup.py}. For the negative sign up to 16 the tests give excess over $.56r\log r-.22r$ below $.99$ everywhere, and below zero on $[8,16]$.
+For positive sign the chords majorize the normalized log integrand at a hypothetical contact. For negative sign add $h$ on the first and last subintervals, and $(h/4)(1/j+1/(i-1-j))$ on interior subinterval $j$. These are the chord errors for the entropy terms, by the second-derivative bound and $\max_{[0,h]}v\log(h/v)=h/e$. On an end cell the two contributions sum to at most $2h/e+h/[4(i-1)]<h$ since $i\ge16$. Integrate the exponentials of the chords exactly, dividing by $t$. An upper result below one proves the bound since increasing the hypothetical $K(\sigma t)$ only decreases the normalized chord integrals. This is \file{rup.py}. For the negative sign up to 16 the tests give excess over $.56r\log r-.22r$ below $.99$ everywhere, and below zero on $[8,16]$.
 
 At a first contact beyond 16 at most one child needs the $.99$ allowance. With $\mathcal H(u)=-u\log u-(1-u)\log(1-u)$, the normalized integral is bounded above by
 \[
@@ -354,7 +388,7 @@ Put $P_j(z)=\prod_{l=1}^j(l+2z)$, $P_0=1$, and
 \[
  B_*(z)=e^{2\gamma z}\Gamma(1+2z)\psi(z),\qquad a_j=[z^j]P_j(z)B_*(z).
 \]
-We use the triangular recursion
+We recall the diagonal recursion of \cite[Section~5.1, Lemma~6]{roots}, with its derivation to specify the normalization
 \[
  [z^n] e^{-z}P_{n+1}(z)B_*(z)=\sum_{j=0}^n a_j a_{n-j}.
 \]
@@ -432,7 +466,7 @@ $e(.711)+2(|X|h/2)^{10}/10!$, since the true normalized function has modulus at 
 The 216 ranges meet at their exact mean endpoints and cover $[\mu(-64),\mu(6.5)]$. Combining the inversion tests with the two half-line arguments proves strict negative curvature everywhere.
 
 \paragraph{Locating the mode.}
-The final test for Theorem 1, \file{mode.py}, uses $t_0=-1/8$ and cutoff 24. Replace $(jh-\ii hw)^2$ in the preceding integration by $-t_0-\ii jh-hw$ and bound the corresponding factor in the cell error by $|t_0|$ plus the maximum frequency. This encloses $\pi e^{t_0 x-K(t_0)} f'(x)$, since differentiation of the inversion kernel for $f$ multiplies it by $-t_0-\ii y$. With $c=42-19t_0$, the omitted part costs at most
+The final test for Theorem~\ref{th:shape}, \file{mode.py}, uses $t_0=-1/8$ and cutoff 24. Replace $(jh-\ii hw)^2$ in the preceding integration by $-t_0-\ii jh-hw$ and bound the corresponding factor in the cell error by $|t_0|$ plus the maximum frequency. This encloses $\pi e^{t_0 x-K(t_0)} f'(x)$, since differentiation of the inversion kernel for $f$ multiplies it by $-t_0-\ii y$. With $c=42-19t_0$, the omitted part costs at most
 \[
  (1+|t_0|/24)\int_{24}^\infty y(1+y^2/c)^{-5}\dd y
  =(1+|t_0|/24)\frac c8(1+576/c)^{-4}.
@@ -443,12 +477,113 @@ The lower bound at $-.2717$ exceeds $.00030$ and the upper bound at $-.2716$ is 
 \input{dual}
 \input{extensions}
 
-\begin{thebibliography}{9}
-\bibitem{ks} C.~Knessl and W.~Szpankowski, \emph{Quicksort algorithm again revisited}, Discrete Mathematics and Theoretical Computer Science 3 (1999), 43--64. \href{https://dmtcs.episciences.org/en/articles/252}{Article and PDF}.
-\bibitem{fhleft} J.~A. Fill and W.-C. Hung, \emph{On the tails of the limiting Quicksort density}, 2018. \href{https://arxiv.org/abs/1808.00643}{arXiv:1808.00643}.
-\bibitem{left} C.~D. Long, \emph{Sharp Left-Tail Bounds for the Limiting Quicksort Distribution}, research preprint. \href{https://hexagonmath.org/2612.00776v1}{Hexagon 2612.00776v1}.
-\bibitem{roots} C.~D. Long, \emph{Convolution Roots and Excess Sign Changes of the Quicksort Density}, research preprint. \href{https://hexagonmath.org/2612.00777v1}{Hexagon 2612.00777v1}.
-\bibitem{fj} J.~A. Fill and S.~Janson, \emph{Smoothness and decay properties of the limiting Quicksort density function}, 2000. \href{https://arxiv.org/abs/math/0005235}{arXiv:math/0005235}.
-\bibitem{fh} J.~A. Fill and W.-C. Hung, \emph{QuickSort: improved right-tail asymptotics for the limiting distribution, and large deviations}, 2019. \href{https://arxiv.org/abs/1903.07775}{arXiv:1903.07775}.
+\section*{Computation and provenance}
+The complete verifier, run instructions and recorded comparisons are available at the fixed revision in \cite{code}. From \file{papers/shape/}, run \file{bash verify/run.sh}. The driver regenerates the moment and transform tables in a temporary directory. The calculation uses C++17 with FLINT, GMP and OpenMP, followed by Python with python-flint. In the reference run, the C++ programs used FLINT 3.4.0 and the Python interface used FLINT 3.6.0. Only the interval comparisons decide the inequalities. Decimal diagnostics in the output are for inspection. The proof depends on the implementation and the arithmetic libraries.
+
+OpenAI Codex generated proof arguments and manuscript text and assisted with the literature search, implementation, numerical verification and internal audits. The computational checks do not constitute formal verification of the analytic arguments.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bl}
+H.~J. Brascamp and E.~H. Lieb.
+On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation.
+\emph{Journal of Functional Analysis} \textbf{22} (1976), 366--389.
+\doi{10.1016/0022-1236(76)90004-5}.
+
+\bibitem{fhleft}
+J.~A. Fill and W.-C. Hung.
+On the tails of the limiting QuickSort density.
+\emph{Electronic Communications in Probability} \textbf{24} (2019), 1--11.
+\doi{10.1214/19-ECP213}. Numbering follows \arxiv{1808.00643v1}.
+
+\bibitem{fh}
+J.~A. Fill and W.-C. Hung.
+QuickSort: Improved right-tail asymptotics for the limiting distribution,
+and large deviations. Full version, \arxiv{1903.07775v1} (2019).
+Extended abstract in \emph{Proceedings of ANALCO 2019}, SIAM,
+87--93. \doi{10.1137/1.9781611975505.9}.
+
+\bibitem{fj}
+J.~A. Fill and S.~Janson.
+Smoothness and decay properties of the limiting Quicksort density function.
+In \emph{Mathematics and Computer Science: Algorithms, Trees,
+Combinatorics and Probabilities}, 53--64. Birkh\"auser, 2000.
+\doi{10.1007/978-3-0348-8405-1_5}. See also \arxiv{math/0005235v1}.
+
+\bibitem{flint}
+The FLINT team. \emph{FLINT: Fast Library for Number Theory}.
+\href{https://flintlib.org/}{Project and documentation}.
+
+\bibitem{Hoare}
+C.~A.~R. Hoare.
+Quicksort.
+\emph{The Computer Journal} \textbf{5} (1962), no.~1, 10--16.
+\doi{10.1093/comjnl/5.1.10}.
+
+\bibitem{J}
+S.~Janson.
+On the tails of the limiting Quicksort distribution.
+\emph{Electronic Communications in Probability} \textbf{20} (2015),
+no.~81, 1--7. \doi{10.1214/ECP.v20-4525}. See also \arxiv{1508.07230v2}.
+
+\bibitem{arb}
+F.~Johansson. Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic.
+\emph{IEEE Transactions on Computers} \textbf{66} (2017), 1281--1292.
+\doi{10.1109/TC.2017.2690633}.
+
+\bibitem{ks}
+C.~Knessl and W.~Szpankowski.
+Quicksort algorithm again revisited.
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+\textbf{3}(2), 43--64 (1999). \doi{10.46298/dmtcs.252}.
+
+\bibitem{bell}
+M.~Kwa\'snicki and T.~Simon, Characterisation of the class of
+bell-shaped functions, \emph{Math. Z.} \textbf{301} (2022), no.~3,
+2659--2683. \doi{10.1007/s00209-022-02997-7}. \arxiv{1910.07752v1}.
+
+\bibitem{left}
+C.~D. Long. Sharp left-tail bounds for the limiting Quicksort distribution.
+\href{https://hexagonmath.org/2612.00776v1}{Hexagon 2612.00776v1} (2026).
+
+\bibitem{roots}
+C.~D. Long. Convolution roots and excess sign changes of the Quicksort density.
+\href{https://hexagonmath.org/2612.00777v1}{Hexagon 2612.00777v1} (2026).
+
+\bibitem{code}
+C.~D. Long. \emph{Quicksort density verifier}, version \texttt{87d9bcd} (2026).
+\href{https://github.com/long-mathematics/quicksort-conjectures/tree/87d9bcde699a65d9fc0776a891936ac61f7529fc/papers/shape/verify}{Source code} and
+\href{https://github.com/long-mathematics/quicksort-conjectures/blob/87d9bcde699a65d9fc0776a891936ac61f7529fc/papers/shape/REPRODUCE.txt}{reproduction instructions}.
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/3.5.v}{Section~3.5(v), Gauss quadrature}.
+
+\bibitem{pyflint}
+The python-flint developers. \emph{python-flint}, version 0.9.0.
+\href{https://python-flint.readthedocs.io/en/latest/}{Documentation}.
+
+\bibitem{Reg}
+M.~R\'egnier.
+A limiting distribution for quicksort.
+\emph{RAIRO -- Theoretical Informatics and Applications}
+\textbf{23}(3), 335--343 (1989). \doi{10.1051/ita/1989230303351}.
+
+\bibitem{Ros}
+U.~R\"osler.
+A limit theorem for \textquotedblleft quicksort\textquotedblright.
+\emph{RAIRO -- Theoretical Informatics and Applications}
+\textbf{25}(1), 85--100 (1991). \doi{10.1051/ita/1991250100851}.
+
+\bibitem{tan}
+K.~H. Tan and P.~Hadjicostas. Some properties of a limiting distribution in Quicksort.
+\emph{Statistics \& Probability Letters} \textbf{25} (1995), 87--94.
+\doi{10.1016/0167-7152(94)00209-Q}.
+
+\bibitem{Zacharovas}
+V.~Zacharovas, \emph{On the exponential decay of the characteristic
+function of the quicksort distribution}, AofA 2016, Krak\'ow.
+\arxiv{1605.04018v1}.
+
 \end{thebibliography}
 \end{document}

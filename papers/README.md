@@ -1,6 +1,6 @@
 # Quicksort manuscripts
 
-**8 December 2026 · Hexagon has published Papers 1 and 2. Paper 3 awaits moderator review.** Each paper stands on its own. The audits for [Papers 1 and 2](../audit/manuscripts.md) and [Paper 3](../audit/convergence-rates.md) identify the results used from each source and the limits of the proposed theorems.
+**8 December 2026 · Hexagon has published Papers 1–3.** Each paper stands on its own. The audits for [Papers 1 and 2](../audit/manuscripts.md) and [Paper 3](../audit/convergence-rates.md) identify the results used from each source and the limits of the proposed theorems.
 
 | Paper | Read | Submitted source | Edit |
 |---|---|---|---|
@@ -42,7 +42,7 @@ All three submissions compiled successfully. Publication and mathematical peer r
 |---|---|---|---|---|
 | 1. Left-tail bounds | [2612.00776v1](https://hexagonmath.org/2612.00776v1) | 8 Dec 2026, 06:34 | math.PR / cs.DS | Published 8 Dec 2026 |
 | 2. Convolution roots and sign changes | [2612.00777v1](https://hexagonmath.org/2612.00777v1) | 8 Dec 2026, 06:39 | math.PR / cs.DS | Published 8 Dec 2026 |
-| 3. Convergence rates | `2612.00784` | 8 Dec 2026, 07:11 | math.PR / cs.DS | Awaiting moderator review |
+| 3. Convergence rates | [2612.00784v1](https://hexagonmath.org/2612.00784v1) | 8 Dec 2026, 07:11 | math.PR / cs.DS | Published 8 Dec 2026 |
 
 All three submissions list **Christopher D. Long** as sole contributor, name OpenAI Codex, and use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The declarations report primarily AI-generated text and no human verification at submission.
 

@@ -9,7 +9,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "output"
-PAPERS = ("left-tail", "sign-changes", "convergence-rates")
+PAPERS = ("left-tail", "sign-changes", "convergence-rates", "shape")
 
 
 def require(test, message):
@@ -20,6 +20,14 @@ def require(test, message):
 def build(name):
     source = (HERE / name / "main.tex").read_bytes()
     tex = source.decode("utf-8")
+    if name == "shape":
+        # Resolve only the manuscript's local TeX includes. Hexagon gets one file.
+        def inline(match):
+            part = (HERE / name / (match.group(1) + ".tex")).read_text()
+            return re.sub(r"\\input\{([a-z]+)\}", inline, part).rstrip()
+        tex = re.sub(r"\\input\{([a-z]+)\}", inline, tex)
+        require(r"\input" not in tex, "unexpanded TeX input")
+        source = tex.encode("utf-8")
     refs = re.findall(r"\\bibitem\{([^}]+)\}", tex)
     cites = re.findall(r"\\cite(?:\[[^]]*\])?\{([^}]+)\}", tex)
     used = {key.strip() for group in cites for key in group.split(",")}

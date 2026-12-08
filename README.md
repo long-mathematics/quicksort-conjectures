@@ -12,13 +12,13 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 |---|---|---|---|
 | [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) | [2612.00776v1](https://hexagonmath.org/2612.00776v1) | 8 Dec 2026, 06:34 | Published 8 Dec 2026 |
 | [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) | [2612.00777v1](https://hexagonmath.org/2612.00777v1) | 8 Dec 2026, 06:39 | Published 8 Dec 2026 |
-| [Sharp Kolmogorov and Wasserstein Rates for Quicksort](output/pdf/quicksort-convergence-rates.pdf) | `2612.00784` | 8 Dec 2026, 07:11 | Awaiting moderator review |
+| [Sharp Kolmogorov and Wasserstein Rates for Quicksort](output/pdf/quicksort-convergence-rates.pdf) | [2612.00784v1](https://hexagonmath.org/2612.00784v1) | 8 Dec 2026, 07:11 | Published 8 Dec 2026 |
 
 <!-- After each confirmed Hexagon submission, update this table and papers/README.md from the receipt. Link the identifier to the public record once available. Keep private receipt URLs out of the repository. -->
 
 All three papers compiled successfully. They list Christopher D. Long as sole contributor, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are filed under math.PR (Probability) with a cross-list in cs.DS (Data Structures and Algorithms). [Submission details and source archives](papers/README.md#hexagon-submissions) · [Audit of Papers 1 and 2](audit/manuscripts.md) · [Audit of Paper 3](audit/convergence-rates.md) · [Exact arithmetic checks](results/paper2.txt)
 
-- **Left-tail bounds.** The paper answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The later [shape draft](output/pdf/quicksort-shape.pdf#page=15) gives the prefactors and detects a nonconstant oscillation.
+- **Left-tail bounds.** The paper answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The later [shape draft](output/pdf/quicksort-shape.pdf#page=16) gives the prefactors and detects a nonconstant oscillation.
 - **Convolution roots and sign changes.** The paper excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
 - **Convergence rates.** The paper addresses both Fill–Janson rate conjectures, identifies the leading constants for Kolmogorov distance and every fixed finite Wasserstein order, and gives uniform corrections for the distribution function and lattice probabilities.
 
@@ -29,8 +29,8 @@ For ordinary Quicksort on distinct keys, let $`C_n`$ count key comparisons with 
 | Open question | What the current work gives |
 |---|---|
 | [Is the density unimodal? Is it log-concave?](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | A [computer-assisted proof draft](output/pdf/quicksort-shape.pdf) gives strictly negative log-density curvature everywhere and encloses the mode near −0.271635557400514. [Audit](audit/shape.md) · [Source](papers/shape/main.tex) · [Reproduce the finite checks](papers/shape/REPRODUCE.txt). Independent review is pending. |
-| [Is there a single left-tail constant?](https://dmtcs.episciences.org/en/articles/252) | The [expanded draft](output/pdf/quicksort-shape.pdf#page=15) gives a nonconstant correction with least period 2 log 2 − 1 on the double-log scale and derives the density and tail prefactors. |
-| [How often do derivatives change sign?](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | Let $`s_k`$ count sign changes of $`f^{(k)}`$. The [draft](notes/sign-changes.md) gives $`s_{11}\ge13`$ and $`s_k-k\to\infty`$. The [new count](output/pdf/quicksort-shape.pdf#page=12) gives exactly 1, 2, 3, 4, 5, 6, 7 and 10 simple zeros at orders 1 through 8. The growth rate remains open. |
+| [Is there a single left-tail constant?](https://dmtcs.episciences.org/en/articles/252) | The [expanded draft](output/pdf/quicksort-shape.pdf#page=16) gives a nonconstant correction with least period 2 log 2 − 1 on the double-log scale and derives the density and tail prefactors. |
+| [How often do derivatives change sign?](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | Let $`s_k`$ count sign changes of $`f^{(k)}`$. The [draft](notes/sign-changes.md) gives $`s_{11}\ge13`$ and $`s_k-k\to\infty`$. The [new count](output/pdf/quicksort-shape.pdf#page=13) gives exactly 1, 2, 3, 4, 5, 6, 7 and 10 simple zeros at orders 1 through 8. The growth rate remains open. |
 | [Which sources give almost-sure convergence of symbol costs?](https://arxiv.org/pdf/1202.2601#page=11) | A [weighted sufficient condition](notes/symbol-progress.md#1-an-iterated-logarithm-test) is sharp within a family of tests. It leaves some individual sources unclassified. |
 | [How much independence do adaptive pivot draws need?](https://arxiv.org/pdf/1502.05729#page=12) | [The answer depends on traversal](notes/pivot-progress.md). The cases of depth-first traversal skipping singleton draws and largest-first traversal on arbitrary inputs remain open here. |
 
