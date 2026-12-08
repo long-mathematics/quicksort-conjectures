@@ -75,6 +75,8 @@ For symmetric beta splits we obtain [global strict log-concavity on an open inte
 
 A [local transition](notes/beta-transition.md) near 12.009495398726 rules out global log-concavity for every larger parameter. From 12 through this transition a [certified window](notes/beta-window.md) covers all but less than $`8\times10^{-14}`$ of the mass. Whether log-concavity holds everywhere up to the transition is open. In the same parameter range, the [Gaussian test](notes/gaussian-criterion.md) now [excludes contacts](notes/gaussian-window.md) on $`[-5.2,31]`$ in the scale $`48\mu X_a`$ for every positive smoothing variance. The [uniform tail bounds](notes/README.md#split-tree-path-lengths) give no explicit cutoff yet.
 
+A [finite-tree test](notes/entropy-ranks.md) asks how a small head start changes the rank of one tree among independent copies. These rank probabilities determine the infimum of the parameters where log-concavity fails.
+
 ## Second adversarial audit
 
 The [eight reports](audit/README.md) cover twelve original notes and an auxiliary lemma. Their findings include a corrected [smoothing hypothesis](audit/transport.md) and a [reversed comparison of two input models](audit/equal-keys.md). The eight subsequent notes are identified in the [research index](notes/README.md). The earlier reports do not certify these extensions.
