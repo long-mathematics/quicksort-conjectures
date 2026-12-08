@@ -2,6 +2,8 @@
 
 **8 December 2026** · [Baseline c262c06](https://github.com/long-mathematics/quicksort-conjectures/tree/c262c06) · [Limit law](../notes/limit-law.md) · [Phase refinement](../notes/left-refinement.md)
 
+**Later results.** See the [pointwise derivative argument](../notes/left-derivatives.md) and [sign-change bounds](../notes/sign-changes.md). The latter use the cumulant calculation below for the finite certificate. The proof of diverging excess uses published tail control directly.
+
 **Verdict.** The bounded-error argument, the periodic refinement, the negative cumulant and the derivative sign-change implication survived this internal review. The new square tests below exclude every nontrivial integer convolution root, including a square root. This stronger statement needs independent review. The numerical evidence for unimodality and log-concavity remains inconclusive.
 
 ## Left-tail stress tests

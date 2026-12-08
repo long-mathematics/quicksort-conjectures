@@ -1,6 +1,6 @@
 # Literature search and status decisions
 
-**Search date 7 December 2026.** The scope is mathematical analysis of Quicksort, centered on key and symbol costs, the limiting distribution, duplicate keys, multi-pivot strategies, presortedness, perturbations and randomness. Quickselect, search trees and general probability enter when they bear directly on these questions. This is a curated register. An unresolved status means that no adequate resolution was located in the sources checked. It is not a priority or completeness claim.
+**Initial search 7 December 2026 · Targeted updates 8 December 2026.** The scope is mathematical analysis of Quicksort, centered on key and symbol costs, the limiting distribution, duplicate keys, multi-pivot strategies, presortedness, perturbations and randomness. Quickselect, search trees and general probability enter when they bear directly on these questions. This is a curated register. An unresolved status means that no adequate resolution was located in the sources checked. It is not a priority or completeness claim.
 
 ## Searches performed
 
@@ -44,4 +44,4 @@ On 8 December 2026 the arXiv all-fields query above still listed 147 records, wi
 4. **Symbol-cost nondegeneracy.** [Bindjeme and Fill](https://arxiv.org/pdf/1201.6444) prove it. Their paper leaves the actual variance constant unspecified. [Fill](https://arxiv.org/pdf/1202.2601) already proves moment convergence under explicit conditions.
 5. **Many duplicates and fixed small pivot counts.** [Wild, Theorem 5.1 and §12](https://www.wild-inter.net/publications/wild-2018.pdf) distinguishes his many-duplicates theorem from arbitrary profiles. [Optimal dual-pivot comparison strategies](https://arxiv.org/abs/1611.00258) and the [2026 multi-pivot results](https://arxiv.org/abs/2503.22334) should not be conflated with a claim of one universally best implementation.
 
-The [main register](../README.md) links to the exact formulations, dependencies, and attempts. Where a question is suggested by a theorem gap rather than explicitly conjectured, the notes say so.
+The [research index](../notes/README.md) links each question to its formulation, proof dependencies and checks. The [main register](../README.md) lists the remaining questions. Where a question is suggested by a theorem gap rather than explicitly conjectured, the notes say so.

@@ -2,6 +2,8 @@
 
 **8 December 2026.** Internal adversarial review of [optimal multi-pivot Quicksort](../notes/variants.md) and [polynomial-probability deviations](../notes/deviations.md). Both remain proposed proofs pending external review.
 
+**Later results.** The [specified selection-sort counterexample](../notes/pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions) uses a separate coefficient argument. The [stopped martingale](../notes/rare-tails.md) extends tail probabilities beyond the range of the lattice estimate reviewed here.
+
 ## Findings
 
 * The earlier multi-pivot argument used three small-list routines. Its count of possible exceptions did not guarantee a **single** implementation failing both the mean expansion and the rates. Adding a fourth elementary routine, fixing the phase and using truncated second moments gives simultaneous failure of the mean expansion, all minimal $`L^p`$ rates and the Kolmogorov rate for at least one fixed implementation. This counterexample concerns universality over the choices left open in the source.

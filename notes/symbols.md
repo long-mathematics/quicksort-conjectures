@@ -231,4 +231,4 @@ The [independent integral check](../code/symbol_integral_check.py) tests the uns
 
 - The [iterated-logarithm test](symbol-progress.md) narrows the gap to the [endpoint counterexample](endpoint.md). Is there a characterization for individual sources?
 - For independent fair bits, is there a useful closed form for $`V`$? The explicit series gives certified arithmetic bounds conditional on the derivation, without a closed-form simplification.
-- What are the sharp fluctuation scale and limiting law of the fixed-size residual $`(S_n-\mathbb E S_n)/n-Y`$ under the same coupling? The [fair-bit residual proof](symbol-progress.md) proposes a Gaussian limit and compares it with the Poisson model.
+- How do the residual scale and limiting law change for biased or dependent symbols? The [fair-bit calculation](symbol-progress.md#2-the-fixed-size-fair-bit-residual) treats independent fair bits and isolates the [effect of a Poisson clock](symbol-progress.md#3-a-poisson-clock-changes-the-leading-scale).

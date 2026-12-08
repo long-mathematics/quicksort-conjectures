@@ -1,12 +1,12 @@
 # Second adversarial proof audit
 
-This audit records the results at the baselines below. The [subsequent research drafts](../README.md#further-results-on-the-open-questions) extend several of them, including the identification of a specific 64-pivot implementation.
+The reports below describe the versions reviewed at the two linked baselines. The [research index](../notes/README.md) distinguishes eight later notes, including the [specified 64-pivot example](../notes/pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions). Links labeled **Later results** in individual reports point beyond the original audit scope.
 
 ## Remaining eight notes
 
 **8 December 2026** · [Baseline c262c06](https://github.com/long-mathematics/quicksort-conjectures/tree/c262c06) · [Reproduction instructions](../REPRODUCE.md)
 
-The second round now covers the twelve original research notes and a new auxiliary lemma. The four reports below review the eight outside the initial group. They distinguish general proofs from finite tests and numerical evidence. All revised claims remain AI-assisted research drafts awaiting independent mathematical review.
+The second round covered the twelve original research notes and one auxiliary lemma. The four reports below review the eight outside the initial group. They distinguish general proofs from finite tests and numerical evidence. All revised claims remain AI-assisted research drafts awaiting independent mathematical review.
 
 | Report and notes | Main outcome | Limits |
 |---|---|---|

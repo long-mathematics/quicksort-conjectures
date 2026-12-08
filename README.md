@@ -1,58 +1,52 @@
 # Quicksort conjectures
 
-**Research register · 8 December 2026**
-[Second proof audit](audit/README.md) · [Literature search](literature/README.md) · [arXiv search snapshot](literature/arxiv-index.txt) · [Reproduce the checks](REPRODUCE.md)
+[Research index](notes/README.md) · [Literature search](literature/README.md) · [Proof audits](audit/README.md) · [Reproduce the checks](REPRODUCE.md)
 
-This repository tracks mathematical questions about Quicksort and records proof attempts and their audits. It contains **AI-assisted research drafts**. The proposed proofs and counterexamples need independent mathematical review. No priority claim is made. A computational check covers only the stated calculation.
+This repository tracks open questions about Quicksort, from the shape of its limiting distribution to how pivot choices affect running time. The [research index](notes/README.md) connects all 21 notes to the original questions, mathematical arguments and computational evidence.
 
-Three distinctions matter. The classical model uses distinct keys and a uniform pivot at each call. A prescribed stream of dependent priorities is a different model. For repeated keys the partition rule matters as much as the pivot rule. Even for ordinary Quicksort the error under a particular coupling can be much larger than the minimum over all couplings.
+**Research status · 8 December 2026.** The proofs and counterexamples proposed here are AI-assisted drafts awaiting independent mathematical review. We mark a question open when neither our search nor our drafts supply a resolution. We make no priority claim.
 
 ## Major conjectures and explicit open questions
 
-The first column identifies the source of each question. The last column describes this repository's assessment, separately from the published record.
+For ordinary Quicksort on distinct keys, let $`C_n`$ count key comparisons with a fresh uniform pivot at each step. Write $`Z`$ for the limit in law of $`(C_n-\mathbb E C_n)/n`$, with density $`f`$ and distribution function $`F`$.
 
-| Source | Question | Current assessment |
-|---|---|---|
-| [Fill–Janson, revised p. 3](https://www.ams.jhu.edu/~fill/papers/quick_asy.pdf#page=4) | Are the Kolmogorov and minimal $`L^p`$ distances of order $`(\log n)/n`$? | [Proposed proof](notes/rates.md) with limiting constants for each fixed finite $`p\ge1`$ and a first lattice correction. |
-| [Fill–Hung, p. 5](https://arxiv.org/pdf/1903.07775#page=5) | Can the extra $`\log\log x`$ in the left-tail lower bounds be removed? | [Short proposed proof](notes/limit-law.md) using summable losses in balanced splits. Covers the density and derivative suprema. |
-| [Knessl–Szpankowski](https://dmtcs.episciences.org/en/articles/252) and [Fill–Hung, Remark 1.3](https://arxiv.org/pdf/1808.00643#page=3) | Is the bounded left-tail correction constant? What are the prefactors and pointwise derivative signs? | [Proposed pointwise ratios](notes/left-derivatives.md) imply eventual positivity of every fixed derivative on the left. **Still open** are constancy of the [periodic phase](notes/left-refinement.md) and the full multiplicative equivalents. |
-| [Knessl–Szpankowski, with corrections](https://arxiv.org/pdf/1903.07775#page=4) | What are the exact right-tail equivalents for the density, survival function, transform and derivatives? | [Proposed proof](notes/right-tail.md) by comparison and repeated smoothing. It leaves one shared positive normalization constant unspecified. |
-| [Fill, BIRS problem list](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | Is the limit density unimodal? Is it log-concave? | **Both open in this review.** A [fixed-spacing inequality](notes/left-derivatives.md#6-how-far-this-goes-toward-log-concavity) holds in the far left tail in the draft. [Numerical evidence and a failed closure argument](notes/limit-law.md) give a candidate mode near $`-0.271636`$. |
-| [Fill, same problem list](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | Is the law infinitely divisible? How often do the derivatives change sign? | The [negative twelfth cumulant](notes/limit-law.md) and [square test](audit/limit-law.md) exclude infinite divisibility and every nontrivial i.i.d. root. [Proposed sign counts](notes/sign-changes.md) give $`s_{11}\ge13`$ and $`s_k-k\to\infty`$. The first exceptional order is unknown. Numerical evidence suggests 8. |
-| [Wild, §12](https://www.wild-inter.net/publications/wild-2018.pdf#page=29) | Does the sampled fat-pivot estimate extend to arbitrary multisets? Which entropy handles rare keys? | [Proposed proof](notes/equal-keys.md) with a uniform additive $`O_k(n)`$ remainder, a truncated entropy for discrete sources, and a restricted multiway extension. A ratio claim requires growing entropy. |
-| [Holmgren et al., Remark 5](https://arxiv.org/pdf/2503.22334v2#page=4) | Does centered integrability suffice for uniqueness of the multi-pivot fixed point? | [Yes by truncation](notes/variants.md), also a consequence of general smoothing-transform theory. |
-| [Holmgren et al., after (2)](https://arxiv.org/pdf/2503.22334v2#page=3) | Do the fine mean expansion and both convergence bounds extend to all fixed pivot counts? | [Specified counterexample](notes/pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions) at 64 pivots. Straight selection sort for both pivots and terminal lists fails all three extensions on a common subsequence, according to the draft. |
-| [Fill, Remark 3.2(f)](https://arxiv.org/pdf/1202.2601#page=11) | When do normalized symbol costs converge almost surely? | [Proposed iterated-logarithm test](notes/symbol-progress.md) for fixed and Poisson sample sizes. Any asymptotically smaller weight in this family admits counterexamples. A criterion for individual sources remains open. |
-| [Fouz et al., conclusion](https://arxiv.org/pdf/0904.3898) | Can a density cap replace uniform additive noise with reciprocal width? | For [sorting](notes/noise-progress.md), the proposed transfer fails in general and holds under unimodality. [Worst-rank Find](notes/noise-find.md) retains the bound for every capped density. The sharper median bound [fails in general](notes/smoothed.md). For log-concave noise the [median bounds](notes/noise-find.md) describe the transition on both sides of noise width two. |
-| [Sen, §5.1](https://arxiv.org/pdf/2506.08261v3) | How much does high confidence cost? What if almost all runs are singletons? Can the sort work in place? | [Proposed bounds and construction](notes/adaptive.md) for distinct keys. Two rotated halves require an extra $`n\log n/\log\log n`$ scale for polynomial confidence under the original test. |
-| [Sen, §5.1](https://arxiv.org/pdf/2506.08261v3) | Can a sort adapt to the entropy of shuffled monotone subsequences? | **Covered in later work** for distinct keys by [SkeletonSort, October 2026](https://arxiv.org/pdf/2610.15828v1). [Our draft](notes/adaptive.md) adds a high-probability argument. |
-
-## Other questions worth pursuing
-
-| Question | Evidence and remaining gap |
+| Open question | What the current work gives |
 |---|---|
-| How many independent pivot choices are necessary? | [Three-wise for global schedules](notes/limited-independence.md) in the draft. For [adaptive draws](notes/pivot-progress.md), no fixed level works for stable left-first depth-first traversal with singleton draws. Pairwise suffices for largest-first on monotone inputs. Largest-first on arbitrary inputs and depth-first without singleton draws remain open here. |
-| What is the limiting variance of fair-bit comparisons? | [Bindjeme–Fill](https://arxiv.org/pdf/1201.6444) prove positivity. The proposed [covariance series](notes/symbols.md) gives $`2.191382478966\le V\le 2.191382485028`$. The [residual note](notes/symbol-progress.md) gives Gaussian limits at different scales for fixed and Poisson sizes. A closed form for $`V`$ remains unknown here. |
-| How far into the tails does a finite array follow the limit? | The [polynomial range](notes/deviations.md) includes relative errors for individual lattice masses. A [martingale bound](notes/rare-tails.md) extends relative **tail probability** estimates to stretched-exponential levels. The optimal ranges remain open. |
-| Which implementation details change the conclusions? | See the [specified multi-pivot example](notes/pivot-progress.md), [equal-key partition models](notes/equal-keys.md), [noise shapes](notes/noise-progress.md) and [adaptive stopping rules](notes/adaptive.md). A result for an entire class need not give the sharp answer for a specific program. |
+| [Is the density unimodal? Is it log-concave?](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | A [numerical mode](results/shape.txt) near $`-0.271636`$ and a proposed [fixed-spacing inequality](notes/left-derivatives.md#6-how-far-this-goes-toward-log-concavity) far to the left. The inequality does not control arbitrarily small spacings at a common threshold. |
+| [Is there a single left-tail constant?](https://dmtcs.episciences.org/en/articles/252) | The [rate calculation](notes/left-refinement.md#the-unresolved-step) permits a periodic correction. Its constancy and the full multiplicative prefactors remain undecided. |
+| [How often do derivatives change sign?](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) | Let $`s_k`$ count sign changes of $`f^{(k)}`$. The [draft](notes/sign-changes.md) gives $`s_{11}\ge13`$ and $`s_k-k\to\infty`$. The first exceptional order and the growth rate remain open. |
+| [Which sources give almost-sure convergence of symbol costs?](https://arxiv.org/pdf/1202.2601#page=11) | A [weighted sufficient condition](notes/symbol-progress.md#1-an-iterated-logarithm-test) is sharp within a family of tests. It leaves some individual sources unclassified. |
+| [How much independence do adaptive pivot draws need?](https://arxiv.org/pdf/1502.05729#page=12) | [The answer depends on traversal](notes/pivot-progress.md). The cases of depth-first traversal skipping singleton draws and largest-first traversal on arbitrary inputs remain open here. |
 
 ## Further results on the open questions
 
-The following drafts extend the work covered by the [second audit](audit/README.md). They have not received independent peer review.
+The entries below summarize proposed results. The [full index](notes/README.md) gives the hypotheses and distinguishes recent extensions from the earlier audits.
 
-* **Density and tails.** [Stopping the recursion by mass](notes/left-derivatives.md) gives the proposed left-tail ratio $`f^{(k)}(-x)\sim I'(x)^k f(-x)`$ for each fixed $`k`$. Together with [the right tail](notes/right-tail.md) and analyticity, this would imply finitely many real zeros for each derivative. The [lower bounds on sign changes](notes/sign-changes.md) are independent of these derivative asymptotics. The [finite-array estimate](notes/rare-tails.md) covers both tails down to $`e^{-n^{1/8}}`$ using published inputs. Two extensions use the draft tail results.
-* **Symbol comparisons.** For fair bits the proposed [residual law](notes/symbol-progress.md) gives variance asymptotic to $`2n(\log n)^3/(3(\log 2)^2)`$ at fixed size. A Poisson clock changes this to $`t(\log t)^4/(\log 2)^2`$. Both statements concern the same coupling to the limiting random variable.
-* **Pivot rules.** The [adaptive construction](notes/pivot-progress.md) forces expected cost $`\Omega_k(n^{1+1/(2k+4)})`$ for every fixed independence level $`k`$ under the stated depth-first convention. The same note analyzes a fully specified 64-pivot algorithm.
-* **Noise.** The proposed sharp worst expected sorting cost is $`\Theta(n\log n+\min\{n^2,n\sqrt{n\phi}\})`$ over shifts in the unit interval and common noise densities capped by $`\phi`$. See the [upper bound and first-pivot example](notes/noise-progress.md), the [matching median-of-three example](notes/noise-median-lower.md) and the [separate selection bounds](notes/noise-find.md). All these algorithms partition stably.
+| Topic | Proposed result |
+|---|---|
+| [Convergence rates](notes/rates.md) | Leading constants at scale $`(\log n)/n`$ for Kolmogorov distance and each fixed finite Wasserstein order $`p\ge1`$. |
+| [Density derivatives](notes/left-derivatives.md) | Every fixed derivative is eventually positive on the left. Together with the [right-tail argument](notes/right-tail.md) and analyticity, this would imply finitely many real zeros at each order. |
+| [Finite arrays](notes/rare-tails.md) | Relative tail probabilities on both sides down to $`e^{-n^{1/8}}`$ using published inputs. The [individual lattice masses](notes/deviations.md) have a separate proof over a narrower range. |
+| [Divisibility](audit/limit-law.md) | Polynomial square tests exclude every nontrivial i.i.d. convolution root of the limit law. |
+| [Fair-bit costs](notes/symbol-progress.md#2-the-fixed-size-fair-bit-residual) | Gaussian residuals under the natural coupling. A Poisson sample size changes the leading variance by a logarithmic factor. |
+| [Pivot randomness](notes/limited-independence.md) | Three-wise independence suffices for two global schedules. No fixed level suffices for [stable left-first depth-first traversal](notes/pivot-progress.md#1-no-fixed-independence-level-suffices-for-one-depth-first-convention) when each singleton consumes a draw. |
+| [64 pivots](notes/pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions) | Straight selection sort for pivots and terminal lists gives a specific counterexample to the proposed finer mean expansion and both distributional rates on a common subsequence. |
+| [Repeated keys](notes/equal-keys.md) and [adaptive sorting](notes/adaptive.md) | An additive entropy estimate for arbitrary multiset profiles and a sharp confidence cost for the original ascending-run stopping rule. |
+| [Sorting under noise](notes/noise-progress.md) and [selection under noise](notes/noise-find.md) | A density cap alone does not preserve the uniform-noise sorting bound. With stable partitions and pivots between endpoint values, [selecting the maximum](notes/noise-find.md#9-a-fixed-target-already-attains-the-worst-order) already attains the worst-rank order over inputs and capped densities. |
+
+## Other questions worth pursuing
+
+* **Order eight.** [Two Fourier runs](results/shape-orders.txt) found ten sign changes of the eighth derivative on $`[-2,4]`$. Rigorous bounds at the eleven sample points would certify at least ten changes. Showing that eight is first would also require global upper bounds at orders one through seven.
+* **Beyond equal factors.** Can $`Z`$ be the sum of two independent, nondegenerate variables with different laws? The [root tests](results/roots.txt) require identical factors.
+* **Finite arrays.** Where does relative approximation break down for [tail probabilities](notes/rare-tails.md) and for [single lattice masses](notes/deviations.md)?
+* **Algorithm variants.** What are the sharp rates for moderate numbers of pivots, and how far does the [multiway entropy bound](notes/equal-keys.md#a-bounded-family-of-multiway-schemes) extend beyond its stated family?
 
 ## Second adversarial audit
 
-The [audit index](audit/README.md) covers all twelve original notes and a new [bound for mixed noise bands](notes/bands.md). Four parallel reviews examined the eight remaining notes. The [limit-law audit](audit/limit-law.md) derives a second cumulant recurrence and excludes even a convolution square root by exact arithmetic. The [multi-pivot audit](audit/variants.md) gives simultaneous failure of three conjectured refinements for one implementation. The [symbol-cost audit](audit/symbols.md) checks the covariance formula against the original integral. The [adaptive and noise audit](audit/adaptive.md) examines the algorithm and input assumptions behind each bound.
-
-The first four reviews covered convergence rates, the right tail, equal keys and limited independence. No fatal gap was found in the four main claims within their stated models. Two overbroad statements did fail. The smoothing lemma needs a fixed bump exponent. The comparison of multiset and i.i.d. expectations in Wild §3.3 reverses for a one-record pivot sample under Algorithm 1. The [direct entropy argument](notes/equal-keys.md) does not depend on that comparison.
+The [eight reports](audit/README.md) cover twelve original notes and an auxiliary lemma. Their findings include a corrected [smoothing hypothesis](audit/transport.md) and a [reversed comparison of two input models](audit/equal-keys.md). The eight subsequent notes are identified in the [research index](notes/README.md). The earlier reports do not certify these extensions.
 
 ## Where to start checking
 
-The shortest proofs to audit are the left-tail recursion, integrable fixed-point uniqueness and the monotone-chain argument for three-wise independence. The most consequential longer steps are the random-scale smoothing construction in [the transport note](notes/rates.md), the tail kernel and boundary comparison in [the right-tail note](notes/right-tail.md), and the nested-interval covariance equation in [the symbol note](notes/symbols.md).
+For a short proof, read the [balanced-split recursion](notes/limit-law.md#1-the-left-tail-at-bounded-logarithmic-error). For an exact calculation, compare the [sign-change proof](notes/sign-changes.md) with its [integer verifier](scripts/check_signs.py) and [saved interval](results/signs.txt).
 
-The [literature record](literature/README.md) explains which earlier open questions are already settled and which search limitations remain. The [mathematical checks](REPRODUCE.md) run offline. The optional browser check verifies the public GitHub pages.
+Run `./check.sh` for the 18 offline checks. [Reproduction instructions](REPRODUCE.md) also cover the numerical experiments and live GitHub rendering check. The [literature record](literature/README.md) describes the arXiv and Hexagon searches, including what the [147-record snapshot](literature/arxiv-index.txt) covers.

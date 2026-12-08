@@ -2,6 +2,8 @@
 
 **Reviewed 7 December 2026.** I checked the [proof draft](../notes/limited-independence.md) against [Knudsen and Stöckel, Table 2 and §6](https://arxiv.org/pdf/1502.05729#page=11). I found no counterexample or outstanding proof gap in the proposed three-wise upper bound or the pairwise lower bound **for precomputed schedules and ordinary key comparisons**. This is an internal audit. It does not establish novelty, a sharp running-time bound under arbitrary implementations, or a threshold for random positions in the current subarray.
 
+**Later results.** A [separate analysis of adaptive positions](../notes/pivot-progress.md#1-no-fixed-independence-level-suffices-for-one-depth-first-convention) distinguishes depth-first traversal with singleton draws from processing the largest list first.
+
 ## Attempts to break the argument
 
 | Objection | Resolution |

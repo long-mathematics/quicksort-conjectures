@@ -4,7 +4,7 @@
 
 ## 1. No fixed independence level suffices for one depth-first convention
 
-[Knudsen and Stöckel, §6](https://arxiv.org/pdf/1502.05729#page=11) distinguish selecting a random position in each new subproblem from the two global schedules analyzed in their paper. An adaptive formulation needs to specify which random numbers are used at the calls. Consider this conventional implementation on distinct keys.
+[Knudsen and Stöckel, §6, pp. 11–12](https://arxiv.org/pdf/1502.05729#page=12) distinguish selecting a random position in each new subproblem from the two global schedules analyzed in their paper. An adaptive formulation needs to specify which random numbers are used at the calls. Consider this conventional implementation on distinct keys.
 
 * Partition stably and visit the smaller-*rank* side first, regardless of its size. Complete that entire subtree before visiting the larger-rank side.
 * Number the nonempty calls from time $`0`$ in this order. At a size-$`m`$ call use position $`1+\lfloor m U_t\rfloor`$. A singleton consumes one draw and performs no comparisons. The $`n`$ fractions are $`k`$-wise independent continuous uniforms.

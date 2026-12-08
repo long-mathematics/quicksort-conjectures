@@ -2,6 +2,8 @@
 
 **Internal adversarial audit, 8 December 2026.** The [adaptive note](../notes/adaptive.md) and [noise note](../notes/smoothed.md) concern distinct keys and stable partitions. In the former, fresh pivot choices provide randomness. In the latter, input perturbations provide randomness and the pivot rule is deterministic. None of the lower bounds here presumes that an implementation that scrambles each subarray preserves the same bad instance.
 
+**Later results.** The [sorting upper bound](../notes/noise-progress.md), [matching median-of-three lower bound](../notes/noise-median-lower.md) and [selection analysis](../notes/noise-find.md) extend the noise results reviewed here.
+
 ## Adaptive sorting
 
 [Sen v3, Lemma 7, Figure 7 and §5.1](https://arxiv.org/pdf/2506.08261v3) identifies the runs with ascents of the inverse permutation, gives the original stopping rule and poses the further questions. The high-confidence result analyzes that original randomized rule. The many-singletons upper bound changes the test to accept a decreasing list too. Its matching lower bound requires a comparison sort correct on all inputs, even though its cost is evaluated on a specified class. With a promise that the input is decreasing, for example, simply reversing it needs no comparisons.

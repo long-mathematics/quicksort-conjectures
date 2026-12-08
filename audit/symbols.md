@@ -2,6 +2,8 @@
 
 **Verdict, 8 December 2026.** Retain the [almost-sure result and variance formula](../notes/symbols.md) and the [counterexample](../notes/endpoint.md) as proposed proofs. This internal review found no remaining mathematical obstruction in the stated model. It exposed a useful simplification of the one-sided covariance limit and clarified several conditioning and convergence steps. A sharp necessary and sufficient condition for almost-sure convergence remains open here.
 
+**Later results.** The [weighted convergence test and fair-bit residual laws](../notes/symbol-progress.md) build on the arguments reviewed here. The weighted test gives a condition sufficient for a whole class of sources. Necessity for an individual source is a different question.
+
 ## Source checks
 
 [Fill, §2.1](https://arxiv.org/pdf/1202.2601#page=5) allows arbitrary continuous word sources on a finite ordered alphabet. The keys are independent and identically distributed, while symbols inside each key need not be stationary. His [Theorem 3.1 and Remark 3.2(f)](https://arxiv.org/pdf/1202.2601#page=10) concern the continuous-time $`L^p`$ limit and the question of almost-sure convergence. [Theorem 4.1](https://arxiv.org/pdf/1202.2601#page=14) assumes a strictly larger exponent parameter $`p'>p\ge2`$. Thus the proposed power condition covers all those fixed-size hypotheses. The endpoint example addresses sufficiency of the continuous-time $`p=2`$ hypothesis for almost-sure convergence. It makes no adverse claim about either published theorem.

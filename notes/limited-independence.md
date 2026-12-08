@@ -4,7 +4,7 @@
 
 ## Status by model
 
-[Knudsen and Stöckel, ESA 2015, Table 2, §6 and Appendix A.1](https://arxiv.org/pdf/1502.05729) analyze two fixed priority schedules on $`n`$ distinct keys. In Setting 1, precompute $`n`$ uniform key indices with replacement, process the pivots in this order, then clean up any remaining keys. In Setting 2, assign continuous uniform priorities to the keys and process them in increasing order. The independence assumption applies to the individual indices or priorities. Complexity below is the supremum of expected key comparisons over admissible laws and inputs fixed before the randomness. [Kesselheim and Mehlhorn, Lecture 13, §7.1](https://www.mpi-inf.mpg.de/fileadmin/inf/d1/teaching/summer16/random/LimitedRandomness.pdf#page=7) explicitly ask whether two or three independent coordinates suffice.
+[Knudsen and Stöckel, ESA 2015, Table 2](https://arxiv.org/pdf/1502.05729#page=6), [§6](https://arxiv.org/pdf/1502.05729#page=12) and Appendix A.1 analyze two fixed priority schedules on $`n`$ distinct keys. In Setting 1, precompute $`n`$ uniform key indices with replacement, process the pivots in this order, then clean up any remaining keys. In Setting 2, assign continuous uniform priorities to the keys and process them in increasing order. The independence assumption applies to the individual indices or priorities. Complexity below is the supremum of expected key comparisons over admissible laws and inputs fixed before the randomness. [Kesselheim and Mehlhorn, Lecture 13, §7.1](https://www.mpi-inf.mpg.de/fileadmin/inf/d1/teaching/summer16/random/LimitedRandomness.pdf#page=7) explicitly ask whether two or three independent coordinates suffice.
 
 | Independence | Expected comparisons in either setting | Evidence |
 |---|---|---|
