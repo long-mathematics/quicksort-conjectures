@@ -1,0 +1,4 @@
+Fourier tails [5.92862e-22 +/- 3.48e-29] [1.81266e-20 +/- 1.13e-26] [5.76964e-19 +/- 3.32e-25] [2.02113e-17 +/- 9.26e-24] [9.52712e-16 +/- 4.13e-22]
+Sign boxes outside the contact window 20644
+Probability outside [-5.75, 42] [7e-14 +/- 5.73e-15]
+All signs are strictly negative outside the contact window in the tested range.

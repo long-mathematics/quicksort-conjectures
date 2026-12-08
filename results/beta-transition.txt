@@ -10,6 +10,7 @@ alpha, D, Dx, Dxx, Da at xstar
 Upper bound for absolute slope in bracket [1.268289785e-17 +/- 4.37e-27]
 Distance of critical point from xstar is below 2e-11
 Contact in original X scale [0.17412071739 +/- 2.35e-12]
+Local Gaussian variance derivative in the Z scale [0.53039 +/- 6.29e-6]
 Local sign boxes 32
 Upper bound for max D at left endpoint [-4.222639605e-20 +/- 2.01e-31]
 Lower bound for max D at right endpoint [4.732943690e-20 +/- 3.79e-30]

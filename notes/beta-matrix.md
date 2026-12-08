@@ -25,6 +25,8 @@ Conversely, suppose there are $`u<v`$ at which the logarithmic derivative strict
 
 Polynomials are dense in $`L^2(\nu)`$ for $`d\nu=(1+|z|)(f+|f'|)\,dz`$. In fact any orthogonal element $`a`$ gives a finite signed measure $`a\,d\nu`$ with a two-sided exponential moment by Cauchy–Schwarz. Its Fourier transform is analytic on a strip with every Taylor coefficient at zero vanishing, so uniqueness of Fourier transforms gives $`a=0`$ almost everywhere. Approximate $`h`$ by polynomials in this space. Their squares converge to $`h^2`$ in $`L^1(\nu)`$, so the four integrals against $`f,zf,-f',-zf'`$ converge. These are exactly the quantities in the test after integrating by parts. The strict violation persists for some polynomial.
 
+The [Gaussian criterion](gaussian-criterion.md) replaces the family of all polynomial squares by Gaussian weights with arbitrary center and variance. It also gives a stationary point test for an entire parameter interval.
+
 ## Constructing a witness from the beta split
 
 Write $`U\sim\operatorname{Beta}(\alpha,\alpha)`$, $`\mu=\mathbb E[-U\log U-(1-U)\log(1-U)]`$ and let $`X`$ be the centered limit of [Broutin and Holmgren, Theorem 2.1](https://arxiv.org/pdf/1102.2541#page=6). Use $`Z=4\alpha\mu X`$, which preserves log-concavity. With $`a_k=\mathbb E Z^k`$ set

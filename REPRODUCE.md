@@ -4,10 +4,11 @@ The [shape proof verifier](papers/shape/REPRODUCE.txt) runs separately with FLIN
 
 The [beta-split counterexample](notes/beta-shape.md) uses only Python and `python-flint==0.9.0`. Run `python3 scripts/check_beta_shape.py` and compare with the [recorded output](results/beta-shape.txt). This standalone check does not require the full shape verifier.
 
-The following checks use the same Python dependency. The beta transition, continuum and Beta(2,2) checks use multiprocessing with `fork`. The first two import the moment recurrence in `scripts/check_beta_matrix.py`. The recorded outputs include diagnostics. The interval comparisons in each script decide success.
+The following checks use the same Python dependency. The beta window, transition, continuum and Beta(2,2) checks use multiprocessing with `fork`. The first three use the moment recurrence in `scripts/check_beta_matrix.py`. The window check shares its frequency solver with the transition check. Use fewer workers if memory is limited. The recorded outputs include diagnostics. The interval comparisons in each script decide success.
 
 | Run from the repository root | Mathematical argument | Output |
 |---|---|---|
+| `python3 scripts/check_beta_window.py --jobs 32` | [Wider spatial interval from 12 through the transition](notes/beta-window.md) | [Curvature and mass](results/beta-window.txt) |
 | `python3 scripts/check_beta_transition.py --jobs 26` | [Local beta threshold and failure up to 12.75](notes/beta-transition.md) | [Interval tests](results/beta-transition.txt) |
 | `python3 scripts/check_beta_continuum.py --jobs 20` | [All real beta parameters from 12.75 through 35](notes/beta-continuum.md) | [Polynomial tests](results/beta-continuum.txt) |
 | `python3 scripts/check_beta2.py` | [Highest point and compact curvature at 2](notes/beta2.md) | [Inversion check](results/beta2.txt) |

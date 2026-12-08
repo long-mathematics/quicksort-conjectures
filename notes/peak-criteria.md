@@ -57,6 +57,8 @@ At size $`n=1`$ the condition is $`|u|\le\sqrt{3m_2}`$. The intervals shrink to 
 
 ## When is the density log-concave?
 
+The [Gaussian test](gaussian-criterion.md) gives an equivalent formulation with only two continuous variables. The infinite tests below use moments of the original law alone.
+
 **Theorem 2.** Index the rows and columns of $`B_n`$ by pairs $`(i,j)`$ of nonnegative integers with $`i+j\le n`$. For row $`(i,j)`$ and column $`(k,l)`$ put $`a=i+k,\ d=j+l`$ and set
 ```math
  (B_n)_{(i,j),(k,l)}

@@ -33,6 +33,8 @@ The curves use the midpoints of the Fourier enclosures. The horizontal axis show
 
 We conjecture that the entire set is $`(0,a_*]`$. Proving this would require controlling the rest of the line and the smaller parameters. Even equality of the largest parameter with $`a_*`$ has not been proved. The [separate check at 2](beta2.md) and the [left-tail theorem](beta-left-curvature.md) illustrate the distinction between compact and global assertions.
 
+The [wide-window check](beta-window.md) extends the spatial interval for the parameters from 12 through $`a_*`$. The [Gaussian criterion](gaussian-criterion.md#what-the-gaussian-test-detects-at-the-local-threshold) describes how rapidly the local failure disappears under smoothing. The [tail argument](beta-right-curvature.md) now proves strict negativity on the whole line for parameters in some neighborhood of 1.
+
 ## 1. Reduction to bounds on a rectangle
 
 The [verifier](../scripts/check_beta_transition.py) establishes these inequalities. For a parameter derivative the bound is for almost every $`a`$ at each fixed $`x`$, with local Lipschitz continuity as proved below.

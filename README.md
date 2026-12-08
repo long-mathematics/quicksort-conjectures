@@ -71,7 +71,9 @@ The entries below summarize proposed results. The [full index](notes/README.md) 
 
 ## Beyond uniform pivots
 
-For symmetric beta splits, a [computer-assisted proof](notes/beta-transition.md) locates a local loss of log-concavity near parameter 12.009495398726 and proves failure for every larger parameter. Whether this is the first failure anywhere in the density remains open. At [parameter 2](notes/beta2.md), strict log-concavity holds on an interval containing all but about $`4.013\times10^{-25}`$ of the probability. See the [split-tree research index](notes/README.md#split-tree-path-lengths) for the other families and tail results.
+For symmetric beta splits we obtain [global strict log-concavity on an open interval around parameter 1](notes/beta-right-curvature.md). At [parameter 2](notes/beta2.md), strict log-concavity holds on an interval containing all but about $`4.013\times10^{-25}`$ of the probability.
+
+A [local transition](notes/beta-transition.md) near 12.009495398726 rules out global log-concavity for every larger parameter. From 12 through this transition a [certified window](notes/beta-window.md) covers all but less than $`8\times10^{-14}`$ of the mass. Whether log-concavity holds everywhere up to the transition is open. The [Gaussian test](notes/gaussian-criterion.md) and [uniform tail bounds](notes/README.md#split-tree-path-lengths) give two ways to approach the remaining problem.
 
 ## Second adversarial audit
 

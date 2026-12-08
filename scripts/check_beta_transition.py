@@ -275,7 +275,7 @@ q = A(".015")
 bad = A(".002")
 
 
-def weights():
+def weights(*, derivative=True):
     """Bounds uniform in the parameter, including the omitted Fourier tail."""
     assert (1 + A(1) / 11**2).sqrt() < A("1.0042")
     assert 12 / A("11.25") ** 2 < A(".095")
@@ -300,6 +300,9 @@ def weights():
         return (-b * L).exp() * L**k / (b - A(k) / L)
 
     T = [B**2 * base(k) / (1 - 2 ** (k + 1) * (q + bad)) for k in range(5)]
+    if not derivative:
+        print("Fourier tails", *[v.str(6) for v in T])
+        return T, None
     S = []
     for k in range(3):
         den = 1 - 2 ** (k + 1) * (q + bad) - 22 * q
@@ -388,6 +391,11 @@ def verify(data):
     location = (xstar + A(0, "2e-11")) / (48 * mean_entropy)
     assert A("0.174120717390") < location < A("0.174120717393")
     print("Contact in original X scale", location.str(15))
+    # At the double contact the heat derivative of D is half of D_xx.
+    _, _, dxx, da = evals(bracket, A(0, "2e-11"))
+    speed = -2 * da / dxx
+    print("Local Gaussian variance derivative in the Z scale", speed.str(10))
+    assert A("0.5303") < speed < A("0.5305")
 
     def box(left, right, bottom, top, depth):
         alpha = left.union(right)
