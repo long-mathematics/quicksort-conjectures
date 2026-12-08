@@ -1,0 +1,5 @@
+Constants and compact tilt checks passed.
+Real-tilt and moment checks passed.
+Contour, centered derivative and bootstrap checks passed.
+Inversion loss upper estimate [47.99084426349 +/- 2.92e-12]
+Original and Gaussian right cutoff checks passed.

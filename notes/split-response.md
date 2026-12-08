@@ -17,7 +17,7 @@ For $`s>0`$ this is the parameter derivative when the **total variance** $`V(a)+
 
 **Theorem.** If the [total rank decrease](transition-singularities.md) has any singularity in $`(0,a_*)`$, at least one of the following occurs.
 
-1. At $`a_*`$ there is a positive last smoothing variance. Every contact at that variance lies outside $`[-5.2,31]`$ in the scale $`c=48`$.
+1. At $`a_*`$ there is a positive last smoothing variance. Every contact at that variance lies outside $`[-6.625,72]`$ in the scale $`c=48`$.
 2. For **every** $`\gamma>0`$ there exist $`0<a<a_*`$ and $`s>0`$ such that $`h_{a,s}`$ is log-concave, has a curvature zero, and at **all** its curvature zeros simultaneously
 ```math
  \boxed{\quad
@@ -28,7 +28,7 @@ At a quadratic contact the residual must oppose and strictly exceed the positive
 
 **Proof.** By the [first singularity theorem](transition-singularities.md), some parameter below $`a_*`$ fails. Let $`S(a)`$ be the least smoothing variance giving log-concavity. It is continuous and bounded on $`[0,a_*]`$ by the [Gaussian criterion](gaussian-criterion.md#why-a-zero-third-moment-can-be-required) and the uniform estimates through zero in [the endpoint](beta-zero.md), [left-tail](beta-left-zero.md) and [right-tail](beta-right-curvature.md) arguments. In detail, these estimates confine all zeros at positive smoothing variance to a common bounded set of positions and variances. A positive subsequential limit of last variances thus gives a zero at that variance for the limiting parameter. Conversely a strict violation at any smaller positive variance persists locally. This proves continuity, also at zero.
 
-If $`S(a_*)>0`$ use the [Gaussian window](gaussian-window.md) to get the first alternative. Otherwise maximize $`a^\gamma S(a)`$ on $`[0,a_*]`$. It vanishes at both ends and has a positive interior maximum $`M`$. For a failure below 1 use $`[0,1]`$ instead, since $`S(1)=0`$. At a maximizer $`a`$, set $`s=S(a)`$. For $`b`$ nearby, the variance $`M b^{-\gamma}`$ is at least $`S(b)`$. Thus for each contact $`y`$ the function $`b\mapsto L(b,M b^{-\gamma},y)`$ attains a maximum of zero at $`a`$. Differentiation gives $`\partial_a L=(\gamma s/a)L_{yy}/2`$. This proves (2), including at multiple or degenerate contacts. No derivative of $`S`$ is required. This is a signed version of the [weighted maximum argument](gaussian-criterion.md#three-equations-for-a-whole-parameter-interval).
+If $`S(a_*)>0`$ use the [extended Gaussian window](critical-window.md) to get the first alternative. Otherwise maximize $`a^\gamma S(a)`$ on $`[0,a_*]`$. It vanishes at both ends and has a positive interior maximum $`M`$. For a failure below 1 use $`[0,1]`$ instead, since $`S(1)=0`$. At a maximizer $`a`$, set $`s=S(a)`$. For $`b`$ nearby, the variance $`M b^{-\gamma}`$ is at least $`S(b)`$. Thus for each contact $`y`$ the function $`b\mapsto L(b,M b^{-\gamma},y)`$ attains a maximum of zero at $`a`$. Differentiation gives $`\partial_a L=(\gamma s/a)L_{yy}/2`$. This proves (2), including at multiple or degenerate contacts. No derivative of $`S`$ is required. This is a signed version of the [weighted maximum argument](gaussian-criterion.md#three-equations-for-a-whole-parameter-interval).
 
 In either alternative the leftmost contact must also satisfy the [split posterior inequalities](split-contact.md). For $`a\ge1`$ and positive spatial score the [tilted variance bounds](tilt-convolution.md#consequences-for-possible-contacts) apply after rescaling to entropy units. Either alternative alone witnesses failure by strict log curvature after positive Gaussian smoothing of a log-concave law.
 
@@ -162,3 +162,28 @@ Here are the additional error bounds for that quadrature. Use the same rectangle
    +1080\cdot8\cdot10^{-14}.
 ```
 Replacing the density factors on the retained rectangle by their truncated versions costs at most $`48\cdot 2\cdot 9\cdot 120\cdot10^{-15}`$. On the same complex discs use $`|u/v|<1.02`$, $`|1/v|\le1/0.497`$, $`|uv|<0.26`$ and the strip bounds. The modulus of the integrand is below $`10^{10}`$. Hence the product quadrature error is at most $`4\cdot48\cdot0.5\cdot10^{10}4^{-40}/(1-1/4)`$. The added radius $`10^{-9}`$ covers the sum of all these errors before division by $`f_a(y)`$.
+
+## What remains after the two tail cutoffs
+
+At the known contact the bounds above imply
+```math
+ 0.096<\frac{-\mathcal R}{V'L_{yy}/2}<0.099 .
+```
+In particular the opposing residual is less than one tenth of the variance term throughout a neighborhood on the contact set, by continuity. There is a unique nearby contact curve for $`a>a_*`$ sufficiently close. Its variance has right derivative in $`(0.5303,0.5305)`$ at $`a_*`$, in the scale $`c=48`$. Indeed $`L_s=L_{yy}/2<0`$ and the Jacobian of $`(L,L_y)`$ in $`(s,y)`$ is invertible at the contact. The ordinary implicit function argument is valid up to $`s=0`$ by extending $`L`$ to negative $`s`$ by its first Taylor polynomial in $`s`$ at zero. The extension is continuously differentiable by the uniform spatial and parameter derivative bounds. The conclusion concerns this local curve even if the last contact occurs elsewhere.
+
+Here is the current reduction for the **whole** conjectured interval. Both conditions below are necessary and together they are sufficient.
+
+1. At $`a_*`$ there is no positive unsmoothed log curvature on
+```math
+ (-380,-7.125)\ \cup\ (84,10^{12})
+```
+in the scale $`48Y_a`$. The [critical window](critical-window.md) and the two explicit cutoffs [on the left](beta-left-cutoff.md) and [on the right](beta-right-cutoff.md) handle its complement. Alternatively, a failure at $`a_*`$ requires a last Gaussian contact in $`(-380,-6.625)\cup(72,7\cdot10^{13})`$. On the left the [score restriction](left-contact.md) forces a score greater than $`125/3`$ and a smoothing variance below $`0.047`$ in this scale.
+2. There is no open subinterval of $`(0,a_*)`$ with $`S>0`$ on which **every** last contact has
+```math
+ \frac{-\mathcal R_m}{V'(a)\partial_y^m L/2}>1 .
+```
+Here $`m`$ is the spatial order at the particular contact. The ratio is invariant under a constant change of scale.
+
+Indeed global log-concavity through $`a_*`$ gives both conditions. Conversely, under the first, any earlier failing parameter lies in a failure component with a log-concave right endpoint $`b\le a_*`$. The [return asymptotic](return-pointwise.md) gives the prohibited strict inequality throughout a left neighborhood of $`b`$, with the excess asymptotic to a positive constant times $`(b-a)^{2\beta-1}`$. The exponent $`\beta`$ describes the width of the widest interval of positive curvature. This also deals with nontransverse and multiple contacts.
+
+The [large-parameter example](large-residual.md) shows why a restriction on the contacts matters. At genuine local quadratic contacts of the same split equation the ratio can be arbitrarily large. The example is above $`a_*`$ and does not establish that these contacts are globally last. Neither condition in this reduction has been established in full.

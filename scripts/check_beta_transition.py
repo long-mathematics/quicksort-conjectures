@@ -17,7 +17,10 @@ from flint import arb as A
 from flint import arb_poly as Poly
 from flint import ctx
 
-ctx.prec = 640
+work_prec = 640
+kernel_error = "1e-100"
+residual_goal = "1e-48"
+ctx.prec = work_prec
 N = 82
 end = 290
 count = 104
@@ -34,7 +37,7 @@ K = 172
 def initialize(alpha):
     global ms, a, mu, beta, D
     ms = raw_moments(alpha, J)
-    ctx.prec = 640
+    ctx.prec = work_prec
     a = A(alpha)
     mu = (2 * a + 1).digamma() - (a + 1).digamma()
     beta = a.gamma() ** 2 / (2 * a).gamma()
@@ -84,7 +87,7 @@ def kernel(z):
                 r[j - l] += t * s[j] * inv[j]
         p *= v / (l + 1)
         t *= I * d * z
-    E = A(0, "1e-100")
+    E = A(0, kernel_error)
     u = z**a
     for j in range(len(r)):
         r[j] = u * r[j] + C(E, E)
@@ -132,7 +135,9 @@ def interpolation(n):
 def prep():
     global mm, U, V, T, TI, MT
     assert sum(ms[2 * j].sqrt() * (3 * h) ** j / F[j] for j in range(80)) < 10
-    assert (d * shift) ** K / F[K] < A("1e-100") and ms[J] * h**J / F[J] < A("1e-100")
+    assert (d * shift) ** K / F[K] < A(kernel_error) and ms[J] * h**J / F[J] < A(
+        kernel_error
+    )
     mm = [kernel(z) for z in nodes + [A(1)]]
     rr = [rows(j) for j in range(N)]
     U = M([r[:N] for r in rr])
@@ -194,7 +199,7 @@ def go():
                     ab(p1 * z - p2)
                     for p1, z, p2 in zip((MT * sol).entries(), diag, rhs2.entries())
                 ) / (beta * n**a)
-                if eps < A("1e-48") * n ** (a - 1):
+                if eps < A(residual_goal) * n ** (a - 1):
                     break
             p = P(sol.entries())
         R = interpolation(n) + 6 * eps
