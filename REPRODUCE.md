@@ -1,5 +1,7 @@
 # Reproducing the checks
 
+The [shape proof verifier](papers/shape/REPRODUCE.txt) runs separately with FLINT, GMP and python-flint. Use the command `bash papers/shape/verify/run.sh` from the repository root.
+
 From the repository root, use Python 3.10 or later with assertions enabled. The basic suite needs only the Python standard library, a POSIX shell and diff.
 
 ```sh

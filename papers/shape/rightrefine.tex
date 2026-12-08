@@ -1,0 +1,21 @@
+\subsection{A refinement of the saddle-point approximation}
+The real split formula also evaluates the next terms of the transform explicitly. Put $\eta=2\log2+2\gamma-1$ and $J_0(t)=\int_1^t 2e^v\,dv/v$. We have
+\[
+ \mu(t)=m-2t-\eta-1/t+O(t^2/m),\qquad
+ K(t)=J_0(t)-t^2-\eta t-\log t+C_*+O(t^2/m)
+\]
+for a finite real constant $C_*$. To see this, write $r=mv$ in the identity for $L_t$. For $0<v\le .1$, $\mu(t-v)=m(t-v)+O(t)$ and $|m(t-v)-m|\le mv$. Integrating the logarithmic derivative of $F$ and expanding $\log F(v)$ at zero gives
+\[
+ \log W(v)=-r+O((r^2+r(t+|\log r|))/m).
+\]
+By \eqref{eq:W} the difference $|W(v)-e^{-r}|$ is bounded by $e^{-.86r}$ times the error bound in this formula. Since $J(v)=2+2\log v+O(v)$, the contribution of replacing $W$ by $e^{-r}$ and $J(v)$ by $2+2\log v$ in $m\int_0^{.1}J(v)W(v)\dd v$ is $O(t^2/m)$. The discarded tails and endpoint terms are exponentially small in $m$. Thus
+$L_t=m+2-2\gamma-2\log m+O(t^2/m)$ by the exponential integral of $\log r$. This gives the asserted formula for $\mu$. The error is integrable from $t$ to infinity with integral $O(t^2/m)$, proving the claim about $K$.
+
+With $A=e^{C_*}/(2\sqrt\pi)$ and $w$ as above, it follows that
+\[
+ f(x)=\frac{A}{\sqrt{1-1/w}}\,
+ \exp\!\left(J_0(w)-wx-w^2-(\eta+\tfrac12)w-\tfrac12\log w\right)
+ \left(1+O(w^2/x)\right).
+\]
+Indeed \eqref{eq:qedge} at zero gives $f(x)=e^{K(t)-tx}(2\pi m a_t)^{-1/2}(1+O(t/m))$. Replacing $t$ by $w$ in the exponent costs $O(w^2/x)$ since $J_0'(w)=x$, $J_0''(s)=O(x)$ between $t$ and $w$, and $t-w=O(w/x)$. The corresponding relative loss in the prefactor is $O(w/x)$. Finally
+$\Pr(Z>x)=f(x)t^{-1}(1+O(1/(mt)))$. For this last estimate write $f(x+v)/f(x)=e^{-tv}p_t(x+v)/p_t(x)$. The normalized tilted density in \eqref{eq:qedge} has value bounded below at zero, derivative $O(m^{-1/2})$ there and bounded second derivative everywhere. Its ratio at displacement $v/\sqrt m$ differs from one by $O((v+v^2)/m)$, which integrates against the exponential as claimed.

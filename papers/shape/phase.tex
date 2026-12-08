@@ -1,0 +1,59 @@
+\subsection{The dyadic phase is nonconstant}\label{sec:wave}
+For $H(u)=2^{-u}L_\infty(u)$ the following strict enclosures hold.
+\begin{align*}
+ .34765103751 &< 2^{-1/4}L_\infty(1/4)<.34765103752,\\
+ .34765103627 &< 2^{-3/4}L_\infty(3/4)<.34765103628 .
+\end{align*}
+We give the details of the certificate, implemented by \texttt{phase.py}.
+It needs only the first disk expansion and the real-axis majorant from Section~\ref{sec:finite}.
+
+\paragraph{The tail of the dyadic limit.}
+Recall $W'(u)=W(u-1)^2$, hence
+\[
+ \log m(u)=2L(u-1)-L(u),\qquad
+ 0<m(u)<2m(u-1).
+\]
+The inequality follows by differentiation, since $m'(u)$ is a strictly positive variance.
+At any $u$ with $1<m(u)<2^{49}$, telescoping and monotonicity give
+\[
+ 0\le L(u)-L_\infty(u)
+ =\sum_{j=1}^\infty 2^{-j}\log m(u+j)
+ \le 51\log 2.
+\]
+Thus values of $L$ at $46+1/4$ and $46+3/4$ suffice. We enclose these by the method of steps for the delay equation.
+
+\paragraph{Initializing on $-1\le u\le0$.}
+Substitute $r=e^z$, so that $W(u)$ is the integral over the real line of
+\[
+ G_u(z)=\exp\{z+(u-2z)e^z\}\psi(-e^z).
+\]
+Write $z=x+\ii\theta$, $r=e^x$, $s=r\cos\theta$. On $|\theta|\le1/4$, use
+$K(-s)\le .56s\log s-.22s+.99$ and $2\theta\sin\theta\le1/8$ to obtain
+\[
+ |G_u(z)|\le r\exp\{.99-1.44s\log r\}.
+\]
+This is at most $8r$ for $r\le3$, $re^{-r}$ for $r\ge3$, and $re^{-4r}$ for $r\ge33$. In particular either horizontal boundary has integral of the modulus below 30. For spacing $h=1/32$ the infinite trapezoidal rule has error at most $60/(e^{16\pi}-1)$. Indeed, periodize $G_u$ with period $h$ and multiply by $h$. Its zeroth Fourier coefficient is the desired integral. Moving the contours to the two boundaries bounds the other coefficients by $30e^{-16\pi |k|}$, and the absolute convergence justifies evaluation at zero. Keeping only nodes $jh$, $-1600\le j\le112$, costs at most $8e^{-50}+e^{-132}/4$, by integral comparison with the two extreme bounds.
+
+Write $u=(x-1)/2$, $|x|\le1$. The resulting sum is a positive combination of $e^{rx/2}$. We compute its coefficients through degree 64, using the first disk with its Cauchy error for $\psi(-r)$. The code verifies that the full finite sum at $x=2$ is below 10, so the Taylor remainder is at most $10/2^{65}$. Denote the polynomial by $P$. The combined error is below $10^{-18}$.
+
+For a polynomial $p$ write $\|p\|_1$ for the sum of the absolute coefficients and $d(p)=p(0)-\|p-p(0)\|_1$. We check $d(P)>1/4$. A polynomial $E_0$ approximates $L((x-1)/2)$ with uniform error at most
+\[
+ e_0=10^{-15}+|E_0(0)-\log P(0)|
+        +\frac{\|E_0'P-P'\|_1}{d(P)}.
+\]
+This follows by integration from zero after bounding the error in the logarithm of the initial sum.
+
+\paragraph{Validated continuation.}
+For $1\le j\le47$ let $E_j(x)$ approximate $L(j-1/2+x/2)$ on $[-1,1]$.
+The program proposes degree-28 polynomials by Newton collocation at the Chebyshev roots. Only the following checks on their dyadic coefficients are needed. Put $R=E_j$, $P=E_{j-1}$. Check $d(R')>0$ and bound the uniform residual $\log(2R')+R-2P$ by
+\[
+ \eta=|\log(2R'(0))+R(0)-2P(0)|
+     +\frac{\|R''+(R'-2P')R'\|_1}{d(R')}.
+\]
+The new uniform error is at most
+\[
+ e_j=2e_{j-1}+\eta+|P(1)-R(-1)|.
+\]
+Indeed $R\pm e_j$ bracket the true value at the left endpoint. The derivative of $e^{R+e_j}$ is at least $\frac12\exp(2P+2e_{j-1})$, and that of $e^{R-e_j}$ is at most $\frac12\exp(2P-2e_{j-1})$. These bound the derivative of $W(j-1/2+x/2)$ above and below by the delay equation. Integration proves the error bound.
+
+The final check gives $2^{-46}e_{47}<3\cdot10^{-15}$. At $x=\pm1/2$ the adjacent secant slopes over $u$-intervals of length $1/4$ enclose $m(u)$ strictly between $2$ and $2^{48}$ by convexity. Thus $1<m(u)<2^{49}$ throughout $[46,47]$ by monotonicity and $m(u+1)<2m(u)$. The dyadic tail bound and $L_\infty(u+1)=2L_\infty(u)$ now give the two disjoint intervals claimed above.

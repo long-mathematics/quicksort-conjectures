@@ -1,0 +1,36 @@
+\subsection{A sharp right-tail curvature estimate}
+Use $t\to+\infty$, $m=2e^t/t$, $a_t=1-1/t$ and $b_t=1-2/t+2/t^2$. Write $\phi_a$ for the centered normal density of variance $a$. Then
+\begin{equation}\label{eq:qedge}
+ \sqrt m\,p_t(\mu(t)+\sqrt m\,u)
+ =\phi_{a_t}(u)-\frac{b_t}{6\sqrt m}\phi_{a_t}'''(u)+O(t/m),
+\end{equation}
+uniformly on the real line, also after one or two differentiations in $u$.
+
+Indeed \eqref{eq:W} gives $L_t=m+O(t)$ by the real split formula, since $J(v)=O(1+|\log v|)$ up to one. Retaining the dependence on $m$ in the proof of \eqref{eq:mainode} gives
+$\mathcal E=O(t y H_0(q))$. Indeed the integral $m\int_0^1v|J(v)|W(v)e^{11v}\dd v$ is $O(t/m)$ and the remaining terms satisfy this bound on $\mathcal E$ as well. For each fixed $N>0$, \eqref{eq:highpos} similarly improves to
+$|C(t,y)|=O_N(e^{-Nt}h(y))$ for $y\ge1.875$. Use the barrier $e^{N(T-t)}h(y)$ for a sufficiently large $T$, valid up to $T$ by the global bound $h$. In the same first-contact argument the integral with $e^{Nv}-1$ in place of $e^{2v}-1$ is $O_N(1/m)=o(t^{-2})$. The other errors remain exponentially small in $m$ and the contraction is of order at least $t^{-2}$.
+
+Now set $G_0=\exp(-a_t q^2/2-\ii b_t q^3/(6\sqrt m))$. For $0\le q\le1.875\sqrt m$, Taylor expansion of $\rho=\E e^{\ii y(1-P/t)}$ through degree two yields
+\[
+ \frac{\ii L_t}{\sqrt m}(\rho-1)
+ =-a_tq-\frac{\ii b_t q^2}{2\sqrt m}+O((tq+q^3)/m).
+\]
+The third absolute moment of $1-P/t$ is bounded uniformly. Apply variation of constants to $G-G_0$ with the exact homogeneous coefficient on the left above, using its damping from Section~\ref{sec:right}. Thus
+\[
+ |G-G_0|\le \frac{Ct}m\int_0^q e^{-.225(q^2-v^2)}
+ \big((v+v^3)e^{-a_tv^2/2}+v H_0(v)\big)\dd v .
+\]
+The integral of this bound against $(1+q^2)\dd q$ is $O(t/m)$, because
+$\int_v^\infty(1+q^2)e^{-.225(q^2-v^2)}\dd q=O(1+v)$ and $\int_0^\infty(v+v^2)H_0(v)\dd v<\infty$.
+Above the cutoff the stronger high-frequency estimate with $N=3$ gives an integral $O(m^{3/2}e^{-3t})$. Linearizing the cubic phase of $G_0$ costs $O(1/m)$ in the same weighted norm. Fourier inversion proves \eqref{eq:qedge}.
+
+For $x=\mu(t)$ the logarithmic slope and curvature consequently satisfy
+\[
+ (\log f)'(x)=-t-\frac{b_t}{2m a_t^2}+O(t/m^{3/2}),\qquad
+ -(\log f)''(x)=\frac1{m a_t}+O(t/m^2).
+\]
+In particular $x=m+O(t)$, and with $w>1$ defined by $2e^w/w=x$ we have $t-w=O(w/x)$. Hence
+\[
+ -(\log f)''(x)=\frac{1}{x(1-1/w)}+O\!\left(\frac{\log x}{x^2}\right).
+\]
+This excludes every strictly positive uniform lower bound on the negative log-curvature.

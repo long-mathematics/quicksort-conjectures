@@ -1,4 +1,4 @@
-Strict log-concavity of the limiting Quicksort density
+Strict log-concavity, derivative zeros and tails of the limiting Quicksort density
 Research draft, 8 December 2026
 
 From this directory run
@@ -18,7 +18,7 @@ system with the C++ requirements installed, one way to prepare Python is
     python3 -m pip install python-flint==0.9.0
 
 No network access or other data files are needed to run the check after the
-dependencies are installed. Run without Python optimization. The shell script
+dependencies are installed. The driver disables Python optimization so the assertions run. The shell script
 creates a temporary directory, regenerates the coefficient and evaluation
 tables there, and removes that temporary directory on exit. The moment
 recurrence takes most of the time. Allow several minutes and a few GB of
@@ -37,6 +37,18 @@ How to read the verifier
 * central.py integrates the local polynomials and subtracts error bounds.
   cert.py covers the continuous rectangles for the auxiliary inequalities.
   mode.py verifies opposite derivative signs at two points.
+  This completes the original theorem. The remaining tests are extensions.
+* phase.py checks Section 7 using the first disk alone after generation.
+  It bounds the quadrature, continuation residual and infinite dyadic tail,
+  then checks two phase intervals and the first Fourier coefficient.
+* positive.py and leftsigns.py verify the tail signs for orders 1 to 8.
+* panels.py builds 119 frequency polynomials at 640-bit precision, checking
+  their residuals and accumulated uniform errors. roots.py uses these to
+  enclose derivatives through order 9 and count zeros through order 8.
+  The implementation uses Linux multiprocessing with fork, up to 20 workers.
+* The right-tail asymptotics and conditional generalization in Section 8
+  use analytic arguments. No independent numerical test of the hypotheses
+  for a different split law is included.
 
 The expected final line is "All finite checks passed." The reported margin
 is diagnostic. The proof uses comparisons made before conversion to floats.

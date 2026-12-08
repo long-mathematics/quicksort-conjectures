@@ -4,6 +4,9 @@ from multiprocessing import Pool
 D = [A(tuple(map(int, l.split()))) for l in open("qd")]
 
 
+assert len(D) == 832 and all(0 < v <= 1 for v in D)
+
+
 def interpolate(j):
     t, h, r, m, a, T = jets(j)
     assert a < 10

@@ -1,0 +1,56 @@
+\section{Curvature and extensions}\label{sec:extensions}
+We return to $m=2e^t/t$ at positive tilts. The same contour estimates give quantitative versions of the right-tail formulas discussed in \cite[Remarks 1.4 and 2.2]{fh}. The constant in the equivalent below is specified by a convergent limit.
+\input{curvature}
+\input{allorders}
+\input{rightrefine}
+
+\subsection{Curvature on the scale of the tilted variance}
+Let $r=-(\log f)''$. Then
+\[
+ \lim_{t\to\pm\infty} K''(t)r(\mu(t))=1,\qquad
+ 0<\inf_{t\in\R} K''(t)r(\mu(t))\le
+ \sup_{t\in\R}K''(t)r(\mu(t))<\infty .
+\]
+At positive infinity the differential equation with error $O(tyH_0)$, divided by $\ii y$ at zero, gives $K''(t)=ma_t+O(t)$. On the left the moment convergence gives $\mu(-s)=-\Lambda'(s)+o(s^{-1/2})$ and $sK''(-s)=v(s)+o(1)$. The local limit with two derivatives therefore applies at the tilted mean as well. Continuity and strict positivity settle the remaining compact interval. In particular $r$ tends to infinity on the left and to zero on the right.
+
+\subsection{Sums and changes of measure}
+Every finite sum of independent nonzero affine rescalings of exponentially tilted copies has strictly negative log-density curvature everywhere. In particular each such sum has a unique mode. Shifts, nonzero scalings and tilts preserve the curvature sign directly. For convolution let $p,q$ be two input densities and use the conditional density proportional to $p(y)q(x-y)$. The logarithmic derivative of $p*q$ is the mean of $(\log p)'(y)$ under this law. Differentiating in $x$ gives the covariance of $(\log p)'(y)$ and $(\log q)'(x-y)$. This is strictly negative by the independent-copy covariance formula, since the former strictly decreases and the latter strictly increases. All differentiations and product expectations are justified by bounded integrable first derivatives, initially by the tail estimates and then by convolution. Induction proves the assertion.
+
+\subsection{What carries over to Dirichlet splits}
+Consider an independent splitting recursion
+\[
+ Y\stackrel d=\sum_{i=1}^d U_i Y_i+c+\beta\sum_{i=1}^d U_i\log U_i,\qquad
+ (U_1,\ldots,U_d)\sim\operatorname{Dirichlet}(\alpha,\ldots,\alpha),
+\]
+with $d\ge2$, $\alpha,\beta,c>0$, copies $Y_i$ and all real exponential moments. Put $\psi_Y(z)=\E e^{zY}$, $k_Y(s)=\log\psi_Y(-s)$, $C_d=\Gamma(d\alpha)/\Gamma(\alpha)^d$ and
+$A_Y(s)=s^{\alpha-1-\beta s}\psi_Y(-s)$. The change of variables $r_i=sU_i$ in the simplex integral gives the exact identity
+\[
+ s^{(d-1)\alpha}A_Y(s)=C_d e^{-cs}A_Y^{*d}(s).
+\]
+Thus for the law proportional to $e^{us}A_Y(s)$, weighting its density by $s^{(d-1)\alpha}$ and normalizing gives a sum of $d$ independent variables from the family at $u-c$, whenever the integrals exist.
+
+Here is a conditional extension with explicit assumptions. Take $\alpha=1/(d-1)$ and assume for some $\delta>0$ and all sufficiently large $s$ that
+\[
+ \delta\le sk_Y''(s)\le\beta-\delta,\qquad
+ |\psi_Y(-s+\ii q\sqrt s)|/\psi_Y(-s)\le C(1+|q|)^{-4}\quad(q\in\R).
+\]
+Then with $a_d=\beta\log d-c$ there is a smooth strictly convex rate $I_d$ with $I_d'>0$, $a_d>0$ and $I_d(x+a_d)=d I_d(x)$. For $s=I_d'(x)$, $v=s/I_d''(x)$ the density satisfies
+\[
+ f_Y(-x)\sim
+ \frac{d^{d\alpha^2}C_d^{-\alpha}}{2\pi}
+ \sqrt{\frac{\beta-v}{v}}\ s e^{-I_d(x)},\quad
+ \Pr(Y\le-x)\sim f_Y(-x)/s,\quad
+ -(\log f_Y)''(-x)\sim s/v .
+\]
+
+Indeed $B_Y=-\log A_Y$ has $sB_Y''(s)=\beta-sk_Y''(s)+(\alpha-1)/s$ bounded above and away from zero for large $s$. This ensures convergence of the dual integral and the same moment estimates about the large solution $B_Y'(R)=u$. The omitted fixed interval $[0,s_0]$ contributes at most $e^{us_0}\int_0^{s_0}A_Y$ before normalization, exponentially negligible by comparison with $[s_0+1,s_0+2]$ even with any fixed power of $R$, since $\log R=O(u)$ and one may take the comparison interval arbitrarily far out. This also handles a possible integrable singularity at zero. With $W,L,m$ defined for $A_Y$, one now has $W'=C_d W(u-c)^d$. The series for $L_\infty$ subtracts
+$\sum_{j\ge1}d^{-j}\log(m(u+jc)/C_d)$ from $L(u)$. The same derivative estimates and geometric sums apply, replacing $2^u$ by $d^{u/c}$. In particular, with $s=L_\infty'(u)$,
+\[
+ L-L_\infty=\alpha\log(s/C_d)+d\alpha^2\log d+O(1/s).
+\]
+The dual normal limit holds locally about $s$ by the same equicontinuity argument. Put $\Lambda=\beta s\log s-us+L_\infty(u)$, so $\Lambda(ds)=d\Lambda(s)+da_d s$. The log moment generating function calculation now includes the extra term $(1-\alpha)\log(1+z/\sqrt s)=o(1)$ and gives $v=s\Lambda''(s)=\beta-s/L_\infty''(u)$ between $\delta$ and $\beta-\delta$. Hence $a_d=\Lambda'(ds)-\Lambda'(s)>0$ and $I_d=\Lambda^*$ is defined everywhere. At zero the dual density gives
+\[
+ e^{k_Y(s)}\sim d^{d\alpha^2} C_d^{-\alpha}
+ \frac{\sqrt s\, e^{\Lambda(s)}}{\sqrt{2\pi L_\infty''(u)/s}}.
+\]
+The assumed Fourier majorant allows inversion with two derivatives, giving the three assertions. The assumptions concern the tails. Global log-concavity and nonconstancy of the periodic correction for other split laws require separate arguments.

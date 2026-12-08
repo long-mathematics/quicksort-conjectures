@@ -60,6 +60,7 @@ def bounds(nd, sgn, last):
 
 
 B = bounds(60, 1, 7.5)
+assert B[180] < 6
 assert B[60] < A(".41") and B[120] < A("1.7")
 for i, c in [(240, 16.5), (288, 38.5), (330, 78), (450, 516)]:
     print(i, B[i])

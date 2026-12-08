@@ -1,0 +1,113 @@
+\section{A nonconstant oscillation in the left tail}\label{sec:dual}
+Write $\ell=\log2$, $a=2\ell-1$, $b=a/\ell$. The formal prediction of Knessl and Szpankowski \cite[eqs.~(59), (63), (86)]{ks}, in the form given in \cite[eq.~(1.1)]{fhleft}, would give a constant limit for $\log[-\log f(-x)]-x/b$. The bounded-error and periodic results of \cite{left} leave constancy undecided.
+
+\begin{theorem}\label{th:osc}
+There is a smooth positive function $I$ with $I'>0$, $I''>0$ and $I(x+a)=2I(x)$. Write $s=I'(x)$ and $v=s/I''(x)$. As $x\to\infty$,
+\begin{align*}
+ f(-x)&\sim \frac2\pi\sqrt{\frac{2-v}{v}}\,s e^{-I(x)},&
+ \Pr(Z\le-x)&\sim f(-x)/s,\\
+ f^{(j)}(-x)&\sim s^j f(-x) \quad (j\ge1\text{ fixed}),&
+ -(\log f)''(-x)&\sim s/v .
+\end{align*}
+For both $h(x)=f(-x)$ and $h(x)=\Pr(Z\le-x)$,
+\[
+ \log[-\log h(x)]=x/b+P(x)+o(1),\qquad P(x)=\log I(x)-x/b .
+\]
+The least positive period of $P$ is $a$ and $\max P-\min P>9\cdot10^{-9}$.
+\end{theorem}
+Here and below $I$ is a rate function distinct from the two-argument integral in Section 1. We first derive the equivalents analytically, then certify the oscillation using just the first disk. In particular this last computation does not require the root counts.
+
+\subsection{The dual exponential family}
+Use $A,B,k$ from Section~\ref{sec:left}. In this section let
+\[
+ W(u)=\int_0^\infty e^{ur-B(r)}\dd r,\qquad
+ L(u)=\log W(u),\qquad m(u)=L'(u).
+\]
+All moments exist for every $u$ because $1.417/r\le B''(r)\le2/r$. The convolution identity $rA(r)=e^{-r}(A*A)(r)$ gives
+\[
+ W'(u)=W(u-1)^2,\qquad \log m(u)=2L(u-1)-L(u).
+\]
+Under the probability density $\exp(ur-B(r)-L(u))$ the mean is $m$ and variance $m'>0$. In particular $m(u)<2m(u-1)$ by differentiation.
+
+Let $R$ be the solution of $B'(R)=u$. As $u\to\infty$, $R\to\infty$. Relative to its maximum at $R$ the density lies between $e^{-2D}$ and $e^{-1.417D}$, where $D=r\log(r/R)-r+R$, by integration of the curvature bounds. On $[R/2,2R]$, $D$ is comparable to $(r-R)^2/R$, and outside it grows at least linearly with distance from this interval starting at a positive multiple of $R$. Consequently the maximum is comparable to $R^{-1/2}$ and all fixed absolute moments about $R$ of order $j$ are $O_j(R^{j/2})$. Thus $m=R+O(\sqrt R)$ and $m'\asymp R$. For the variance lower bound a sufficiently short interval of length $\delta\sqrt R$ about the mean has probability at most $1/2$.
+
+For $u$ in any compact interval the following series converges locally uniformly with two derivatives.
+\[
+ L_\infty(u)=\lim_{j\to\infty}2^{-j}L(u+j)
+ =L(u)-\sum_{j=1}^\infty 2^{-j}\log m(u+j).
+\]
+Indeed $m(u+j)\le2^jm(u)$, $(\log m)'=O(1)$ and $(\log m)''=O(\sqrt m)$ by the third moment estimate. It follows that
+\[
+ M=L_\infty'=m+O(1),\qquad N=L_\infty''=m'+O(\sqrt m).
+\]
+The three functions $L_\infty,M,N$ double under translation by one. Both $M$ and $N$ are positive for large arguments and hence everywhere. Also $L_\infty>0$ since it is increasing and doubles. In particular $m(u)\asymp2^u$ at infinity. Substituting $m(u+j)=2^jM(u)+O(1)$ in the series gives
+\begin{equation}\label{eq:dualaccuracy}
+ L(u)=L_\infty(u)+\log(4M(u))+O(1/M(u)).
+\end{equation}
+
+In fact $L_\infty$ is smooth. Here are details to justify higher differentiations. Write $\kappa_n=L^{(n)}$ for $n\ge1$. For any integer $h\ge1$,
+\[
+ |\kappa_n|=O_{h,n}\big((1+u)^{A_{h,n}}m^{1+(n-1-h)_+/2}\big)
+ \qquad(u\to\infty)
+\]
+for some finite exponents. At $h=1$ use the moment bounds and the cumulant formula for centered variables. Each term of $(\log m)^{(n)}$ is a constant times a product of $\kappa_{j+1}/m$ with positive indices $j$ summing to $n$. Thus its growth is at most a polynomial in $u$ times $m^{(n-h)_+/2}$. Iterate $\kappa_n(u)=2\kappa_n(u-1)-(\log m)^{(n)}(u)$ from a fixed unit interval. Summing a geometric progression, with one extra polynomial factor allowed for equal rates, proves the assertion at $h+1$. Taking $h\ge n$ gives polynomial growth for $(\log m)^{(n)}$, sufficient for termwise differentiation of the series at every order.
+
+\subsection{Two local limits}
+Set $s=M(u)$, $D_u=N(u)/s$ and let $Q_u$ be the density of $(r-s)/\sqrt s$ under the dual law. Along every sequence with $u\to\infty$ and $D_u\to d$, we have $0<d<\infty$ and $Q_u\to\phi_d$ locally uniformly, where $\phi_d$ is the centered normal density of variance $d$. Indeed $L''(u+z/\sqrt s)/s\to d$ uniformly for bounded real $z$ by continuity and periodicity of $2^{-u}N(u)$. Taylor's formula for $L$ and $m-s=O(1)$ give convergence of the moment generating functions to $e^{dz^2/2}$. To pass from weak convergence to densities, $Q_u$ is uniformly bounded by the mode estimate and its logarithmic derivative on every fixed compact interval is bounded by integrating $B''$ from $R=s+O(\sqrt s)$. Local equicontinuity gives the claim.
+
+Define
+\[
+ B_\infty(s)=us-L_\infty(u),\qquad
+ \Lambda(s)=2s\log s-B_\infty(s),\qquad
+ x=\Lambda'(s)=2\log s+2-u .
+\]
+Since $M'=N>0$ and $M$ doubles, these definitions cover all $s>0$. Evaluating $Q_u$ at zero and using \eqref{eq:dualaccuracy} gives
+\[
+ e^{k(s)}\sim \frac{4\sqrt s}{\sqrt{2\pi D_u}} e^{\Lambda(s)} .
+\]
+For bounded real $z$ the exact log moment generating function of $\sqrt s(-Z-x)$ under tilt $-s$ is
+\begin{align*}
+ k(s+\sqrt s\,z)-k(s)-\sqrt s\,zx
+ &=2\{(s+\sqrt s\,z)\log(1+z/\sqrt s)-\sqrt s\,z\}
+   +\log\frac{Q_u(z)}{Q_u(0)}\\
+ &\longrightarrow (2-1/d)z^2/2 .
+\end{align*}
+This avoids differentiating an asymptotic equivalent. Convergence of moments follows by exponential uniform integrability. From Section~\ref{sec:left}, $sV(s)\ge .522(1-.000003/.164)>.521$ for $s\ge64$ by averaging the conditional variances. Thus
+\[
+ v(s)=s\Lambda''(s)=2-1/D_u,\qquad .521\le v(s)\le.583 .
+\]
+Indeed every phase recurs under $s\mapsto2s$. Also $\Lambda(2s)=2\Lambda(s)+2as$, so $x(2s)=x(s)+a$ and $x$ ranges over $\R$. The Legendre transform $I(x)=sx-\Lambda(s)$ has $I'=s$, $I''=s/v(s)$ and $I(x+a)=2I(x)$. Its positivity follows from monotonicity and doubling.
+
+To invert with all derivatives, for $q=|y|/\sqrt{1+s}$ one has $|C(-s,y)|\le C_j(1+q)^{-j}$ uniformly over $s\ge0$ for each integer $j\ge2$. For $j=2$ use the high-frequency bound in Section~\ref{sec:left} and, on the remaining range, the modulus estimate from \eqref{eq:bad}, namely $\exp(-.230995 y^2/s)$. In the recursion the larger child has normalized frequency at least $q/2$ and the other at least $q\min(U,1-U)$. Use the order $j$ bound for the larger and order two for the smaller. Centrality of the split gives
+\[
+ \E (1+q\min(U,1-U))^{-2}\le2\int_0^{1/2}(1+qr)^{-2}\dd r=(1+q/2)^{-1}
+\]
+under the tilted split law. This proves the induction.
+
+It follows by Fourier inversion that the tilted density $g_s$ of $\sqrt s(-Z-x)$ and each fixed derivative converge uniformly to the corresponding Gaussian quantities with variance $v(s)$, in the sense that the differences tend to zero. This follows along each convergent phase subsequence, which suffices by compactness. In particular
+\[
+ f(-x)=e^{k(s)-sx}\sqrt s\,g_s(0),\qquad
+ \frac{\Pr(Z\le-x)}{f(-x)}=\frac1s\int_0^\infty e^{-r}
+                  \frac{g_s(r/\sqrt s)}{g_s(0)}\dd r .
+\]
+Substitution gives the two equivalents, using $D_u^{-1}=2-v(s)$. Differentiating the exact tilted density at fixed $s$ gives the derivative and log-curvature assertions. Since $s$ and $I$ both double on translating $x$ by $a$, the double-log formula follows.
+
+\input{phase}
+\input{first}
+
+\subsection{Transfer of periods and amplitude}
+If $P$ has period $p>0$, then $I(x+p)=\rho I(x)$ for $\rho=e^{p/b}$. Taking Legendre transforms gives
+\[
+ \Lambda(\rho s)=\rho\Lambda(s)+\rho ps,\qquad
+ B_\infty(\rho s)=\rho B_\infty(s)+\rho(p/a)s,\qquad
+ L_\infty(u+p/a)=\rho L_\infty(u).
+\]
+Thus $p/a$ is a period of $H(u)=2^{-u}L_\infty(u)$, proving minimality. To quantify the effect note that $I=2s-L_\infty(u)$, so $P'(x)=0$ exactly when $s=\ell L_\infty(u)$, equivalently $H'(u)=0$. At those points
+\[
+ P(x)=\log b-2/b-\log(\ell H(u))/a .
+\]
+The stationary points correspond bijectively. The two certified intervals now give
+\[
+ \max P-\min P=a^{-1}\log(\max H/\min H)>9\cdot10^{-9} .
+\]
+This proves Theorem~\ref{th:osc}. \hfill$\square$

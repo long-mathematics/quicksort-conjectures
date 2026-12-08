@@ -1,0 +1,30 @@
+\subsection{Derivative signs to the right}
+For $1\le k\le7$ and $x\ge8$, and also for $k=8$ and $x\ge9$, we have
+$(-1)^k f^{(k)}(x)>0$. The following argument uses \file{positive.py}.
+For $t>0$ define
+\[
+ J_k(t,x)=\int_0^\infty\re\big\{
+ e^{-\ii xy}C(t,y)(1+\ii y/t)^k\big\}\dd y
+ =\frac{\pi(-1)^k}{t^k}e^{tx-K(t)} f^{(k)}(x).
+\]
+The identity follows by differentiating the inversion formula, justified through order eight by the $O_t(y^{-10})$ bound.
+
+For $t\ge6.5$ and $x=\mu(t)$ substitute $q=y\sqrt m$ as before. On $0\le q\le6$ the integral of $\re G$ exceeds $1.24-.005-.15$. This uses the estimates of Section~\ref{sec:right} with the $q^2$ weight removed. In detail, $\int_0^6 e^{-.505q^2}\dd q>1.24$ and the two loss bounds are
+\[
+ \frac{1.01^2}{72\cdot204}\int_0^\infty q^6e^{-.38q^2}\dd q<.005,\qquad
+ \frac{.13}{.16}\int_0^\infty(e^{-.30q^2}-e^{-.38q^2})\dd q<.15.
+\]
+The remaining unweighted loss up to $y=1.875$ is at most $\int_6^\infty H_0(q)\dd q=2e^{-10.8}$. On the full interval $0\le y\le1.875$, inserting the polynomial changes the integral in $q$ by at most
+\[
+ \frac{8(1+(1.875/6.5)^2)^{7/2}}{6.5\sqrt{204}}
+ \int_0^\infty qH_0(q)\dd q<.20
+\]
+by integrating its derivative. Above $y=1.875$ the absolute contribution to $\sqrt m J_k$ is at most $\sqrt m E(t)\pi\sqrt{42}/2<.000017$ by \eqref{eq:highpos} and $t^2\ge42$. This proves positivity for $x\ge\mu(6.5)$.
+
+For the finite part, number the tilt intervals from zero. Use intervals 111 through 215 with their respective mean ranges, extending the lower endpoint of the first range to 9. For $[8,9]$ use interval 106 and orders through seven. In the inversion computation replace the quadratic multiplier by $(1+\ii jh/t_0+hw/t_0)^k$ and use degree 15 for the phase polynomial. At a cell with upper frequency $y_+$ the error bound is the cell length times
+\[
+ (1+y_+^2/t_0^2)^{k/2}
+ \big[e(.711)+2(|X|h/2)^{16}/16!\big].
+\]
+For the tail use \eqref{eq:D}. For even $k$ expand
+$(1+y^2/t_0^2)^{k/2}=[1-B+B(1+y^2/42)]^{k/2}$ with $B=42/t_0^2$ and use the same elementary integral recurrence. For odd $k$ take the geometric mean of the adjacent even bounds by Cauchy--Schwarz. The program bisects the $x$-intervals as needed and verifies every lower bound for $J_k$ exceeds $.0001$.

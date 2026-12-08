@@ -1,0 +1,10 @@
+In fact the fundamental period is exactly one. For
+$H(u)=2^{-u}L_\infty(u)$ and $\lambda=(\log2)/2+\pi\ii$,
+the first Fourier coefficient $\int_0^1 H(u)e^{-2\pi\ii u}\,du$
+differs from
+\[
+ -\frac{2^{-46.5}}2\int_{-1}^1 E_{47}(x)
+       \sum_{k=0}^{50}\frac{(-\lambda x)^k}{k!}\,dx
+\]
+by at most $2^{-46}(e_{47}+51\log 2+2\|E_{47}\|_1 |\lambda|^{51}/51!)$.
+Indeed use periodicity to integrate over $[46,47]$ and bound the exponential Taylor remainder on the real segment by $2|\lambda|^{51}/51!$. Polynomial integration in \texttt{phase.py} gives a modulus greater than $4\cdot 10^{-10}$ after this error. Translating the Fourier integral by any period $p$ now forces $e^{2\pi\ii p}=1$.

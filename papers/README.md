@@ -8,6 +8,8 @@
 | 2. Convolution Roots and Excess Sign Changes of the Quicksort Density | [PDF](../output/pdf/quicksort-sign-changes.pdf) | [Source ZIP](../output/hexagon/quicksort-sign-changes.zip) | [main.tex](sign-changes/main.tex) |
 | 3. Sharp Kolmogorov and Wasserstein Rates for Quicksort | [PDF](../output/pdf/quicksort-convergence-rates.pdf) | [Source ZIP](../output/hexagon/quicksort-convergence-rates.zip) | [main.tex](convergence-rates/main.tex) |
 
+The later [shape manuscript](../output/pdf/quicksort-shape.pdf) extends Papers 1 and 2. It is a separate research draft with a [verifier](shape/REPRODUCE.txt) and [audit](../audit/shape.md). The abstracts below describe the submitted versions.
+
 ## Paper 1
 
 **Abstract for submission.** For the limiting centered and scaled Quicksort comparison count, we prove a bounded error estimate for the double logarithm of the reciprocal left-tail probability. The same estimate holds for the density and for the tail suprema of its fixed derivatives, answering a question of Fill and Hung. A short proof allows the tolerance at nearly balanced splits to vary with depth. A recursion stopped by weight yields eventual positivity of each fixed density derivative on the left and asymptotic ratios for consecutive derivatives. The double logarithms share a continuous periodic correction. Whether it is constant remains open.

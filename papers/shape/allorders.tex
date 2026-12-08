@@ -1,0 +1,30 @@
+\subsection{Higher derivatives}
+In fact \eqref{eq:qedge} holds after any fixed number of differentiations in $u$. To control large frequencies put
+\[
+ M_k(T)=\sup_{0\le s\le T,\ y\ge0}(1+y)^k|C(s,y)|.
+\]
+For $y\ge1$, multiply \eqref{eq:horizontal} by $(1+y)^k$. The horizontal term is bounded by $2T M_{k-1}(T)$. Split the vertical integral in half, use the global bound $h$ for the factor at the smaller frequency and $M_{k-1}(T)$ for the other factor. The result is bounded by $2^{k+1}M_{k-1}(T)\int_0^\infty h$, using $(1+y)/|z|\le2$ and $2K(s/2)\le K(s)$. At $s=0$ use continuity. Thus $M_k(T)=O_k((1+T)^k)$ by induction. Taking geometric means with the strengthened high-frequency bound shows that the integrals over $y\ge1.875$ with any fixed polynomial weight are $O_N(e^{-Nt})$ for every $N$.
+
+Here is a bootstrap for $y\le1.875$. With $B=t/m$ and $q=y\sqrt m$, for each fixed integer $j\ge0$ there exists $c_j>0$ such that
+\[
+ |C|+\frac{|D|}{my}=O_j(e^{-c_jq^2}+B^j H_0(q)).
+\]
+At zero use continuous extension. The case $j=0$ is \eqref{eq:bootstrap}. Given the result at $j$, on $t-1\le s\le t$ we have $m(s)\ge m/e$ and $s/m(s)\le eB$. The same estimates in \eqref{eq:mainode} therefore yield
+\[
+ |\mathcal E|\le C_j my B(e^{-c_j q^2/e}+B^j H_0(q)).
+\]
+Here the envelope estimate for $H_0$ is unchanged and the exponentially small remainder for $v\ge1$ is absorbed by the second term. Variation of constants in $q$ proves the bound on $C$ at $j+1$, taking $c_{j+1}<\min(c_j/e,.225)$. For the power term use
+\[
+ \int_0^q e^{-.225(q^2-v^2)}v H_0(v)\dd v=O(H_0(q)),
+\]
+by splitting at $q/2$. The equation for $D$ then gives its bound as well. Now choose $j>k+2$ in the improved error estimate. In the proof of \eqref{eq:qedge} one can integrate with weight $1+q^k$, since
+$B^j\int_0^{1.875\sqrt m}(1+q^k)H_0(q)\dd q=O_k(1)$ and the other error terms have Gaussian decay.
+
+By Leibniz's rule at $x=\mu(t)$, for each fixed $k$,
+\[
+ \frac{(-1)^k f^{(k)}(x)}{t^k f(x)}
+ =1+\frac{k b_t}{2m a_t^2 t}
+     -\binom{k}{2}\frac{1}{m a_t t^2}
+     +O_k(m^{-3/2}).
+\]
+In particular the signs eventually alternate at every fixed order on the right.

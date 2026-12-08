@@ -9,9 +9,27 @@ def unpack(a, b, c, d):
     return A((a, b), (c, d)) if c >= 0 else A.nan()
 
 
+MESH = [
+    (a + (i + 0.5) * h, h)
+    for a, b, h in [
+        (-64, -32, 2),
+        (-32, -16, 1),
+        (-16, -4, 0.5),
+        (-4, 1, 0.25),
+        (1, 2.5, 0.125),
+        (2.5, 4.5, 0.0625),
+        (4.5, 5.5, 0.03125),
+        (5.5, 6.5, 0.015625),
+    ]
+    for i in range(int((b - a) / h))
+]
+assert len(MESH) == 216
+
+
 def read(j):
     f = open("qgrid/%04d" % j)
     t, h = map(float, f.readline().split())
+    assert (t, h) == MESH[j]
     v = []
     for l in f:
         a = [int(z, 16) for z in l.split()]

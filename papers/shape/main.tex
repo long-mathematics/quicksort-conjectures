@@ -12,13 +12,13 @@
 \newcommand{\dd}{\,d}
 \newcommand{\file}[1]{\texttt{#1}}
 \allowdisplaybreaks
-\title{Strict log-concavity of the limiting Quicksort density}
+\title{Strict log-concavity, derivative zeros and tails of the limiting Quicksort density}
 \author{Research draft with a computer-assisted proof}
 \date{8 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the centered Quicksort comparison count divided by the input size, we obtain strictly negative log-density curvature everywhere in the limit. The test is negativity of the second derivative of an exponentially tilted density at a prescribed point. A finite calculation with Arb covers a compact range of tilts. For negative tilts we estimate the variance lost by conditioning on a stopped splitting tree. For positive tilts a contour deformation gives a differential equation with a small error in the central frequency range and a contraction at higher frequencies. The accompanying source code is part of the proof.
+For the centered Quicksort comparison count divided by the input size, we obtain strictly negative log-density curvature everywhere in the limit. The test is negativity of the second derivative of an exponentially tilted density at a prescribed point. A finite calculation with Arb covers a compact range of tilts. For negative tilts we estimate the variance lost by conditioning on a stopped splitting tree. For positive tilts a contour deformation gives a differential equation with a small error in the central frequency range and a contraction at higher frequencies. We count all real zeros of the first eight derivatives. Order eight has ten simple zeros, the first excess. A second exponential family gives left-tail equivalents with a nonconstant periodic correction on the double-log scale. We also give a right-tail curvature estimate and a conditional extension to Dirichlet splits. The accompanying source code is part of the proof.
 \end{abstract}
 \section{The test}
 Let $Z$ be the limit in law of $(X_n-\E X_n)/n$ for the number $X_n$ of key comparisons in classical random-pivot Quicksort on $n$ distinct keys. Write $\psi(z)=\E e^{zZ}$, $K(t)=\log\psi(t)$, and $\mu(t)=K'(t)$ on the real axis. The recursion, with independent copies and an independent uniform split, is
@@ -40,7 +40,7 @@ It suffices for each $x$ to find one $t$ with $I(t,x)>0$ and absolute convergenc
 \[
  (\log f)''(x)=(\log p_t)''(x)=p_t''(x)/p_t(x)-(p_t'(x)/p_t(x))^2<0 .
 \]
-A positive integrable density with strictly decreasing logarithmic derivative has the stated unique mode. The proof below covers $x<\mu(-64)$ in Section~\ref{sec:left} and $x>\mu(6.5)$ in Section~\ref{sec:right}, using $x=\mu(t)$. In the middle we allow $x$ to vary over intervals at fixed $t$.
+A positive integrable density with strictly decreasing logarithmic derivative has the stated unique mode. Sections 2--5 prove this theorem independently of all further results. The proof covers $x<\mu(-64)$ in Section~\ref{sec:left} and $x>\mu(6.5)$ in Section~\ref{sec:right}, using $x=\mu(t)$. In the middle we allow $x$ to vary over intervals at fixed $t$.
 
 \paragraph{Organization of the finite checks.}
 All terminating decimals in inequalities specify rational constants. Section~\ref{sec:finite} gives the procedure for enclosing $\psi$ on bounded sets. We list the tests where they are used. The scripts in \file{verify/} implement these tests. The entire calculation can be run with \file{bash verify/run.sh}. No tail equivalent or numerical fit is used.
@@ -169,7 +169,7 @@ Partition $[0,6.5]$ into blocks $[T,T+\Delta]$ of width $\Delta=1/128$, indexed 
  |C(t,y)|\le h(y)\quad(y\ge0),\qquad
  |C(t,y)|\le D_i h(y)\quad(y\ge Y(2t)).
 \end{equation}
-At a jump an endpoint bound from the appropriate side suffices, and bounds valid up to an endpoint extend to it by continuity. For $y\le Y(T+\Delta)$ the required estimates are direct rectangle tests in \file{cert.py}, using the smallest applicable $D_i$ in each tested subrectangle. The larger rectangles used to build the interpolation polynomials have all the block boundaries among their endpoints or internal dyadic subdivisions.
+At a jump an endpoint bound from the appropriate side suffices, and bounds valid up to an endpoint extend to it by continuity. For $y\le Y(T+\Delta)$ the required estimates are direct rectangle tests in \file{cert.py}, using the smallest applicable $D_i$ in each tested subrectangle. The larger real intervals used to build the interpolation polynomials have all the block boundaries among their endpoints or internal dyadic subdivisions.
 
 Here are the remaining checks in \file{bounds.py}. Put $Y_*=Y(T+\Delta)$ and let $H_*$ be the bound in the table at the greatest listed threshold at most $Y_*$. Use
 \[
@@ -324,7 +324,7 @@ Hence the integral of $q^2\re G$ up to 6 exceeds $1.23-.032-.655$. Here the firs
 We give the computational details, including the truncation arguments. Files with suffix \file{.cpp} use FLINT's real and complex balls. The Python programs use the same type of outward enclosures via python-flint. No external table of moments or density values is needed. The short script \file{constants.py} checks numerical margins in the two analytic tails, including the Gaussian integrals.
 
 \subsection{Real bounds for the analytic continuation}
-We need only
+For the proof of Theorem 1 we need only
 \[
 \begin{array}{c|rrrrrr}
  r&1&2&4&4.8&5.5&7.5\\ \hline
@@ -432,14 +432,22 @@ $e(.711)+2(|X|h/2)^{10}/10!$, since the true normalized function has modulus at 
 The 216 ranges meet at their exact mean endpoints and cover $[\mu(-64),\mu(6.5)]$. Combining the inversion tests with the two half-line arguments proves strict negative curvature everywhere.
 
 \paragraph{Locating the mode.}
-The last test, \file{mode.py}, uses $t_0=-1/8$ and cutoff 24. Replace $(jh-\ii hw)^2$ in the preceding integration by $-t_0-\ii jh-hw$ and bound the corresponding factor in the cell error by $|t_0|$ plus the maximum frequency. This encloses $\pi e^{t_0 x-K(t_0)} f'(x)$, since differentiation of the inversion kernel for $f$ multiplies it by $-t_0-\ii y$. With $c=42-19t_0$, the omitted part costs at most
+The final test for Theorem 1, \file{mode.py}, uses $t_0=-1/8$ and cutoff 24. Replace $(jh-\ii hw)^2$ in the preceding integration by $-t_0-\ii jh-hw$ and bound the corresponding factor in the cell error by $|t_0|$ plus the maximum frequency. This encloses $\pi e^{t_0 x-K(t_0)} f'(x)$, since differentiation of the inversion kernel for $f$ multiplies it by $-t_0-\ii y$. With $c=42-19t_0$, the omitted part costs at most
 \[
  (1+|t_0|/24)\int_{24}^\infty y(1+y^2/c)^{-5}\dd y
  =(1+|t_0|/24)\frac c8(1+576/c)^{-4}.
 \]
 The lower bound at $-.2717$ exceeds $.00030$ and the upper bound at $-.2716$ is below $-.00010$. This brackets the unique mode and completes the proof. \hfill$\square$
 
+\input{orders}
+\input{dual}
+\input{extensions}
+
 \begin{thebibliography}{9}
+\bibitem{ks} C.~Knessl and W.~Szpankowski, \emph{Quicksort algorithm again revisited}, Discrete Mathematics and Theoretical Computer Science 3 (1999), 43--64. \href{https://dmtcs.episciences.org/en/articles/252}{Article and PDF}.
+\bibitem{fhleft} J.~A. Fill and W.-C. Hung, \emph{On the tails of the limiting Quicksort density}, 2018. \href{https://arxiv.org/abs/1808.00643}{arXiv:1808.00643}.
+\bibitem{left} C.~D. Long, \emph{Sharp Left-Tail Bounds for the Limiting Quicksort Distribution}, research preprint. \href{https://hexagonmath.org/2612.00776v1}{Hexagon 2612.00776v1}.
+\bibitem{roots} C.~D. Long, \emph{Convolution Roots and Excess Sign Changes of the Quicksort Density}, research preprint. \href{https://hexagonmath.org/2612.00777v1}{Hexagon 2612.00777v1}.
 \bibitem{fj} J.~A. Fill and S.~Janson, \emph{Smoothness and decay properties of the limiting Quicksort density function}, 2000. \href{https://arxiv.org/abs/math/0005235}{arXiv:math/0005235}.
 \bibitem{fh} J.~A. Fill and W.-C. Hung, \emph{QuickSort: improved right-tail asymptotics for the limiting distribution, and large deviations}, 2019. \href{https://arxiv.org/abs/1903.07775}{arXiv:1903.07775}.
 \end{thebibliography}

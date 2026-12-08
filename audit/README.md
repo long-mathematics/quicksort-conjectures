@@ -1,5 +1,7 @@
 # Second adversarial proof audit
 
+The [shape proof audit](shape.md) reviews the separate computer-assisted draft, the first excess zeros and the oscillation in the left tail.
+
 The final manuscript audits cover [Papers 1 and 2](manuscripts.md) and [Paper 3 on convergence rates](convergence-rates.md). They record proof dependencies, citation checks and the limits of the results.
 
 The reports below describe the versions reviewed at the two linked baselines. The [research index](../notes/README.md) distinguishes eight later notes, including the [specified 64-pivot example](../notes/pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions). Links labeled **Later results** in individual reports point beyond the original audit scope.

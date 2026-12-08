@@ -24,6 +24,8 @@ Compare [Fill and Hung, Theorems 3.3–3.4](https://arxiv.org/pdf/1903.07775#pag
 
 ### Tails and shape
 
+The [expanded shape manuscript](../output/pdf/quicksort-shape.pdf) and [audit](../audit/shape.md) supersede the earlier numerical evidence on the mode and order eight. They also give strict log-concavity and identify a nonconstant left-tail correction. The following entries describe the earlier notes.
+
 * [Fill and Hung, p. 5](https://arxiv.org/pdf/1903.07775#page=5) ask to remove a double-logarithmic loss. The [balanced-split argument](limit-law.md#1-the-left-tail-at-bounded-logarithmic-error) gives bounded error for the density and derivative suprema. The [stopped-tree argument](left-derivatives.md#3-a-uniform-local-estimate-on-good-trees) uses the elementary density lower bound to obtain eventual pointwise positivity for every fixed derivative.
 * The sharper claim $`f^{(k)}(-x)\sim I'(x)^k f(-x)`$ uses the [rate function with a periodic correction](left-refinement.md) and [concentration of tilted slopes](left-derivatives.md#4-differentiability-of-the-rate-and-concentration-of-the-slopes). It leaves the constant and prefactor questions from [Knessl and Szpankowski](https://dmtcs.episciences.org/en/articles/252) open.
 * The [right-tail draft](right-tail.md) treats the density, survival function, moment generating function and derivatives using the [corrected predictions](https://arxiv.org/pdf/1903.07775#page=4). They share one unspecified positive multiplier. The [kernel audit](../audit/right-tail.md) distinguishes the analytic estimates from a finite cancellation test.
