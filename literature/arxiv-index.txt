@@ -1,0 +1,149 @@
+Search all:quicksort on 2026-12-07. Discovery metadata only. Not a list of papers read in full.
+First submission | last update | identifier and version | title
+2026-11-24 | 2026-11-24 | 2611.32073v1 | Efficient Semantic ORDER BY via Transitivity-Aware LLM Batch Sorting
+2026-11-18 | 2026-11-19 | 2611.24786v2 | SotSort: a stable quicksort with a tunable buffer
+2026-08-05 | 2026-08-05 | 2608.04886v1 | A Cost-Aware Probability Monad for Liquid Haskell
+2026-04-28 | 2026-08-27 | 2604.25681v3 | SimdQuickHeap: The QuickHeap Reconsidered
+2026-03-09 | 2026-03-09 | 2603.08929v1 | bsort: A theoretically efficient non-comparison-based sorting algorithm for integer and floating-point numbers
+2025-12-11 | 2026-04-17 | 2512.10748v3 | Intrinsically Correct Algorithms and Recursive Coalgebras
+2025-10-30 | 2025-10-30 | 2510.26944v1 | Choreographer: A Full-System Framework for Fine-Grained Tasks in Cache Hierarchies
+2025-09-01 | 2025-09-01 | 2509.01758v1 | Derivation and Verification of Array Sorting by Merging, and its Certification in Dafny
+2025-08-19 | 2025-08-19 | 2508.14249v1 | To Zip Through the Cost Analysis of Probabilistic Programs
+2025-07-03 | 2026-09-11 | 2507.03151v2 | Complexity of learning matchings and half graphs via edge queries
+2025-06-22 | 2025-06-22 | 2506.20677v1 | Adaptive Hybrid Sort: Dynamic Strategy Selection for Optimal Sorting Across Diverse Data Distributions
+2025-06-09 | 2026-10-02 | 2506.08261v3 | Quick(er)sort and optimal adaptivity
+2025-05-19 | 2026-01-04 | 2505.13552v3 | New Sorting Algorithm Wave Sort (W-Sort)
+2025-04-23 | 2025-04-23 | 2504.16393v1 | An Explicit and Efficient $O(n^2)$-Time Algorithm for Sorting Sumsets
+2025-04-06 | 2025-04-06 | 2504.16093v1 | Efficient Portfolio Selection through Preference Aggregation with Quicksort and the Bradley--Terry Model
+2025-03-28 | 2026-04-30 | 2503.22334v2 | Probabilistic analysis of optimal multi-pivot QuickSort
+2025-02-10 | 2025-03-11 | 2502.06461v3 | New simple and fast quicksort algorithm for equal keys
+2024-12-17 | 2025-05-28 | 2412.12599v2 | Convergence of the QuickVal Residual
+2024-11-29 | 2025-05-17 | 2412.00214v2 | C2HLSC: Leveraging Large Language Models to Bridge the Software-to-Hardware Design Gap
+2024-09-30 | 2024-09-30 | 2409.20362v1 | TwinArray Sort: An Ultrarapid Conditional Non-Comparison Based Sorting Algorithm
+2024-09-29 | 2024-09-29 | 2409.19784v1 | Making Quickhull More Like Quicksort: A Simple Randomized Output-Sensitive Convex Hull Algorithm
+2024-08-20 | 2024-08-20 | 2408.11211v1 | Approximation of the Proximal Operator of the $\ell_\infty$ Norm Using a Neural Network
+2024-06-13 | 2024-06-13 | 2406.09233v1 | C2HLSC: Can LLMs Bridge the Software-to-Hardware Design Gap?
+2024-06-02 | 2024-06-02 | 2406.00884v1 | An Iris for Expected Cost Analysis
+2024-05-30 | 2024-11-12 | 2405.20083v3 | Tachis: Higher-Order Separation Logic with Credits for Expected Costs
+2024-03-06 | 2024-03-06 | 2403.03712v1 | Saturating Sorting without Sorts
+2024-02-02 | 2024-02-02 | 2402.01816v1 | Simple Symmetric Sustainable Sorting -- the greeNsort article
+2023-06-22 | 2023-06-22 | 2306.13065v1 | Lucky Cars and the Quicksort Algorithm
+2023-05-24 | 2023-05-24 | 2305.15104v1 | Automated Tail Bound Analysis for Probabilistic Recurrence Relations
+2023-05-09 | 2023-05-09 | 2305.05245v1 | Performance Evaluation of Parallel Sortings on the Supercomputer Fugaku
+2022-09-16 | 2022-09-16 | 2209.08046v1 | Symbolic Execution for Randomized Programs
+2022-09-14 | 2023-01-17 | 2209.06909v2 | Multiway Powersort
+2022-05-12 | 2022-05-12 | 2205.05982v1 | Vectorized and performance-portable Quicksort
+2021-10-22 | 2023-05-04 | 2110.11836v2 | The Geometry of Tree-Based Sorting
+2021-10-06 | 2021-10-12 | 2110.05188v2 | A Theory of Tournament Representations
+2021-09-01 | 2021-10-15 | 2109.00619v2 | Learning compositional programs with arguments and sampling
+2021-06-09 | 2021-06-09 | 2106.05123v1 | Pattern-defeating Quicksort
+2021-05-17 | 2021-11-19 | 2105.07782v2 | A fast vectorized sorting implementation based on the ARM scalable vector extension (SVE)
+2021-01-27 | 2021-01-27 | 2101.11421v1 | Deriving monadic quicksort (Declarative Pearl)
+2020-12-01 | 2020-12-01 | 2012.00866v1 | Huskysort
+2020-10-15 | 2020-10-15 | 2010.08051v1 | Program Equivalence for Assisted Grading of Functional Programs (Extended Version)
+2020-08-07 | 2020-08-07 | 2008.02934v1 | Transformational Verification of Quicksort
+2020-08-02 | 2020-08-12 | 2008.00425v3 | Concentration-Bound Analysis for Probabilistic Programs and Probabilistic Recurrence Relations
+2020-05-18 | 2020-05-18 | 2005.08461v1 | An Experimental Mathematics Approach to Several Combinatorial Problems
+2020-04-27 | 2020-07-08 | 2004.12532v2 | In-Place Parallel-Partition Algorithms using Exclusive-Read-and-Write Memory
+2020-03-04 | 2025-12-18 | 2003.01902v4 | Notes on Randomized Algorithms
+2020-03-02 | 2020-03-02 | 2003.01216v1 | High Performance Parallel Sort for Shared and Distributed Memory MIMD
+2020-02-13 | 2020-10-02 | 2002.05599v3 | Engineering Faster Sorters for Small Sets of Items
+2019-07-09 | 2019-07-09 | 1907.03999v1 | Proving Properties of Sorting Programs: A Case Study in Horn Clause Verification
+2019-06-19 | 2020-03-11 | 1906.08347v3 | Logarithmic integrals, zeta values, and tiered binomial coefficients
+2019-06-12 | 2019-06-12 | 1906.05384v1 | Loop Programming Practices that Simplify Quicksort Implementations
+2019-04-30 | 2020-02-26 | 1905.00118v3 | Using Non-Linear Difference Equations to Study Quicksort Algorithms
+2019-03-19 | 2019-03-19 | 1903.07775v1 | QuickSort: Improved right-tail asymptotics for the limiting distribution, and large deviations
+2019-03-09 | 2019-03-09 | 1903.03708v1 | A Detailed Analysis of Quicksort Running Time
+2018-12-21 | 2018-12-21 | 1812.09411v1 | Correct by construction
+2018-11-03 | 2018-11-03 | 1811.01259v1 | QuickXsort - A Fast Sorting Scheme in Theory and Practice
+2018-11-02 | 2018-11-02 | 1811.00833v1 | Worst-Case Efficient Sorting with QuickMergesort
+2018-10-29 | 2018-10-29 | 1810.12322v1 | Sesquickselect: One and a half pivots for cache-efficient selection
+2018-10-29 | 2018-10-29 | 1810.12047v1 | Simple and Fast BlockQuicksort using Lomuto's Partitioning Scheme
+2018-10-01 | 2019-06-13 | 1810.00619v3 | SmartChoices: Hybridizing Programming and Machine Learning
+2018-09-25 | 2018-09-25 | 1809.09261v1 | Resilient Computing with Reinforcement Learning on a Dynamical System: Case Study in Sorting
+2018-08-07 | 2018-08-07 | 1808.02356v1 | On tail estimates for Randomized Incremental Construction
+2018-08-02 | 2018-08-02 | 1808.00643v1 | On the tails of the limiting QuickSort density
+2018-05-14 | 2018-05-14 | 1805.05443v1 | Quadratic Time Algorithms Appear to be Optimal for Sorting Evolving Data
+2018-05-09 | 2018-05-09 | 1805.03350v1 | Optimally Sorting Evolving Data
+2018-04-26 | 2018-04-26 | 1804.10062v1 | QuickMergesort: Practically Efficient Constant-Factor Optimal Sorting
+2018-04-20 | 2018-10-24 | 1804.07494v2 | Parallel Quicksort without Pairwise Element Exchange
+2018-03-15 | 2018-05-17 | 1803.05948v2 | Average Cost of QuickXsort with Pivot Sampling
+2018-01-29 | 2018-01-29 | 1801.09431v1 | Generalized Leapfrogging Samplesort: A Class of $O(n \log^2 n)$ Worst-Case Complexity and $O(n \log n)$ Average-Case Complexity Sorting Algorithms
+2017-10-22 | 2018-03-01 | 1710.08027v2 | Lightweight MPI Communicators with Applications to Perfectly Balanced Quicksort
+2017-10-20 | 2017-10-20 | 1710.07505v1 | Probabilistic Analysis of the Dual-Pivot Quicksort "Count"
+2017-09-19 | 2017-09-19 | 1709.09013v1 | Programming from Metaphorisms
+2017-04-24 | 2018-03-12 | 1704.08579v2 | A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512 on Intel Skylake
+2017-04-21 | 2017-04-21 | 1704.06611v1 | Making Neural Programming Architectures Generalize via Recursion
+2017-04-07 | 2017-04-07 | 1704.02061v1 | Probabilistic Recurrence Relations for Work and Span of Parallel Algorithms
+2017-03-27 | 2018-04-30 | 1703.08954v3 | Exact and approximate limit behaviour of the Yule tree's cophenetic index
+2017-01-16 | 2017-01-16 | 1701.04365v1 | A local limit theorem for Quicksort key comparisons via multi-round smoothing
+2016-12-10 | 2016-12-10 | 1612.03343v1 | Oblivious Sorting and Queues
+2016-11-15 | 2016-11-15 | 1611.04784v1 | Rate of convergence of major cost incurred in the in-situ permutation algorithm
+2016-11-01 | 2017-11-27 | 1611.00258v2 | Dual-Pivot Quicksort: Optimality, Analysis and Zeros of Associated Lattice Paths
+2016-09-14 | 2016-09-14 | 1609.04471v1 | Sort Race
+2016-08-17 | 2017-11-01 | 1608.04906v4 | Quicksort Is Optimal For Many Equal Keys
+2016-08-17 | 2016-08-17 | 1608.04852v1 | Quicksort with median of medians is considered practical
+2016-08-08 | 2016-08-12 | 1608.02615v2 | Bidirectional Conditional Insertion Sort algorithm; An efficient progress on the classical insertion sort
+2016-06-28 | 2020-01-16 | 1606.08766v4 | Robust Massively Parallel Sorting
+2016-05-13 | 2016-05-13 | 1605.04018v1 | On the exponential decay of the characteristic function of the quicksort distribution
+2016-04-27 | 2018-02-28 | 1604.08269v3 | Efficient Optimization for Rank-based Loss Functions
+2016-04-22 | 2016-06-23 | 1604.06697v2 | BlockQuicksort: How Branch Mispredictions don't affect Quicksort
+2016-04-20 | 2018-03-07 | 1604.05787v4 | On Densities for Solutions to Stochastic Fixed Point Equations
+2016-04-07 | 2017-07-11 | 1604.01990v3 | Practical Subtyping for System F with Sized (Co-)Induction
+2016-02-29 | 2016-02-29 | 1602.08863v1 | Choreographies in Practice
+2016-02-12 | 2016-05-11 | 1602.04031v2 | Counting Zeros in Random Walks on the Integers and Analysis of Optimal Dual-Pivot Quicksort
+2015-11-11 | 2015-11-12 | 1511.03404v2 | Comparison of parallel sorting algorithms
+2015-11-03 | 2016-09-28 | 1511.01138v2 | Why Is Dual-Pivot Quicksort Fast?
+2015-10-21 | 2015-10-21 | 1510.06451v1 | Thin tails of fixed points of the nonhomogeneous smoothing transform
+2015-10-15 | 2016-05-31 | 1510.04676v3 | How Good is Multi-Pivot Quicksort?
+2015-08-28 | 2015-09-26 | 1508.07230v2 | On the tails of the limiting Quicksort distribution
+2015-07-15 | 2015-07-15 | 1507.04220v1 | A numerical analysis of Quicksort: How many cases are bad cases?
+2015-05-08 | 2015-10-16 | 1505.01962v2 | Applying Sorting Networks to Synthesize Optimized Sorting Libraries
+2015-05-04 | 2015-05-11 | 1505.00558v2 | Triple State QuickSort, A replacement for the C/C++ library qsort
+2015-03-31 | 2015-03-31 | 1503.09150v1 | Efficient Simulation for Branching Linear Recursions
+2015-03-29 | 2015-03-29 | 1503.08498v1 | Dual pivot Quicksort
+2015-03-23 | 2015-03-23 | 1503.06572v1 | A Machine Learning Approach to Predicting the Smoothed Complexity of Sorting Algorithms
+2015-03-09 | 2015-10-02 | 1503.02504v4 | The Quicksort algorithm and related topics
+2015-02-19 | 2015-02-19 | 1502.05729v1 | Quicksort, Largest Bucket, and Min-Wise Hashing with Limited Independence
+2015-02-19 | 2017-06-15 | 1502.05556v2 | Just Sort It! A Simple and Effective Approach to Active Preference Learning
+2014-11-30 | 2015-08-10 | 1412.0193v2 | Analysis of Pivot Sampling in Dual-Pivot Quicksort
+2014-11-19 | 2014-11-21 | 1411.5127v2 | PivotCompress: Compression by Sorting
+2014-11-07 | 2014-11-07 | 1411.2059v1 | Analysis of Branch Misses in Quicksort
+2014-10-02 | 2015-05-11 | 1410.0469v2 | A functional central limit theorem for branching random walks, almost sure weak convergence, and applications to random trees
+2014-08-11 | 2014-08-11 | 1408.5422v1 | Analysis of String Sorting using Heapsort
+2014-07-25 | 2018-09-04 | 1407.7459v3 | A note on multipivot Quicksort
+2014-07-23 | 2014-07-23 | 1407.6183v1 | NeatSort - A practical adaptive algorithm
+2014-03-26 | 2014-06-13 | 1403.6602v2 | Pivot Sampling in Dual-Pivot Quicksort
+2014-03-09 | 2014-03-09 | 1403.2056v1 | Engineering Parallel String Sorting
+2013-10-28 | 2013-10-28 | 1310.7409v1 | Average Case Analysis of Java 7's Dual Pivot Quicksort
+2013-06-17 | 2014-11-15 | 1306.3819v3 | Analysis of Quickselect under Yaroslavskiy's Dual-Pivoting Algorithm
+2013-06-13 | 2013-06-13 | 1306.3000v1 | Cole's Parametric Search Technique Made Practical
+2013-05-06 | 2013-05-06 | 1305.1157v1 | Parallel String Sample Sort
+2013-04-03 | 2015-02-13 | 1304.0988v3 | Average Case and Distributional Analysis of Dual-Pivot Quicksort
+2013-03-21 | 2015-10-13 | 1303.5217v3 | Optimal Partitioning for Dual-Pivot Quicksort
+2013-02-15 | 2013-02-15 | 1302.3770v1 | The Quicksort Process
+2013-02-06 | 2013-05-30 | 1302.1412v3 | Smoothing equations for large Pólya urns
+2012-07-19 | 2013-01-24 | 1207.4556v2 | Refined Quicksort asymptotics
+2012-02-13 | 2013-03-13 | 1202.2601v3 | Distributional convergence for the number of symbol comparisons used by QuickSort
+2012-02-13 | 2012-02-13 | 1202.2595v1 | The number of bit comparisons used by Quicksort: an average-case analysis
+2012-01-31 | 2012-01-31 | 1201.6445v1 | Exact L^2-distance from the limit for QuickSort key comparisons (extended abstract)
+2012-01-31 | 2012-01-31 | 1201.6444v1 | The limiting distribution for the number of symbol comparisons used by QuickSort is nondegenerate (extended abstract)
+2010-12-22 | 2010-12-22 | 1012.5030v1 | Work-stealing for mixed-mode parallelism by deterministic team-building
+2010-09-30 | 2010-09-30 | 1009.6105v1 | The Baire partial quasi-metric space: A mathematical tool for asymptotic complexity analysis in Computer Science
+2010-09-13 | 2011-12-13 | 1009.2412v2 | Fixed points of the smoothing transform: Two-sided solutions
+2010-06-21 | 2010-06-21 | 1006.4063v1 | Variance of the number of Comparisons of Randomized Quicksort
+2009-09-30 | 2009-09-30 | 0909.5649v1 | GPU sample sort
+2009-07-24 | 2009-07-24 | 0907.4316v1 | Modular Verification of Recursive Programs
+2009-04-24 | 2009-04-25 | 0904.3898v2 | On Smoothed Analysis of Quicksort and Hoare's Find
+2008-11-26 | 2008-11-26 | 0811.4376v1 | How robust is quicksort average complexity?
+2007-06-19 | 2007-08-13 | 0706.2839v2 | Cache Analysis of Non-uniform Distribution Sorting Algorithms
+2007-06-14 | 2007-06-14 | 0706.2155v1 | Dualheap Selection Algorithm: Efficient, Inherently Parallel and Somewhat Mysterious
+2007-06-01 | 2007-06-01 | 0706.0046v1 | Symmetry Partition Sort
+2003-12-24 | 2003-12-24 | math/0312437v1 | Quicksort with unreliable comparisons: a probabilistic analysis
+2003-12-23 | 2003-12-23 | cs/0312054v1 | Partitioning schemes for quicksort and quickselect
+2001-05-29 | 2001-05-29 | math/0105248v1 | Quicksort asymptotics
+2001-05-29 | 2001-05-29 | math/0105246v1 | Approximating the limiting Quicksort distribution
+2001-03-28 | 2001-03-28 | cs/0103023v1 | A Dualheap Selection Algorithm - A Call for Analysis
+2000-05-23 | 2000-05-23 | math/0005237v2 | Perfect simulation from the Quicksort limit distribution
+2000-05-23 | 2000-05-23 | math/0005236v1 | A characterization of the set of fixed points of the Quicksort transformation
+2000-05-23 | 2000-05-23 | math/0005235v1 | Smoothness and decay properties of the limiting Quicksort density function

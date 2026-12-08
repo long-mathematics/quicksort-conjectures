@@ -1,0 +1,1 @@
+Kernel coefficient identity verified at 180 rational grid points.

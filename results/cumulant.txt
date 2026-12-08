@@ -1,0 +1,3 @@
+rational part = 76372354431694636659849988531/466996528845000000
+strict bounds (rounded for display) = -0.859132378281, -0.859132378279
+Certified: -0.860 < kappa_12 < -0.859.

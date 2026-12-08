@@ -1,0 +1,8 @@
+n=1: 1 permutations, 1 ordered types, four pivot policies passed
+n=2: 2 permutations, 2 ordered types, four pivot policies passed
+n=3: 6 permutations, 4 ordered types, four pivot policies passed
+n=4: 24 permutations, 8 ordered types, four pivot policies passed
+n=5: 120 permutations, 16 ordered types, four pivot policies passed
+n=6: 720 permutations, 32 ordered types, four pivot policies passed
+n=7: 5040 permutations, 64 ordered types, four pivot policies passed
+n=8: 40320 permutations, 128 ordered types, four pivot policies passed

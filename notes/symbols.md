@@ -1,0 +1,199 @@
+# Symbol comparisons in Quicksort
+
+**Research status.** Two arguments below are proposed here for review. They give a sufficient condition for the almost-sure convergence asked about by Fill and a computable value for the variance left unspecified by Bindjeme and Fill. Neither independent peer review nor priority is claimed. The numerical enclosure is conditional on the derivation of the series.
+
+## Model and literature
+
+Use a single stream of independent identically distributed infinite words on a finite ordered alphabet. Choose the earliest key in each recursive subproblem as pivot. Each key comparison scans through the first differing symbol, starting again at the first symbol. Let $S_n$ count these symbol comparisons. Write $p_w$ for the probability of prefix $w$, $q_k=\sum_{|w|=k}p_w^2$ and $S(t)=S_{N(t)}$ for a rate-one Poisson clock independent of the keys. All conditions below imply no ties almost surely.
+
+- [Fill and Janson (2012), Theorem 1.1](https://doi.org/10.1214/EJP.v17-1812) found the fair-bit mean, with leading term $n(\ln n)^2/\ln 2$ and a periodic fluctuation on the scale of $n$. [Vallée, Clément, Fill and Flajolet (2009), Theorem 1](https://www.ams.jhu.edu/~fill/papers/symbols.pdf) extend the mean analysis to other sources under analytic hypotheses.
+- [Fill (2013), Theorems 3.1 and 4.1, Remark 3.2(f)](https://arxiv.org/pdf/1202.2601) proves $L^p$ convergence of $(S(t)-\mathbb E S(t))/t$ to $Y$ under $\sum_k q_k^{1/p}<\infty$ for $p\ge2$. His fixed-size theorem uses an exponent $1/p'$ for some $p'>p$. The remark asks for conditions giving almost-sure convergence in both settings.
+- [Bindjeme and Fill (2012), §1, Theorem 2.1 and Proposition 2.4](https://arxiv.org/pdf/1201.6444) prove nondegeneracy of $Y$ and nonnegative covariance of Poissonized prefix counts. They explicitly leave the value of $\operatorname{Var}Y$ undetermined. Thus the order of variance for fair bits is already settled.
+- The [Johns Hopkins dissertation index](https://engineering.jhu.edu/ams/academics/graduate-studies/doctoral-program/dissertations/) also lists Bindjeme's 2012 thesis *A Repertoire of Cost Functions for the Quicksort Algorithm*. Its full text was not verified in this search. [Fill and Matterer (2025)](https://doi.org/10.1017/S0963548325100102) study QuickVal, a selection algorithm with a different cost process.
+
+## 1. Almost-sure convergence under a power summability condition
+
+**Proposition.** Suppose for some $0<\alpha<1/2$,
+
+$$
+A=\sum_{k\ge0}q_k^\alpha<\infty.
+$$
+
+Then almost surely both $(S(t)-\mathbb E S(t))/t$ and $(S_n-\mathbb E S_n)/n$ converge to Fill's $Y$. This covers all the hypotheses of his fixed-size theorem, including every nondegenerate memoryless source. At the weaker endpoint $\sum_k\sqrt{q_k}<\infty$ alone, see the [proposed counterexample](endpoint.md).
+
+### Proof
+
+Fix a level $k$. Keys with any given prefix $w$ form a contiguous interval of ranks. Comparisons internal to this interval are exactly the ones made when sorting its subsequence alone. Thus $S(t)=\sum_k S_k(t)$, where $S_k(t)$ is the sum of key-comparison costs over prefixes at level $k$. At this level the streams are independent Poisson processes of rates $p_w$, with independent uniform relative-rank insertions within each stream. We omit zero rates. We use the filtration revealing only these streams' arrival times and insertion ranks at the chosen level. We never require a common martingale filtration across levels.
+
+For one stream let $K_m$ be the number of key comparisons on the first $m$ keys, $\kappa_m=2(m+1)H_m-4m$ its mean and $T_m=(K_m-\kappa_m)/(m+1)$. Here $H_m$ is the harmonic number and $H_0=0$. The next insertion adds its search-tree depth $D_m$. The sum of depths of the $m+1$ external gaps is $K_m+2m$, by induction on insertions. Consequently its conditional mean given past ranks is
+
+$$
+B_m=\frac{K_m+2m}{m+1}=T_m+b_m,\qquad b_m=2H_{m+1}-2.
+$$
+
+We use $\mathbb E D_m^2\le C\log^2(m+1)$ for $m\ge1$, with $D_0=0$. Indeed, conditional on the new rank, its ancestors on either side are successive record minima of the earlier arrival times, read from the new rank outwards. On each side the record indicators are independent with probabilities $1/i$, by uniform relative ranks. Squaring the sum of the two counts gives the bound.
+
+Let $P$ be Poisson with mean $v$, independent of the rank sequence, and $T=\lim_m T_m$. Put $\eta=1/2-\alpha$. The following single-stream estimates hold for $v>0$ with constants depending only on $\alpha$.
+
+$$
+\mathbb E D_P^2\le C v^{2\alpha},\qquad
+\| B_P-\mathbb E B_P-T\|_2\le C v^{-\eta}.
+$$
+
+The first follows from the depth bound and Jensen's inequality. For the second, [Bindjeme and Fill (2012), exact mean square distance](https://arxiv.org/pdf/1201.6445) give $\mathbb E(T_m-T)^2=O(\log(m+2)/(m+1))$. For $v\ge2$ split at $P=v/2$ and use the exponential lower-tail bound on $P$. This gives $O(\log(v+2)/v)$ for the squared residual. Also $\operatorname{Var}(b_P)=O(1/v)$ by comparing with $b_{\lfloor v\rfloor}$, using $|b_{m+1}-b_m|=2/(m+2)$ above the split and the same lower-tail bound below it. For $v\le2$ the norms are bounded.
+
+With subscripts $w$ indicating the corresponding independent streams and $P_w(u)$ their counts, set
+
+$$
+F_k(u)=\sum_{|w|=k}p_w B_{w,P_w(u)},\qquad Z_k=\sum_{|w|=k}p_w T_w.
+$$
+
+For the compensator one can use left limits, which do not change the time integral. Then $M_k(t)=S_k(t)-\int_0^t F_k(u)\,du$ is a square-integrable martingale. Its second moment is the expected sum of squared jumps, by conditioning on the next Poisson arrival and insertion rank. Hence
+
+$$
+\mathbb E M_k(t)^2\le C t^{1+2\alpha}\sum_{|w|=k}p_w^{1+2\alpha}
+\le C t^{1+2\alpha} q_k^{2\alpha}.
+$$
+
+The last step uses concavity of $x^{2\alpha}$ with weights $p_w$. Independence within the level and $2-2\eta=1+2\alpha$ give
+
+$$
+\|F_k(u)-\mathbb E F_k(u)-Z_k\|_2\le C u^{-\eta}q_k^\alpha.
+$$
+
+Doob's maximal inequality for $M_k$ up to $2r$, followed by integration of this last bound from $0$ to $2r$, gives for $r\ge1$
+
+$$
+\left\|\sup_{r\le t\le2r}
+\left|\frac{S_k(t)-\mathbb E S_k(t)}t-Z_k\right|\right\|_2
+\le C r^{-\eta}q_k^\alpha.
+$$
+
+Now $\sum_k\|Z_k\|_2=\sqrt{\operatorname{Var}T}\sum_k\sqrt{q_k}<\infty$. Expected costs on every bounded time interval are finite by the all-pairs bound $\mathbb E S(t)\le (t^2/2)\sum_k q_k$. Summing the maximal bound over $k$ and $r=2^j$, $j\ge0$, gives a finite sum even in $L^1$. Thus the dyadic suprema for the total centered cost minus $\sum_k Z_k$ tend to zero almost surely. Fill's $L^2$ result identifies $Y=\sum_k Z_k$.
+
+To remove the clock, write $f(n)=\mathbb E S_n$. For the next key the prefix count conditional on its prefix $w$ is binomial with mean $np_w$. Using $b_m\le C m^\alpha$ and concavity twice gives
+
+$$
+0\le f(n+1)-f(n)\le C n^\alpha\sum_{k,w:\,|w|=k}p_w^{1+\alpha}\le C A n^\alpha.
+$$
+
+It follows that $|\mathbb E S(t)-f(\lfloor t\rfloor)|=O(t^{1/2+\alpha})$ for $t\ge1$ by Cauchy–Schwarz applied to $(|N(t)-t|+1)(N(t)+t)^\alpha$. The $n$th arrival time $\tau_n$ satisfies $\tau_n=n+O(\sqrt{n\log\log n})$ almost surely by the law of the iterated logarithm. The increment bound now gives $\mathbb E S(t)|_{t=\tau_n}-f(n)=o(n)$ almost surely, evaluating the deterministic mean function at a random time. Since $S(\tau_n)=S_n$, this proves the fixed-size claim. $\square$
+
+## 2. A covariance formula and the fair-bit variance
+
+Represent words by uniform quantiles so that a prefix $w$ is an interval $I_w$ of length $p_w$. For any interval $I$ write $X(I)=|I|T_I$, where $T_I$ is the ordinary key-comparison limit on the subsequence falling in $I$. The variables use the same underlying arrivals. Set
+
+$$
+g(x)=1+2x\log x+2(1-x)\log(1-x),\qquad
+\sigma^2=\operatorname{Var}T=7-2\pi^2/3.
+$$
+
+Take $0\log 0=0$. The first-pivot recurrence holds jointly in this construction. If $U$ is the first point of $I=[a,b]$ then
+
+$$
+X(I)=|I|g((U-a)/|I|)+X([a,U))+X((U,b]).
+$$
+
+Indeed, take the ordinary finite recurrence on the subsequence, insert $\kappa_m$ above, divide by its size, and let the size tend to infinity. The two relative child sizes converge to their lengths divided by $|I|$ and the centered deterministic toll converges to $g$. Conditional on the pivot, future streams on disjoint children are independent. The specific endpoint notation merely excludes the pivot from both children.
+
+**Proposition.** For $J\subseteq I$ of positive length, put $s,t$ equal to the left and right overhangs of $I$ beyond $J$, in units of $|J|$. Then
+
+$$
+\operatorname{Cov}(X(I),X(J))=|J|^2[c(s)+c(t)].
+$$
+
+Here $c(0)=c_0=\sigma^2/2$ and, for $s>0$,
+
+$$
+h(s)=2\int_0^1 g(x)(s+x)\log(s+x)\,dx,
+\qquad
+c'(s)=\frac{h'(s)}{1+s}+s\int_s^\infty\frac{h'(v)}{v^2(1+v)^2}\,dv.
+$$
+
+This gives the variance under Fill's condition $\sum_k\sqrt{q_k}<\infty$. Sum $\sigma^2 p_w^2$ over all prefixes including the empty one, then add twice the displayed covariance over all proper ancestor–descendant prefix pairs. Disjoint prefixes have independent subsequences. Different prefixes with the same interval still count separately. The level sums converge absolutely in $L^2$ by Fill's decomposition, and the covariance terms are nonnegative as shown below.
+
+### Proof of the covariance formula
+
+Rescale to $J=[0,1]$ and $I=[-s,1+t]$ and let $C(s,t)$ denote the covariance in these coordinates. Condition on the first point of $I$. For a point outside $J$ only one child contributes. For a point $x$ inside $J$ both intervals split, with two matching child pairs. The product of root tolls integrates to $h(s)+h(t)$ since $\int g=0$ and $g$ is symmetric. Hence
+
+$$
+\begin{aligned}
+(1+s+t)C(s,t)={}&h(s)+h(t)+\int_0^s C(u,t)\,du+\int_0^t C(s,v)\,dv\\
+&+\int_0^1 x^2[C(s/x,0)+C(0,t/x)]\,dx.
+\end{aligned}
+$$
+
+Uniqueness holds among functions with $|C(s,t)|\le B(1+s+t)$ for some $B$. For the difference of two solutions, iterate the homogeneous recursion through $d$ levels of the outer interval's split tree. Each remaining term is bounded by a constant times the outer cell length times its overlap length with $J$, hence by the squared cell length times that constant. The expected sum of squared lengths is $(1+s+t)^2(2/3)^d$. The actual covariance satisfies the growth bound by Cauchy–Schwarz.
+
+Substitution of $C(s,t)=c(s)+c(t)$ reduces the equation to
+
+$$
+(1+s)c(s)=h(s)+\int_0^s c(u)\,du+\int_0^1 x^2c(s/x)\,dx+c_0/3.
+$$
+
+At zero this holds since $2h(0)=\int_0^1 g(x)^2dx=\sigma^2/3$, the last equality following from the variance recurrence. To check the derivative, put $y=c'$ and $F(s)=s(1+s)\int_s^\infty h'(v)/[v^2(1+v)^2]\,dv$. The defining formula for $y$ yields $(1+s)y=h'+F$ and direct differentiation gives $(F/s^2)'=-y/s^3$. Thus $F=s^2\int_s^\infty y(v)/v^3\,dv=\int_0^1x y(s/x)\,dx$, exactly the derivative required. Here $h'$ is bounded near zero and is $O(s^{-2})$ at infinity by $\int g=\int xg=0$. In particular $F/s^2$ vanishes at infinity, $y$ is bounded near zero and integrable at infinity, and $c$ is bounded and continuous. These bounds justify differentiating and recovering the equation from its value at zero. Uniqueness proves the claim. $\square$
+
+### Explicit positive series
+
+Expand $(s+x)\log(s+x)$ in powers of $(1-x)/(1+s)$. The constant and linear terms integrate to zero against $g$. Direct integration gives $\int_0^1 x^m g(x)\,dx=(1-2H_{m+1}/(m+2))/(m+1)$. Therefore
+
+$$
+h(s)=\sum_{k\ge0}\frac{a_k}{(1+s)^{k+1}},\qquad
+a_k=\frac{2(1-2H_{k+3}/(k+4))}{(k+1)(k+2)(k+3)}>0.
+$$
+
+The inequality follows by induction from $2H_3<4$. The series and its first derivative converge absolutely even at zero. Thus $c$ decreases, and integrating its derivative by exchanging the two integrals gives
+
+$$
+c_\infty=\lim_{s\to\infty}c(s)
+=\frac{c_0}{2}+\sum_{k\ge0}a_k\left(\frac1{k+2}+\frac1{k+3}\right)>0,
+$$
+
+using $\sum_k a_k=h(0)=c_0/3$. For $z=1/(1+s)$ and $\Delta(s)=c(s)-c_\infty$, the same exchange yields
+
+$$
+\Delta(s)=\int_s^\infty (-h'(v))\left[\frac1{1+v}+\frac{1-s^2/v^2}{2(1+v)^2}\right]dv.
+$$
+
+Inserting the series and changing variables to $u=1/(1+v)$ gives
+
+$$
+\Delta(s)=\sum_{k\ge0}(k+1)a_k
+\left[\frac{z^{k+2}}{k+2}
++\sum_{n\ge k+3}\frac{(k+4)z^n}{n(n+1)(n+2)}\right].
+$$
+
+For the second term expand $(1-u)^{-2}$ in $\tfrac12\int_0^z u^{k+2}(1-s^2u^2/(1-u)^2)\,du$ and use $s=(1-z)/z$. Continuity and monotone convergence extend the resulting positive series to $z=1$.
+
+### Fair bits
+
+At depth $i$ the sum of squared prefix masses is $2^{-i}$. The $2^d$ descendants of any one prefix at distance $d\ge1$ have overhangs $(j,2^d-1-j)$ for $0\le j<2^d$. Summing the diagonal, then the two orientations of each nested pair, gives
+
+$$
+\begin{aligned}
+V=\lim_{n\to\infty}\frac{\operatorname{Var} S_n}{n^2}
+&=2\sigma^2+8\sum_{d\ge1}4^{-d}\sum_{j=0}^{2^d-1}c(j)\\
+&=4c_0+8\left[\frac{c_0+2c_\infty}{3}+\sum_{j\ge1}w_j\Delta(j)\right],\qquad
+w_j=\frac43\,4^{-\lceil\log_2(j+1)\rceil}.
+\end{aligned}
+$$
+
+The fixed-size identification uses Fill's Theorem 4.1 with $p=2$. The same constant applies to $\operatorname{Var}S(t)/t^2$ by his Theorem 3.1.
+
+Run [the standard-library Python script](../code/symbol_variance.py) from the repository root with `python3 code/symbol_variance.py`. With its default parameters it gives
+
+$$
+2.191382478966\ \le V\le\ 2.191382485028.
+$$
+
+The script bounds $\pi$ using consecutive alternating partial sums in Machin's formula and works with exact fractions. The following bounds explain all omitted terms.
+
+1. Truncating $c_\infty$ before $k=K$ omits at most $\sum_{k\ge K}4/(k+1)^4\le4/(3K^3)$.
+2. At every integer $j\ge1$, $z\le1/2$. Dropping powers above $N$ in $\Delta(j)$ costs at most $2^{-N-1}c_0$ since the coefficients are positive and sum to $\Delta(0)<c_0$. The weights sum to at most one.
+3. As $\Delta(j)\le c_0/(j+1)^2$ and $w_j\le4/[3(j+1)^2]$, the weighted tail for $j>J$ is at most $4c_0/[9(J+1)^3]$. Downward rounding of the first $J$ contributions adds at most $J\cdot10^{-20}$ to the error before multiplication by eight.
+
+## Further questions
+
+- Which regularity conditions bridge the gap between the power hypothesis and the [endpoint counterexample](endpoint.md)?
+- For independent fair bits, is there a useful closed form for $V$? The explicit series gives certified arithmetic bounds conditional on the derivation, without a closed-form simplification.
+- What are the sharp fluctuation scale and limiting law of the fixed-size residual $(S_n-\mathbb E S_n)/n-Y$ under the same coupling? The analogous key-comparison estimates do not by themselves account for dependence across prefix levels.

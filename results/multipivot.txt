@@ -1,0 +1,2 @@
+Certified one nonreal root with real part above 7/4.
+Linear lower bound / remainder upper bound > 1.8
