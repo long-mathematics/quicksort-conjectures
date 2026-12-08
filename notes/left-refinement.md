@@ -1,6 +1,8 @@
 # The left tail has a common periodic correction on the double-log scale
 
-[Paper 1](../papers/left-tail/main.tex), Corollary 11, strengthens the one-sided upper bound below. Constancy of the periodic correction is still open.
+**Later result.** [Paper 4, Theorem 3](../output/pdf/quicksort-shape.pdf#page=16) shows that the correction is nonconstant, has least period 2 log 2 − 1 and has oscillation greater than 9 × 10⁻⁹. This note records the earlier argument.
+
+[Paper 1](../papers/left-tail/main.tex), Corollary 11, strengthens the one-sided upper bound below. That paper leaves constancy of the periodic correction open.
 
 **Draft proof for review.** This sharpens the [bounded-error left-tail argument](limit-law.md#1-the-left-tail-at-bounded-logarithmic-error). The remaining question is whether the periodic function below is constant. No nontrivial oscillation is asserted.
 

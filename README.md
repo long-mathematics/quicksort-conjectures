@@ -13,14 +13,16 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 | [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) | [2612.00776v1](https://hexagonmath.org/2612.00776v1) | 8 Dec 2026, 06:34 | Published 8 Dec 2026 |
 | [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) | [2612.00777v1](https://hexagonmath.org/2612.00777v1) | 8 Dec 2026, 06:39 | Published 8 Dec 2026 |
 | [Sharp Kolmogorov and Wasserstein Rates for Quicksort](output/pdf/quicksort-convergence-rates.pdf) | [2612.00784v1](https://hexagonmath.org/2612.00784v1) | 8 Dec 2026, 07:11 | Published 8 Dec 2026 |
+| [Strict Log-Concavity, Derivative Zeros, and Periodic Tail Asymptotics of the Limiting Quicksort Density](output/pdf/quicksort-shape.pdf) | `2612.00792v1` | 8 Dec 2026, 09:27 | Under review |
 
 <!-- After each confirmed Hexagon submission, update this table and papers/README.md from the receipt. Link the identifier to the public record once available. Keep private receipt URLs out of the repository. -->
 
-All three papers compiled successfully. They list Christopher D. Long as sole contributor, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are filed under math.PR (Probability) with a cross-list in cs.DS (Data Structures and Algorithms). [Submission details and source archives](papers/README.md#hexagon-submissions) · [Audit of Papers 1 and 2](audit/manuscripts.md) · [Audit of Paper 3](audit/convergence-rates.md) · [Exact arithmetic checks](results/paper2.txt)
+All four papers compiled successfully. They list Christopher D. Long as sole contributor, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are filed under math.PR (Probability) with a cross-list in cs.DS (Data Structures and Algorithms). [Submission details and source archives](papers/README.md#hexagon-submissions) · [Audit of Papers 1 and 2](audit/manuscripts.md) · [Audit of Paper 3](audit/convergence-rates.md) · [Audit of Paper 4](audit/shape.md) · [Exact arithmetic checks](results/paper2.txt)
 
-- **Left-tail bounds.** The paper answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The later [shape draft](output/pdf/quicksort-shape.pdf#page=16) gives the prefactors and detects a nonconstant oscillation.
+- **Left-tail bounds.** The paper answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The later [shape paper](output/pdf/quicksort-shape.pdf#page=16) gives the prefactors and detects a nonconstant oscillation.
 - **Convolution roots and sign changes.** The paper excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
 - **Convergence rates.** The paper addresses both Fill–Janson rate conjectures, identifies the leading constants for Kolmogorov distance and every fixed finite Wasserstein order, and gives uniform corrections for the distribution function and lattice probabilities.
+- **Shape and tails.** Paper 4 gives a computer-assisted proof of strict log-concavity, identifies order eight as the first excess of derivative zeros and gives a nonconstant left-tail correction. [Reproduce the checks](papers/shape/REPRODUCE.txt) · [Verification results](papers/shape/CHECKS.txt)
 
 ## Major conjectures and explicit open questions
 

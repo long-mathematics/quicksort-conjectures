@@ -1,5 +1,7 @@
 # How many times can the derivatives change sign?
 
+**Later result.** [Paper 4, Theorem 2](../output/pdf/quicksort-shape.pdf#page=13) gives exact counts of 1, 2, 3, 4, 5, 6, 7 and 10 simple zeros. Order eight is the first exception. This note records the earlier lower bounds.
+
 [Paper 2](../papers/sign-changes/main.tex) develops the classification of bounded excess in both directions and prints the complete integer witnesses. See the [manuscript audit](../audit/manuscripts.md).
 
 **Proposed results, 8 December 2026.** Let $`s_n`$ be the number of sign changes of the $`n`$-th derivative of the limiting Quicksort density $`f`$. Count alternations of nonzero values in increasing order, allowing infinity. We obtain
@@ -8,7 +10,7 @@
 s_{11}\ge13,\qquad s_n-n\longrightarrow+\infty.
 ```
 
-Both lower bounds use published properties of the law and the arguments below. They require none of the other proposed tail results. The [left](left-derivatives.md) and [right](right-tail.md) derivative arguments together with [analyticity](https://arxiv.org/pdf/1605.04018#page=2) would also make every $`s_n`$ finite. The first exceptional order is at most 11. The exact first order and the growth rate of the excess remain open here.
+Both lower bounds use published properties of the law and the arguments below. They require none of the other proposed tail results. The [left](left-derivatives.md) and [right](right-tail.md) derivative arguments together with [analyticity](https://arxiv.org/pdf/1605.04018#page=2) would also make every $`s_n`$ finite. The first exceptional order is at most 11. Paper 4 determines the first order. The growth rate of the excess remains open here.
 
 [Fill's question](https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46) asks about derivative sign changes. The [earlier argument](limit-law.md#3-right-tail-and-density-shape) shows that $`s_n\ge n`$ and that the excess is nondecreasing. The obstruction to infinite divisibility and [Kwaśnicki–Simon, Corollary 1.4](https://arxiv.org/pdf/1910.07752#page=3) imply an excess somewhere. Here we adapt the polynomial and transform argument in [their proof of Theorem 1.3, equations (2.8)–(2.9)](https://arxiv.org/pdf/1910.07752#page=13). We allow a fixed positive number of extra changes and retain the polynomial terms that would vanish at the minimum.
 

@@ -1,5 +1,7 @@
 # A comparison and smoothing argument for the right tail
 
+**Later result.** [Paper 4, Section 8](../output/pdf/quicksort-shape.pdf#page=21) gives a second argument using a contour deformation and tilted Fourier inversion. It also estimates logarithmic curvature.
+
 **Proof draft for review.** These notes attempt the full right-tail predictions. No claim of peer review or priority is made. See the [second proof audit](../audit/right-tail.md) for the challenged steps, checks and remaining scope limits.
 
 ## 1. Target and prior work
