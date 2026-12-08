@@ -2,15 +2,21 @@
 
 [Manuscripts and Hexagon source packages](papers/README.md) · [Research index](notes/README.md) · [Literature search](literature/README.md) · [Proof audits](audit/README.md) · [Reproduce the checks](REPRODUCE.md)
 
-This repository tracks open questions about Quicksort, from the shape of its limiting distribution to how pivot choices affect running time. The [research index](notes/README.md) connects all 21 notes to the original questions, mathematical arguments and computational evidence.
+We study how Quicksort behaves, from the distribution of comparison counts to the effects of pivot choice. The [research index](notes/README.md) connects the questions to proofs and computational evidence.
 
-**Research status · 8 December 2026.** The proofs and counterexamples proposed here are AI-assisted drafts awaiting independent mathematical review. We mark a question open when neither our search nor our drafts supply a resolution. We make no priority claim.
+## The limiting Quicksort density
 
-![The limiting Quicksort density peaks at −0.27164, to the left of the mean at zero, and has a longer right tail.](output/figures/quicksort-density.png)
+How much does the comparison count vary from run to run? The curve shows the limiting distribution for random-pivot Quicksort on distinct keys. Zero marks the average. On a million keys, +1 means a million more comparisons than expected.
 
-The curve shows the limiting distribution of the number of comparisons above or below the expected count, divided by the number of keys. We computed it by Fourier inversion using the method in [Paper 4, Section 6](output/pdf/quicksort-shape.pdf#page=13). [Download the vector graph (SVG)](output/figures/quicksort-density.svg)
+![The Quicksort density peaks at −0.27164, left of the mean at zero. The shaded tails contain about 2.6% of the probability below −1 and 7.6% above +1.](output/figures/quicksort-density.png)
+
+**The right tail is longer.** In the limit, using at least one extra comparison per key is nearly three times as likely as saving that much (7.6% versus 2.6%). [Paper 4](output/pdf/quicksort-shape.pdf) gives a computer-assisted proof that the density has a single peak and is strictly log-concave.
+
+[Vector graph (SVG)](output/figures/quicksort-density.svg) · [Reproduce the graph](REPRODUCE.md#readme-figure)
 
 ## Hexagon submissions
+
+**Research status · 8 December 2026.** The proofs and counterexamples proposed here are AI-assisted drafts awaiting independent mathematical review. We mark a question open when neither our search nor our drafts supply a resolution. We make no priority claim.
 
 | Manuscript (PDF) | Hexagon ID | Received (UTC) | Status on 8 Dec 2026 |
 |---|---|---|---|

@@ -71,3 +71,9 @@ python scripts/check_github_math.py
 To use an installed Chrome instead of downloading Chromium, set the environment variable `CHROME_BIN` to its executable path. The script reads every tracked Markdown file and checks the number, order and LaTeX of the rendered MathML elements after normalizing whitespace. It also checks for error messages and unparsed dollar signs. It depends on GitHub's current HTML structure. It cannot judge mathematical correctness or detect every visual layout issue.
 
 Use GitHub's backtick-protected inline syntax and fenced math blocks. Keep spaces around less-than signs before letters in displays. The original website silently changed some norms to absolute values and some thin spaces to commas. It also rejected the operator-name macro. The live check catches changes that a local LaTeX syntax check can miss.
+
+## README figure
+
+Run `python3 scripts/plot_density.py` from the repository root with the [Paper 4 verifier dependencies](papers/shape/REPRODUCE.txt), NumPy and Inkscape installed. The [plotting script](scripts/plot_density.py) regenerates the frequency panels in a temporary directory and writes the [SVG](output/figures/quicksort-density.svg) and [PNG](output/figures/quicksort-density.png). It uses Lato when available.
+
+The curve is a numerical Fourier inversion of the limiting characteristic function. The percentages estimate the full tail probabilities, including the portions beyond the plotted range. The script evaluates the distribution function by Gil-Pelaez inversion at −1 and +1 using the same quadrature nodes. The final plotting calculations use double precision and are separate from the interval proofs in [Section 6](output/pdf/quicksort-shape.pdf#page=13).
