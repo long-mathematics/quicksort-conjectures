@@ -40,12 +40,16 @@ The [expanded shape manuscript](../output/pdf/quicksort-shape.pdf) and [audit](.
 | The excess of sign changes diverges | The [transform argument](sign-changes.md#3-why-the-excess-cannot-remain-bounded) uses the published left-tail upper bound and positive density. The [order-eleven certificate](../results/signs.txt) instead uses moments through order 90. Neither lower bound needs the tail drafts. |
 | Each fixed derivative has finitely many real zeros | This deduction uses **both** proposed eventual sign results and [analyticity](https://arxiv.org/pdf/1605.04018#page=2). The [sampled changes at order eight](sign-changes.md#4-numerical-candidate-for-the-first-exception) and [mode estimate](limit-law.md#4-a-numerical-test-of-the-two-remaining-shape-questions) are numerical evidence only. |
 
+[An independent transform calculation](picard-seed.md) uses Picard iteration and a certified polynomial residual near zero. It also gives a sufficient continuation test. The original Paper 4 grid verifier remains in use.
+
 ## Split-tree path lengths
 
-Ordinary Quicksort is the uniform binary member of this family. These three notes distinguish what survives a change of split law from what fails, with [literature and scope](../literature/README.md#split-tree-path-length-limits).
+Ordinary Quicksort is the uniform binary member of this family. These notes distinguish what survives a change of split law from what fails, with [literature and scope](../literature/README.md#split-tree-path-length-limits).
 
 * [Density and shape](split-shape.md) gives an analytic density argument for every nondegenerate split-tree limit, examples with arbitrarily many modes and a negative-skewness example.
-* [Concentrated beta splits](beta-shape.md) gives a moment obstruction to log-concavity at Beta(35,35) and in the large-parameter limit. [Interval verifier](../scripts/check_beta_shape.py) · [Results](../results/beta-shape.txt)
+* [Counting peaks and testing log-concavity](peak-criteria.md) gives necessary and sufficient criteria in terms of moments computed from the split law.
+* [Geometric strings of unary steps](geometric-peaks.md) yield a family with one peak near one end of its parameter range and infinitely many peaks near the other. The density is never log-concave.
+* [Concentrated beta splits](beta-shape.md) gives the large-parameter limit and first counterexample. The [polynomial test](beta-matrix.md) and [range certificate](beta-range.md) exclude log-concavity for every integer parameter at least 13 and every real parameter at least 35.
 * [Entropy and tails](split-tails.md) gives the left and right double-logarithmic rates and a periodic correction on the left for Dirichlet splits.
 
 ## Symbol comparisons

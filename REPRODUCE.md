@@ -4,6 +4,14 @@ The [shape proof verifier](papers/shape/REPRODUCE.txt) runs separately with FLIN
 
 The [beta-split counterexample](notes/beta-shape.md) uses only Python and `python-flint==0.9.0`. Run `python3 scripts/check_beta_shape.py` and compare with the [recorded output](results/beta-shape.txt). This standalone check does not require the full shape verifier.
 
+Three further standalone checks use the same Python dependency. The recorded outputs include diagnostics. The interval comparisons in each script decide success.
+
+| Run from the repository root | Mathematical argument | Output |
+|---|---|---|
+| `python3 scripts/check_beta_matrix.py` | [Integer beta parameters 13 through 35](notes/beta-matrix.md) | [23 witnesses](results/beta-matrix.txt) |
+| `python3 scripts/check_beta_range.py` | [All real beta parameters at least 35](notes/beta-range.md) | [Subdivision check](results/beta-range.txt) |
+| `python3 scripts/check_picard_seed.py` | [Independent transform enclosure on the disk of radius 1/4](notes/picard-seed.md) | [Error budget](results/picard-seed.txt) |
+
 From the repository root, use Python 3.10 or later with assertions enabled. The basic suite needs only the Python standard library, a POSIX shell and diff.
 
 ```sh

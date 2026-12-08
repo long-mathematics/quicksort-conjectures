@@ -40,6 +40,8 @@ On 8 December 2026 the arXiv all-fields query above still listed 147 records, wi
 
 We did not locate a general unimodality or log-concavity theorem for the beta family in the sources checked. The [new arguments](../notes/split-shape.md) include an explicit negative answer for log-concavity. Unimodality for every symmetric beta split remains open in this project.
 
+We also checked moment tests for unimodality and the role of geometric strings of unary steps. [Bryc, Dembo and Jiang, Proposition A.2](https://users.stat.umn.edu/~jiang040/papers/Ann_Bryc_Dembo_Jiang.pdf#page=34) use a Hankel obstruction for a symmetric distribution. [Wang, Ding and Chang, equations (5)–(8)](https://scoap3-prod-backend.s3.cern.ch/media/files/84006/10.1016/j.physletb.2024.138568.pdf#page=2) test an unknown mode on a compact interval. The [peak-count criterion](../notes/peak-criteria.md) allows any finite number of peaks on the real line. Broutin and Holmgren discuss geometric edge weights on p. 5. The [periodic derivative test](../notes/geometric-peaks.md) concerns the number of local maxima of the limit density. These searches do not establish priority.
+
 ## Recent papers that affect interpretation
 
 | Date or version | What was checked | Effect on the register |
