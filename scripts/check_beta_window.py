@@ -34,7 +34,7 @@ def grids():
 
     def row(t):
         one = (-I * t).exp()
-        s = (6 * I * t).exp()
+        s = (-centers.start * I * t).exp()
         z = []
         for _ in centers:
             z.append(s)
@@ -45,7 +45,7 @@ def grids():
 
 
 def sample(i):
-    """Enclose normalized derivatives through order 46 at all 49 centers."""
+    """Enclose normalized derivatives through order 46 at all selected centers."""
     ctx.prec = 3000
     a = (A(2401) + (A(2 * i + 1) / (2 * count)).cos_pi()) / 200
     v.initialize(a)
@@ -113,7 +113,7 @@ def sample(i):
     ]
 
 
-def verify(data):
+def verify(data, *, polynomials_only=False):
     """Interpolate in a, test the determinant and enclose the integrated mass."""
     ctx.prec = 256
     tails = v.weights(derivative=False)[0]
@@ -160,6 +160,8 @@ def verify(data):
         return p, err
 
     polys = [polynomials(i) for i in range(len(centers))]
+    if polynomials_only:
+        return polys
     u0 = A(-1)
     u1 = 200 * A("12.0094953987259") - 2401
 

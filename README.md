@@ -77,6 +77,8 @@ A [local transition](notes/beta-transition.md) near 12.009495398726 rules out gl
 
 A [finite-tree test](notes/entropy-ranks.md) asks how a small head start changes the rank of one tree among independent copies. These rank probabilities determine the infimum of the parameters where log-concavity fails. For parameters from 12 through the local transition, the [rank inequalities](notes/rank-window.md) hold at every rank for 961 through one billion trees. The same finite tests pass at $`a=12.0094953987259`$, where log-concavity fails. The characterization requires control at arbitrarily large sizes.
 
+The [total decrease in the rank probabilities](notes/transition-singularities.md), after rescaling and taking a limit, detects the local transition even if global log-concavity has already failed. Starting at parameter 1 and moving in either direction, its first loss of smoothness is exactly the first boundary of the log-concave interval. Excluding an earlier loss of smoothness remains open.
+
 ## Second adversarial audit
 
 The [eight reports](audit/README.md) cover twelve original notes and an auxiliary lemma. Their findings include a corrected [smoothing hypothesis](audit/transport.md) and a [reversed comparison of two input models](audit/equal-keys.md). The eight subsequent notes are identified in the [research index](notes/README.md). The earlier reports do not certify these extensions.

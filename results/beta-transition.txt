@@ -11,6 +11,9 @@ Upper bound for absolute slope in bracket [1.268289785e-17 +/- 4.37e-27]
 Distance of critical point from xstar is below 2e-11
 Contact in original X scale [0.17412071739 +/- 2.35e-12]
 Local Gaussian variance derivative in the Z scale [0.53039 +/- 6.29e-6]
+Diagonal curvature derivative [0.00079797 +/- 6.76e-9]
+Pi times the contact density in the Z scale [0.027744168401 +/- 8.19e-13]
+Local 3/2-power coefficient in the entropy scale [0.037194 +/- 5.65e-7]
 Local sign boxes 32
 Upper bound for max D at left endpoint [-4.222639605e-20 +/- 2.01e-31]
 Lower bound for max D at right endpoint [4.732943690e-20 +/- 3.79e-30]

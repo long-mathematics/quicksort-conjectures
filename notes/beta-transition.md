@@ -35,6 +35,8 @@ We conjecture that the entire set is $`(0,a_*]`$. Proving this would require con
 
 The [wide-window check](beta-window.md) extends the spatial interval for the parameters from 12 through $`a_*`$. The [Gaussian criterion](gaussian-criterion.md#what-the-gaussian-test-detects-at-the-local-threshold) describes how rapidly the local failure disappears under smoothing. The [tail argument](beta-right-curvature.md) now proves strict negativity on the whole line for parameters in some neighborhood of 1.
 
+The [total rank decrease](transition-singularities.md) has a singularity of at least the size contributed by this contact. The [root response](root-response.md) separates the effects of the split at the root and the parameters below it.
+
 ## 1. Reduction to bounds on a rectangle
 
 The [verifier](../scripts/check_beta_transition.py) establishes these inequalities. For a parameter derivative the bound is for almost every $`a`$ at each fixed $`x`$, with local Lipschitz continuity as proved below.

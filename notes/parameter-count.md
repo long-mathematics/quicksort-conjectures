@@ -17,6 +17,8 @@ If $`b_{\rm first}>0`$ then some open interval immediately to its right consists
 ```
 This does not assume a transverse first contact or a single transition. Neither the number of intervals nor the exponent in this estimate is explicit.
 
+The [local branch analysis](transition-branches.md) sharpens the conditional rate. The [total rank decrease](transition-singularities.md) detects the boundary of the log-concave component containing 1, and [smoothness at zero](smooth-zero.md) restricts any accumulation there.
+
 ## Complexification of the split parameter
 
 The useful normalization for this step is $`X_a`$ itself. Its toll $`1-H/\mu_a`$ has a constant term independent of the parameter. At a complex parameter the growth of its Fourier multiplier can therefore be bounded by a multiple of the split entropy in the exponent. This matters for splits arbitrarily close to the endpoints.

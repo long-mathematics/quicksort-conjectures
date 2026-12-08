@@ -359,7 +359,7 @@ def verify(data):
     T, S = weights()
     polys = interpolants(data)
 
-    def evals(alpha, y):
+    def evals(alpha, y, *, density=False):
         u = (alpha * 8 - 99) / 3
         d = [p(u) + e for p, e, r, s in polys]
         da = [r(u) + s for p, e, r, s in polys]
@@ -373,6 +373,8 @@ def verify(data):
         f, g, m, n, r = [val(j, d, B, T[j]) for j in range(5)]
         fa, ga, ma = [val(j, da, H, S[j]) for j in range(3)]
         assert f > 0
+        if density:
+            return f
         return f * m - g * g, f * n - g * m, f * r - m * m, fa * m + f * ma - 2 * g * ga
 
     lo = A("12.0094953987257")
@@ -396,6 +398,17 @@ def verify(data):
     speed = -2 * da / dxx
     print("Local Gaussian variance derivative in the Z scale", speed.str(10))
     assert A("0.5303") < speed < A("0.5305")
+
+    # Non-cancelling contribution to the integrated positive log curvature
+    # in the entropy normalization. See notes/transition-singularities.md.
+    contact_g = evals(bracket, A(0, "2e-11"), density=True)
+    diagonal = da / contact_g**2
+    print("Diagonal curvature derivative", diagonal.str(10))
+    assert A("0.0007979") < diagonal < A("0.0007981")
+    coefficient = 64 * diagonal * speed.sqrt()
+    print("Pi times the contact density in the Z scale", contact_g.str(12))
+    print("Local 3/2-power coefficient in the entropy scale", coefficient.str(10))
+    assert A("0.037193") < coefficient < A("0.037195")
 
     def box(left, right, bottom, top, depth):
         alpha = left.union(right)
