@@ -1,0 +1,6 @@
+K=2, n=0..28: urn and split moments agree
+K=3, n=0..36: urn and split moments agree
+K=7, n=0..54: urn and split moments agree
+K=64, n=0..204: urn and split moments agree
+Size-63 exact means in note order: 1953 67965352990427772914291389343/65681493561267903750631200 37905745086972933959320552/129181259189556628880175 370886056315691132890017774277/295566721025705566877840400
+Discrete extrapolation passed 56 cases including the next-degree negative controls.

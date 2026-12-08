@@ -1,6 +1,6 @@
 # Optimal multi-pivot Quicksort and the effect of small lists
 
-**Research draft, 7 December 2026.** The argument below addresses the conjectures in [Holmgren, Ischebeck, Krenn, Lesny and Neininger, v2, 30 April 2026](https://arxiv.org/pdf/2503.22334v2), abbreviated HIKLN. The counterexample argument is a proposal for review. It is existential over a short list of ordinary sorting routines. It does not identify the exact rate for a specified implementation.
+**Research draft, 7 December 2026.** The argument below addresses the conjectures in [Holmgren, Ischebeck, Krenn, Lesny and Neininger, v2, 30 April 2026](https://arxiv.org/pdf/2503.22334v2), abbreviated HIKLN. The [second audit](../audit/variants.md) strengthens the counterexample and records its scope. It is existential over a short list of ordinary sorting routines. It does not identify the exact rate for a specified implementation.
 
 ## What is known and what is asked?
 
@@ -8,7 +8,7 @@ HIKLN study a uniformly random permutation of distinct records with a fixed numb
 
 * Theorems 1–4 and 6 give the mean $`\alpha_K n\ln n+\beta_K n+o(n)`$, the limit $`\alpha_K\to1/\ln 2`$ as $`K\to\infty`$, variance asymptotic to $`\sigma_K^2 n^2`$, and convergence of the centered cost divided by $`n`$ to a smooth law $`Z_K`$ with convergence of exponential moments.
 * Remark 5 asks if centering and integrability suffice for fixed-point uniqueness. **Yes**, by the short argument below. This also falls within older smoothing-transform theory.
-* After (2), the authors conjecture a mean expansion with two further terms $`\delta_K\ln n+\epsilon_K`$ and remainder $`O(1/n)`$, and an extension of Theorem 7 to all fixed $`K`$. The latter would give $`O(n^{-1/2+\varepsilon})`$ for every $`\varepsilon>0`$ in each minimal $`L^p`$ distance ($`p\ge1`$) and in Kolmogorov distance. **These extensions cannot hold for every allowed base sorter**, according to the argument below. The obstacle is already present in the sizes of the leaves. The results proved for small $`K`$ are unaffected.
+* After (2), the authors conjecture a mean expansion with two further terms $`\delta_K\ln n+\epsilon_K`$ and remainder $`O(1/n)`$, and an extension of Theorem 7 to all fixed $`K`$. The latter would give $`O(n^{-1/2+\varepsilon})`$ for every $`\varepsilon>0`$ in each minimal $`L^p`$ distance ($`p\ge1`$) and in Kolmogorov distance. **These extensions cannot hold for every allowed base sorter**, according to the argument below. In fact one of four implementations fails the mean expansion and both rates along the same subsequence, even at the specific exponent $`-1/2+1/25`$. The obstacle is already present in the sizes of the leaves. The results proved for small $`K`$ are unaffected.
 
 For context, see [Aumüller, Dietzfelbinger and Klaue on comparison strategies](https://arxiv.org/abs/1510.04676), [Aumüller et al. on optimal dual-pivot partitioning](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/dualpivot-quicksort-optimality-analysis-and-zeros-of-associated-lattice-paths/180377D10918C761E5FA26BE1ACE58BC) and [Chauvin and Pouyanne on oscillations in large-arity search trees](https://chauvin.perso.math.cnrs.fr/upmary.pdf). The last paper explains the mechanism behind our choice of approach. We derive the needed estimates directly.
 
@@ -22,17 +22,18 @@ Write the fixed-point equation (4) as $`X\stackrel{d}{=}g(D)+\sum_{i=0}^K D_i X_
 
 Replace each difference by its truncation to $`|B_v|\le M`$, recentered. The expected absolute error is at most $`2\mathbb E[|B|\mathbf 1_{|B|>M}]`$ uniformly in $`h`$. The truncated sum has second moment at most $`M^2(2/(K+2))^h`$. Send $`h`$ to infinity, then $`M`$ to infinity. We have constructed couplings with expected absolute difference tending to zero, so the two laws coincide.
 
-This is an elementary specialization. [Alsmeyer and Meiners, Theorem 2.3 and §5.3](https://arxiv.org/pdf/1009.2412) give broader background, including the ordinary Quicksort example. Here the weights have continuous marginals and sum to one, the characteristic exponent is one, the log moment $`\mathbb E\sum D_i\ln D_i`$ is finite and strictly negative, and the bounded centered toll gives a square-summable sequence of martingale increments by the same geometric bound. Their general description allows a location shift and an independent Cauchy component. Integrability excludes a nondegenerate Cauchy component.
+This is an elementary specialization. [Alsmeyer and Meiners, Theorem 2.3 and §5.3](https://arxiv.org/pdf/1009.2412) give broader background, including the ordinary Quicksort example. To check their hypotheses, all $`K+1`$ weights are positive with continuous marginals, $`K+1>1`$, and $`m(q)=\mathbb E\sum D_i^q`$ decreases strictly from $`K+1`$ to one on $`[0,1]`$. This gives (A1)–(A3) at exponent one, and $`m(0) < \infty`$ gives (A4b). Condition (A5) holds since $`x(\ln x)^2`$ is bounded on $`(0,1]`$. The toll in (4) is bounded, centered and nonzero with positive probability, since the optimal weighted external depth is at least one whereas the entropy tends to zero near a vertex. Iteration from zero sums a martingale with orthogonal level increments of variance $`\mathbb E[g(D)^2]\cdot(2/(K+2))^h`$ at depth $`h`$, proving (C1). The homogeneous weight sum is identically one at every level. Thus their Theorem 2.3 gives the centered solution plus an independent Cauchy variable with arbitrary location and nonnegative scale, including a constant at scale zero. Integrability excludes a nondegenerate Cauchy component.
 
 ## Why large arity obstructs a universal expansion
 
-Take $`K=64`$, use the same optimal partition strategy and the same pivot sorter in each implementation. Use that sorter also on a terminal list of size 64, so either boundary convention at size $`K`$ gives the same cost and no size-63 leaf. On lists of size below $`K`$ use a common routine **except at size 63**, where we consider three choices.
+Take $`K=64`$, use the same optimal partition strategy and the same pivot sorter in each implementation. Use that sorter also on a terminal list of size 64, so either boundary convention at size $`K`$ gives the same cost and no size-63 leaf. On lists of size below $`K`$ use a common routine **except at size 63**, where we consider four choices. Keep the last 64 elements as pivots, a fixed tie rule for classification trees and stable output within each gap as in HIKLN §3.
 
 1. Straight selection sort uses $`63\cdot62/2=1953`$ comparisons.
 2. Straight insertion sort uses at least the inversion count and at most that count plus 62. Its mean therefore lies in $`[976.5,1038.5]`$.
 3. Binary insertion sort uses at most $`62\cdot6=372`$ comparisons.
+4. Sort the first 32 records by selection sort, then insert the remaining 31 by straight insertion. The initial sort costs 496 comparisons. The expected number of subsequent shifts is $`\sum_{j=32}^{62}j/2=728.5`$ by uniform insertion ranks. At most 31 additional comparisons are needed, giving a mean in $`[1224.5,1255.5]`$.
 
-Write $`a`$ for a choice's mean and $`v_a`$ for its variance on a uniform list of size 63. The three means are distinct. Let $`N_n`$ count terminal lists of size 63 and $`T_n`$ count all comparisons except at these lists. Given the recursion history outside these leaves, their relative orders are independent uniform permutations. This follows from the i.i.d. continuous model by conditioning on pivots and the gap assignment of each nonpivot, as in HIKLN (7). Thus
+Write $`a`$ for a choice's mean and $`v_a`$ for its variance on a uniform list of size 63. The four means are distinct. Let $`N_n`$ count terminal lists of size 63 and $`T_n`$ count all comparisons except at these lists. Given the recursion history outside these leaves, their relative orders are independent uniform permutations. This follows from the i.i.d. continuous model by conditioning on pivots and the gap assignment of each nonpivot, as in HIKLN (7). Thus
 
 ```math
 \mathbb E X_n^{(a)}=\mathbb E T_n+a\mathbb E N_n,
@@ -40,14 +41,14 @@ Write $`a`$ for a choice's mean and $`v_a`$ for its variance on a uniform list o
 \mathrm{Var}X_n^{(a)}=\mathrm{Var}(T_n+aN_n)+v_a\mathbb E N_n. \tag{1}
 ```
 
-The notation $`X_n^{(a)}`$ here denotes the total comparison count, with no centering. The same $`T_n`$ and $`N_n`$ work for all three choices.
+The notation $`X_n^{(a)}`$ here denotes the total comparison count, with no centering. The same $`T_n`$ and $`N_n`$ work for all four choices. The history here records pivot information and child assignments, excluding any information about relative orders in the size-63 leaves.
 
 ### A leaf count with a large oscillatory term
 
-Let $`u_n=\mathbb E N_n`$. Then $`u_j=\mathbf 1_{j=K-1}`$ for $`0\le j<K`$. The pivot ranks give a uniform composition of $`n-K`$ into $`K+1`$ nonnegative parts. Hence for $`n\ge K`$,
+Let $`u_n=\mathbb E N_n`$. Then $`u_j=\mathbf 1_{j=K-1}`$ for $`0\le j < K`$. The pivot ranks give a uniform composition of $`n-K`$ into $`K+1`$ nonnegative parts. Hence for $`n\ge K`$,
 
 ```math
-\binom nK u_n=(K+1)\sum_{j=0}^{n-K}\binom{n-j-1}{K-1}u_j.
+\binom{n}{K} u_n=(K+1)\sum_{j=0}^{n-K}\binom{n-j-1}{K-1}u_j.
 ```
 
 The ordinary generating function $`F(z)=\sum u_n z^n`$ satisfies $`F^{(K)}=(K+1)!(1-z)^{-K}F`$. Setting $`t=-\ln(1-z)`$, $`G(t)=F(1-e^{-t})`$ gives $`P(d/dt)G=0`$ for
@@ -62,16 +63,16 @@ Only the last of the first $`K`$ initial derivatives is nonzero, $`G^{(K-1)}(0)=
 F(z)=\sum_{P(s)=0}\frac{(K-1)!}{P'(s)}(1-z)^{-s}.
 ```
 
-The only root with real part at least two is 2, by the product of absolute values. There is a nonreal root within $`10^{-6}`$ of $`1.772284+1.687235i`$. Run [the exact certificate](../code/certify_multipivot.py) with Python 3. For $`Q=10^6`$ it expands $`Q^K P((1772284+1687235i+z)/Q)`$ over Gaussian integers. On $`|z|=1`$ the lower bound on the linear term exceeds the sum of the upper bounds on the rest, so Rouché's theorem gives exactly one root there inside the disk.
+The only root with real part at least two is 2, by the product of absolute values. There is a nonreal root within $`10^{-6}`$ of $`1.772284+1.687235i`$. Run [the exact certificate](../code/certify_multipivot.py) with Python 3. For $`Q=10^6`$ it expands $`Q^K P((1772284+1687235i+z)/Q)`$ over Gaussian integers. On $`|z|=1`$ the lower bound on the linear term exceeds the sum of the upper bounds on the rest, so Rouché's theorem gives exactly one root inside the disk. We need only this lower bound on the real part of a competing root, without certifying the ordering of all the roots.
 
-Take a root $`s`$ of largest real part after 2, with positive imaginary part. For fixed positive real part, the product of moduli increases strictly with the absolute imaginary part. Hence only the conjugate can share that real part, and no positive real root other than 2 exists. Set $`w=s-1=\sigma+i\tau`$, so $`3/4<\sigma<1`$ and $`\tau>0`$. Extracting coefficients by the binomial formula and using the gamma ratio asymptotic gives
+Take a root $`s`$ of largest real part after 2, with positive imaginary part. For fixed positive real part, the product of moduli increases strictly with the absolute imaginary part. Hence only the conjugate can share that real part, and no positive real root other than 2 exists. Set $`w=s-1=\sigma+i\tau`$, so $`0.772283 < \sigma < 1`$ and $`\tau>0`$. Extracting coefficients by the binomial formula and using the gamma ratio asymptotic gives
 
 ```math
 u_n=c(n+1)+2\mathrm{Re}(b n^w)+o(n^\sigma),
 \quad c=\frac{(K-1)!}{P'(2)},\quad b=\frac{(K-1)!}{P'(s)\Gamma(s)}\ne0. \tag{2}
 ```
 
-Any nonpositive integer roots simply contribute polynomials in $`z`$. Along integer subsequences $`n=\lfloor\exp((2\pi j+\theta)/\tau)\rfloor`$, the phase $`n^{i\tau}`$ tends to any prescribed $`e^{i\theta}`$. Equation (2) cannot be a linear function plus $`O(\ln n)`$. By taking a difference in (1), **at most one of the three sorters** can have the conjectured mean expansion, even allowing each its own linear coefficient.
+Any nonpositive integer roots simply contribute polynomials in $`z`$. Along integer subsequences $`n=\lfloor\exp((2\pi j+\theta)/\tau)\rfloor`$, the phase $`n^{i\tau}`$ tends to any prescribed $`e^{i\theta}`$. Equation (2) cannot be a linear function plus $`O(\ln n)`$. By taking a difference in (1), **at most one of the four sorters** can have the conjectured mean expansion, even allowing each its own linear coefficient.
 
 ### Fluctuations of the leaf count
 
@@ -82,22 +83,59 @@ Let $`I=(I_0,\ldots,I_K)`$ be the child sizes. Then $`\mathbb E[N_n\mid I]=\sum_
 \ \Longrightarrow\ 2\mathrm{Re}\left(b e^{i\theta}\sum_i D_i^w\right).
 ```
 
-Here $`0^w=0`$. The variables are uniformly bounded, so second moments converge too. At a vertex the complex sum equals 1, and at the midpoint of an edge it equals $`2^{1-w}`$, of modulus greater than 1. Choose a phase separating these values after real projection. By continuity and full support the limiting variance is strictly positive. Thus along that subsequence, for some $`c_0>0`$,
+Here $`0^w=0`$. The variables are uniformly bounded, so second moments converge too. At a vertex the complex sum equals 1, and at the midpoint of an edge it equals $`2^{1-w}`$, of modulus greater than 1. Choose the phase so $`b e^{i\theta}=|b|`$. Even if the midpoint has the same projected value as the vertex, near that vertex on the edge we have for $`t\downarrow0`$
+
+```math
+(1-t)^w+t^w=1+t^\sigma e^{i\tau\ln t}+O(t).
+```
+
+Along $`t=\exp(-2\pi j/\tau)`$ the real part of the perturbation is positive for sufficiently large $`j`$, since $`\sigma < 1`$. Hence the projection is nonconstant. By continuity and full support the limiting variance is strictly positive. This choice of phase also keeps the mean's oscillatory term away from zero. Along this single subsequence, for some $`c_0>0`$,
 
 ```math
 \mathrm{Var} N_n\ge\mathrm{Var}(\mathbb E[N_n\mid I])\ge c_0 n^{2\sigma}. \tag{3}
 ```
 
-### Consequence for the proposed rate
+### Simultaneous failure of the proposed rates
 
-Assume all three sorters attain the conjectured minimal $`L^2`$ rate for $`Y_n^{(a)}=(X_n^{(a)}-\mathbb E X_n^{(a)})/n`$ toward the common $`Z_K`$. The reverse triangle inequality for coupled $`L^2`$ norms implies
+Write $`Y_n^{(a)}=(X_n^{(a)}-\mathbb E X_n^{(a)})/n`$ and $`V=\mathrm{Var}(Z_K)`$. Define
 
 ```math
-\mathrm{Var}X_n^{(a)}=n^2\mathrm{Var}Z_K+O(n^{3/2+\varepsilon}).
+E_n(a)=\mathbb E X_n^{(a)}-\alpha_K n\ln n-\beta_a n,
+\qquad
+B_n(a)=\mathrm{Var}(X_n^{(a)})-n^2 V,
 ```
 
-The same implication follows if each satisfies the conjectured Kolmogorov rate. Indeed, truncate the integral of $`2t\Pr(|Y|>t)`$ at $`4\ln n`$. Theorem 4 gives uniformly bounded exponential moments at both $`+1`$ and $`-1`$, making the omitted tails $`O(n^{-4}\ln n)`$. The truncated error is at most a constant times the Kolmogorov distance times $`\ln^2 n`$, absorbed by using $`\varepsilon/2`$ in that rate.
+where $`\beta_a`$ is the sorter-specific linear coefficient from Theorem 1. For any two distinct choices $`a,a'`$ formula (1) forces $`\beta_a-\beta_{a'}=(a-a')c`$. Thus on the chosen subsequence
 
-By (1), subtract $`v_a\mathbb E N_n=O(n)`$ and interpolate the quadratic $`\mathrm{Var}(T_n+aN_n)`$ in $`a`$ from its three values. Its leading coefficient is $`\mathrm{Var}N_n`$. Interpolation cancels the common $`n^2\mathrm{Var}Z_K`$ term and yields $`\mathrm{Var}N_n=O(n^{3/2+\varepsilon})`$. Taking $`0<\varepsilon<2\sigma-3/2`$ contradicts (3). In fact even if for each sorter only one of the two proposed rates held, the same contradiction would result.
+```math
+E_n(a)-E_n(a')=(a-a')\big(2|b| n^\sigma+o(n^\sigma)\big).
+```
 
-**Scope.** At least one of these implementations must fail both proposed rates. At least two fail the proposed expansion. This does not say which one fails a given assertion. The argument relies on allowing elementary base cases as in §1.1. It says nothing adverse about Theorem 7 for $`K=2,3,4`$, the general first-order results or convergence in law. Determining the actual oscillatory coefficients for a fixed conventional sorter and the sharp rates for moderate $`K`$ remain interesting questions.
+Among four distinct means at most one can satisfy $`|E_n(a)| < c_1 n^\sigma`$ at a given sufficiently large subsequence index, for a small fixed $`c_1>0`$.
+
+By (1), the function $`B_n(a)-v_a u_n`$ on these four points agrees with the quadratic $`\mathrm{Var}(T_n+aN_n)-n^2 V`$. Its coefficient of $`a^2`$ is $`\mathrm{Var}N_n`$. For **any three** of the four points the quadratic interpolation formula gives
+
+```math
+\mathrm{Var} N_n=
+\sum_{a\in J}\frac{B_n(a)-v_a u_n}
+{\prod_{a'\in J,\ a'\ne a}(a-a')},\qquad |J|=3.
+```
+
+All denominators are fixed and nonzero, and $`v_a u_n=O(n)=o(n^{2\sigma})`$. By (3), at most two of the four points can have $`|B_n(a)| < c_2 n^{2\sigma}`$, for a small fixed $`c_2>0`$ independent of the triple. Thus at least one point simultaneously has large absolute mean and variance errors. Passing to an infinite further subsequence keeps that implementation fixed. Its mean error exceeds any logarithmic correction in order, and
+
+```math
+\left|\mathbb E[(Y_n^{(a)})^2]-\mathbb E Z_K^2\right|
+\ge c_2 n^{2\sigma-2}.
+```
+
+To compare metrics, truncate the square at $`R^2`$ for $`R=4\ln n`$. Theorem 4 gives bounded exponential moments at both $`+1`$ and $`-1`$ for the normalized variables uniformly in $`n`$. Thus the contribution discarded from a second moment, $`\int_R^\infty 2t\Pr(|Y|>t)\,dt`$, is $`O(n^{-4}\ln n)`$. On the retained interval the difference of absolute tail probabilities is at most twice the Kolmogorov distance, using left limits at atoms. Alternatively, the truncated square is $`2R`$-Lipschitz, so the difference of its expectations is at most $`2R W_1`$ by coupling. Consequently on this same subsequence
+
+```math
+d_{\mathrm{KS}}(Y_n^{(a)},Z_K)\ge c_3\frac{n^{2\sigma-2}}{\ln^2 n},
+\qquad W_p(Y_n^{(a)},Z_K)\ge W_1(Y_n^{(a)},Z_K)
+\ge c_4\frac{n^{2\sigma-2}}{\ln n}
+```
+
+for all $`1\le p < \infty`$ and some positive constants $`c_3,c_4`$. Here $`W_p`$ denotes HIKLN's minimal $`L^p`$ distance. Since $`2\sigma-2 > -0.455434`$, even $`O(n^{-1/2+1/25})=O(n^{-0.46})`$ is impossible. This disproves the quantifier “for every positive $`\varepsilon`$” for that implementation.
+
+**Scope.** At least three of the four sorters fail the mean expansion. At least two fail both metric bounds, and at least one fails all the stated extensions on a common subsequence. The proof does not say which one. A version fixing a particular elementary sorter in advance would require analyzing its own oscillatory coefficient. This argument uses the freedom of §1.1 and leaves intact Theorem 7 for $`K=2,3,4`$, the general first-order results and convergence in law. Determining sharp rates for moderate $`K`$ remains an interesting question.
