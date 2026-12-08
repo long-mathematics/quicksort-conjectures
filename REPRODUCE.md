@@ -26,7 +26,7 @@ The script creates a temporary directory, runs the eighteen programs below and c
 | [Noise bands](scripts/check_bands.py) | Dynamic programming over every permitted split with zero, one or two exposed sides through size 512, for ten rank bounds. [Output](results/bands.txt) |
 | [Derivative signs](scripts/check_signs.py) | An exact interval test through moment 90 for a degree-44 polynomial. The proof connecting the negative interval to sign changes is in the [note](notes/sign-changes.md). [Output](results/signs.txt) |
 | [Pivot rules](code/pivot_progress_check.py) | Exhaustive small path and marginal checks, root bounds, coefficient estimates and beta identities for the specified sorter. [Output](results/pivot-progress.txt) |
-| [Noise comparison](code/noise_domination.py) | Sorting and selection inequalities for all permutations and target ranks through size eight. [Output](results/noise-domination.txt) |
+| [Noise comparison](code/noise_domination.py) | Sorting and selection inequalities for all permutations and target ranks through size eight, including the one-sided greedy lower bound and a counterexample when the side can switch. [Output](results/noise-domination.txt) |
 | [Symbol residual](code/symbol_residual_check.py) | Frozen-tree identities, record distributions and independence of two restricted depths on seven points. [Output](results/symbol-residual.txt) |
 
 ## Optional comparison of cumulant recurrences

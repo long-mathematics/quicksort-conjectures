@@ -1,8 +1,9 @@
-n=1: 1 sorting orders and 1 selection targets passed
-n=2: 2 sorting orders and 4 selection targets passed
-n=3: 6 sorting orders and 18 selection targets passed
-n=4: 24 sorting orders and 96 selection targets passed
-n=5: 120 sorting orders and 600 selection targets passed
-n=6: 720 sorting orders and 4320 selection targets passed
-n=7: 5040 sorting orders and 35280 selection targets passed
-n=8: 40320 sorting orders and 322560 selection targets passed
+n=1: 1 sorting orders and 1 selection targets passed (upper and greedy lower bounds)
+n=2: 2 sorting orders and 4 selection targets passed (upper and greedy lower bounds)
+n=3: 6 sorting orders and 18 selection targets passed (upper and greedy lower bounds)
+n=4: 24 sorting orders and 96 selection targets passed (upper and greedy lower bounds)
+n=5: 120 sorting orders and 600 selection targets passed (upper and greedy lower bounds)
+n=6: 720 sorting orders and 4320 selection targets passed (upper and greedy lower bounds)
+n=7: 5040 sorting orders and 35280 selection targets passed (upper and greedy lower bounds)
+n=8: 40320 sorting orders and 322560 selection targets passed (upper and greedy lower bounds)
+Switching sides fails at n=7: greedy charge 12, optimal cost 11.

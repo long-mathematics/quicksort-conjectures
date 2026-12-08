@@ -2,7 +2,15 @@
 
 **Proposed proofs, 8 December 2026.** For the stable first-pivot algorithm and the stable first-middle-last median-of-three algorithm, the general upper bound for Hoare's Find survives arbitrary i.i.d. noise with a density cap. This part of the [Fouz–Kufleitner–Manthey–Zeini Jahromi conjecture, §7](https://arxiv.org/pdf/0904.3898#page=21) behaves differently from [sorting and selection of the median](smoothed.md). The latter is a question about a smaller, rank-specific upper bound.
 
-**Median selection.** Sections 3–6 also give a proposed sharp bound for log-concave noise of cap $`\phi\le1/2`$. The worst expected comparison cost for either named rule is $`\Theta(n\log(1+\min\{n,1/(1-2\phi)\}))`$, taking the minimum to be $`n`$ at equality. Uniform noise gives the matching lower bound. Unimodality alone does not give a uniform linear bound at fixed cap below $`1/2`$.
+**Median selection.** Sections 3–7 propose the following sharp worst-case bounds over shifts and log-concave noise densities capped by $`\phi`$. Put $`d=1/\phi`$. Each bound applies to every stable pivot rule that takes a value between the two endpoints, inclusive. Uniform noise of width $`d`$ attains the corresponding order for suitable shifts.
+
+| Width | Order of the worst expected partition cost | Proof |
+|---|---|---|
+| $`d>2`$ | $`n\log(1+\min\{n,d/(d-2)\})`$ | [§6](#6-sharp-dependence-as-the-width-approaches-two) |
+| $`d=2`$ | $`n\log n`$ | [§5](#5-the-critical-cap-for-log-concave-noise) and [§6](#6-sharp-dependence-as-the-width-approaches-two) |
+| $`0 < d < 2`$ | $`n[\log n+(1-d/2)\min\{n,\sqrt{n/d}\}]`$ | [§7](#7-the-other-side-of-the-transition) |
+
+For each fixed $`d>2`$ this is linear. [Section 4](#4-what-unimodality-alone-buys) shows why unimodality alone does not give the same uniformity over densities.
 
 ## 1. General result
 
@@ -244,3 +252,57 @@ The fastest possible decrease of the cutoff is obtained by taking the **smaller*
 Extend each arm independently by infinitely many uniforms. For the greedy process on these infinite arms, the ratios of successive cutoffs are independent copies of $`V=\min(U_1,U_2)`$ for two independent standard uniforms. At a step both exposed values are discarded, since the smaller is chosen. The unread parts of the arms are fresh independent sequences. The first value in each below the new cutoff is uniform below it, independently between arms and after rescaling independently of the past. This proves the ratio assertion by induction.
 
 Since $`\mathbb E[-\log V]=3/2`$ by integration, for $`k=\lfloor(\log t)/10\rfloor`$ the infinite-arm cutoff after $`k`$ steps is at least $`t^{-1/2}`$ with probability at least $`7/10`$, by Markov's inequality. Also with failure probability at most $`2e^{-\sqrt t}`$ each finite arm contains a value below $`t^{-1/2}`$. On their intersection the finite greedy process agrees with the infinite one through those steps, because both finite arms have eligible values at every preceding cutoff. All allowed rules consequently pay $`\Omega(n\log t)`$ on an event of probability bounded away from zero. This proves (5).
+
+## 7. The other side of the transition
+
+For $`\phi>1/2`$ write $`d=1/\phi`$, $`\tau=1-d/2`$. In exactly the same worst-case model as (5), the answer is
+
+```math
+\Theta\left(n\left[\log n+\tau\min\left(n,\sqrt{n/d}\right)\right]\right).
+\tag{6}
+```
+
+Again uniform noise already attains the lower bound for every allowed pivot rule. Together (5) and (6) describe both sides of the change at width two. Compare [Fouz et al., Theorem 3.1 and Lemma 3.2](https://arxiv.org/pdf/0904.3898#page=9) for the fixed-width first-pivot bounds.
+
+### Upper bound near the transition
+
+When $`\tau`$ is bounded below by an absolute positive constant, (1) and the quadratic ceiling suffice. Suppose $`\tau`$ is sufficiently small, so $`\phi\le1`$. We can take $`\sup f>1/4`$ by §3. As in §6, scaling the ratio in (4) gives $`f\ge c`$ on $`[m-r,m+r]`$ for $`r=1/(2\phi)=1-\tau`$. The ratio to the median density in (4) uses only the rescaled cap. The absolute lower bound follows from the unscaled inequality $`f(m)\ge\sup f/2>1/8`$. Choose $`h`$ and $`\delta`$ as in §5. Put $`w=\tau+\delta`$ and $`T=\lceil Knw\rceil`$ for a large absolute constant $`K`$. It suffices to consider $`\tau`$ small enough and $`n`$ large enough that $`T < n`$ and $`\tau+2\delta < 1/4`$.
+
+Once again at least half of the first $`T`$ positions and half of all positions have shifted density at least $`c`$ throughout $`[h-2\delta,h+2\delta]`$. Indeed if $`h`$ is at distance at least $`\tau+2\delta`$ from both ends of $`[m,m+1]`$ all indices qualify. If $`h < m+\tau+2\delta`$, each shift exceeding $`1/2`$ contributes at least $`c/2`$ to $`G(h)-G(h-s_i)`$ by integrating over $`[h-1/2,h]`$. The average difference is at most $`\phi(\tau+2\delta)\le2w`$. Thus at most $`4nw/c`$ shifts exceed $`1/2`$, and the others qualify. The opposite end follows by reflection. Take $`K\ge8/c`$.
+
+The three high-probability estimates of §5 therefore still hold, with the count estimate using $`\phi\le1`$. In particular the sample median is in $`[h-\delta,h+\delta]`$ and the cost after the prefix is $`O(n\log n)`$ except with probability $`O(n^{-4})`$.
+
+Before the end of the prefix, any pivots outside $`[h-w,h+w]`$ on this event belong to the two record processes of §5 at these wider cutoffs. The record proof still applies, since $`h-w\le m+r`$ and $`h+w\ge m-r`$. In particular a lower-record argument $`v_i`$ above $`m`$ now lies in $`[m,m+r]`$, and the reflected statement holds for upper records. The expected number of these possible pivots is $`O(\log n)`$.
+
+The pivots **inside** the wider interval are contained in an increasing and a decreasing subsequence of the first $`T`$ positions, plus possibly one terminal pivot. By the simplex calculation of §2, the probability of a monotone subsequence of length $`j`$ in the interval in either specified direction is at most
+
+```math
+\left(\frac{2e^2 T\phi w}{j^2}\right)^j.
+```
+
+Summing this bound past a large constant times $`1+\sqrt{Tw}`$ and using the trivial probability bound before that gives expected length $`O(1+\sqrt{Tw})=O(1+\tau\sqrt n+\sqrt{\log n})`$. Charging $`n`$ per pivot gives (6) from above. This proof uses the first pivot, followed by the deterministic comparison of §1.
+
+### Two lower bounds with uniform noise
+
+First, the $`n\log n`$ lower bound of §6 applies for every $`d < 2`$ too. Take $`t=\lfloor\sqrt n/20\rfloor`$ and the same $`y=d(1/2+4/\sqrt n)`$. The chance that an arm key fails to exceed $`y`$ is now at most $`4/\sqrt n`$, while the interior estimate is unchanged. Conditional on success the arm uniforms are on $`(\max(1,y),d+1)`$, which we rescale to $`(0,1)`$. If the pivot is between the endpoints it is still in this rescaling interval whenever both arms survive. The same greedy argument proves the bound.
+
+For the second lower bound use a different input. Take $`t=\lfloor n\tau/40\rfloor`$ positions on each end as arms. On both arms the shifts increase from the outside inward on the grid $`jW/t`$, $`0\le j < t`$, with $`W=\tau/4`$. Give all interior keys shift one. Put
+
+```math
+ B=\tau\min(n,\sqrt{n/d}),\qquad
+ H=640\max(1/n,\sqrt{d/n}).
+```
+
+It suffices to consider $`B`$ greater than a sufficiently large absolute constant, since otherwise the first partition suffices for this term. Then $`t\ge n\tau/80`$ and $`W/H=B/2560`$ is large.
+
+Every arm value is below $`y=d+\tau/2`$. The probability an interior value exceeds $`y`$ is $`\min(1,1/2+\tau/(2d))\ge1/2+\tau/4`$. Among the $`n-2t`$ interior keys the expected number exceeding $`y`$ is at least $`n/2+n\tau/5`$. With probability bounded below by an absolute constant more than half of **all** keys are such interior keys, by Chebyshev's inequality. Indeed $`n\tau^2`$ is large when $`B`$ is large, since for $`d\ge1`$ one has $`B\le\tau\sqrt n`$ and for $`d < 1`$ one has $`\tau>1/2`$. On this event the median is above $`y`$.
+
+Partition $`[0,W]`$ from the left into complete blocks of width $`H`$, ignoring the remainder. In each block starting at $`u`$, look in its first quarter for an arm key with noise at least $`d-H/4`$. There are at least $`nH/80-1`$ candidate positions per arm by the grid spacing. Their individual success probability is $`\min(1,H/(4d))`$. Thus the probability of success on **both** arms is bounded below by an absolute constant, since $`nH\ge640`$ and $`nH^2/d\ge640^2`$. In each successful block mark one such pair. The expected number of pairs is $`\Omega(W/H)=\Omega(B)`$, independently of the interior event.
+
+While any intact pair remains, consider the earliest such block. Both current endpoints are arm keys with shifts at most $`u+H/4`$, by order preservation. Hence the pivot is at most $`u+H/4+d`$ and below $`y`$. Every marked key in every later block is at least $`u+H+d-H/4`$, strictly larger than this pivot. On the interior event the larger-value child retains all the designated interior keys, and at most the earliest intact pair can break. The path cannot stop while a pair remains. Thus there are at least as many partitions as marked pairs, each costing at least $`n/2`$ comparisons. Taking expectations gives $`\Omega(nB)`$, as required. The two inputs suffice because the maximum of their bounds is at least half the sum.
+
+## 8. A limit of the greedy comparison
+
+The [finite check](../code/noise_domination.py) minimizes the cost separately for each target over all admissible endpoint rules, for all permutations through size eight. It also counts the cost of the greedy choices from §6, stopping when the endpoints cease to be strictly on their **initial** side of the target. The [computed minimum](../results/noise-domination.txt) always covers that charge. The pathwise argument in §6 explains why the cutoff can only move faster for the greedy choice while both arms survive.
+
+Continuing the charge when both endpoints move to the other side can fail. In zero-based ranks take the list $`(0,5,2,4,3,6,1)`$ and target 4. Always choosing the nearer endpoint while both endpoints are on the same side charges $`6+4+2=12`$ for pivots 1, 5 and 3. An allowed rule picks 0 first and then 4 between the new endpoints 5 and 1, spending only $`6+5=11`$. This change of sides never occurs during the charged part of the two-arm construction.
