@@ -6,6 +6,10 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 
 **Research status · 8 December 2026.** The proofs and counterexamples proposed here are AI-assisted drafts awaiting independent mathematical review. We mark a question open when neither our search nor our drafts supply a resolution. We make no priority claim.
 
+![The limiting Quicksort density peaks at −0.27164, to the left of the mean at zero, and has a longer right tail.](output/figures/quicksort-density.png)
+
+The curve shows the limiting distribution of the number of comparisons above or below the expected count, divided by the number of keys. We computed it by Fourier inversion using the method in [Paper 4, Section 6](output/pdf/quicksort-shape.pdf#page=13). [Download the vector graph (SVG)](output/figures/quicksort-density.svg)
+
 ## Hexagon submissions
 
 | Manuscript (PDF) | Hexagon ID | Received (UTC) | Status on 8 Dec 2026 |
