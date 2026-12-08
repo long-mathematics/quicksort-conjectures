@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\file}[1]{\texttt{#1}}
+\allowdisplaybreaks
+\title{Strict log-concavity of the limiting Quicksort density}
+\author{Research draft with a computer-assisted proof}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the centered Quicksort comparison count divided by the input size, we obtain strictly negative log-density curvature everywhere in the limit. The test is negativity of the second derivative of an exponentially tilted density at a prescribed point. A finite calculation with Arb covers a compact range of tilts. For negative tilts we estimate the variance lost by conditioning on a stopped splitting tree. For positive tilts a contour deformation gives a differential equation with a small error in the central frequency range and a contraction at higher frequencies. The accompanying source code is part of the proof.
+\end{abstract}
+\section{The test}
+Let $Z$ be the limit in law of $(X_n-\E X_n)/n$ for the number $X_n$ of key comparisons in classical random-pivot Quicksort on $n$ distinct keys. Write $\psi(z)=\E e^{zZ}$, $K(t)=\log\psi(t)$, and $\mu(t)=K'(t)$ on the real axis. The recursion, with independent copies and an independent uniform split, is
+\[
+ Z\stackrel d=UZ_1+(1-U)Z_2+g(U),\qquad
+ g(u)=1+2u\log u+2(1-u)\log(1-u).
+\]
+We use the classical facts that all real exponential moments exist and that the density $f$ is smooth and everywhere positive \cite{fj,fh}. In particular $\psi$ is entire, $K''>0$, and $\mu$ maps $\R$ onto $\R$ by convexity and full support. Fill and Janson \cite{fj} ask about both unimodality and log-concavity.
+
+\begin{theorem}
+For every real $x$, $f(x)f''(x)-f'(x)^2<0$. There is one mode in $(-0.2717,-0.2716)$, with strictly positive derivative to its left and strictly negative derivative to its right.
+\end{theorem}
+Set
+\[
+ C(t,y)=\psi(t+\ii y)/\psi(t),\qquad
+ I(t,x)=\int_0^\infty y^2\re\{e^{-\ii xy}C(t,y)\}\dd y .
+\]
+It suffices for each $x$ to find one $t$ with $I(t,x)>0$ and absolute convergence. Indeed $p_t(x)=e^{tx-K(t)}f(x)$ has $p_t''(x)=-I(t,x)/\pi$ by Fourier inversion. Hence
+\[
+ (\log f)''(x)=(\log p_t)''(x)=p_t''(x)/p_t(x)-(p_t'(x)/p_t(x))^2<0 .
+\]
+A positive integrable density with strictly decreasing logarithmic derivative has the stated unique mode. The proof below covers $x<\mu(-64)$ in Section~\ref{sec:left} and $x>\mu(6.5)$ in Section~\ref{sec:right}, using $x=\mu(t)$. In the middle we allow $x$ to vary over intervals at fixed $t$.
+
+\paragraph{Organization of the finite checks.}
+All terminating decimals in inequalities specify rational constants. Section~\ref{sec:finite} gives the procedure for enclosing $\psi$ on bounded sets. We list the tests where they are used. The scripts in \file{verify/} implement these tests. The entire calculation can be run with \file{bash verify/run.sh}. No tail equivalent or numerical fit is used.
+
+\section{Negative tilts}\label{sec:left}
+Write $s=-t>0$, $k(s)=K(-s)$, and $V(s)=k''(s)$. Under this tilt the two child tilts are $-su$ and $-s(1-u)$. The split density is proportional to
+\[
+ A(su)A(s(1-u)),\qquad A(v)=\psi(-v)v^{-2v},\quad A(0)=1.
+\]
+In particular $A(s)=e^{-s}(A*A)(s)/s$ on the positive half-line. Define $B=-\log A$.
+The program \file{cert.py} verifies the following real-axis bounds.
+\begin{align}
+ sV(s)&<.583 &&(0<s\le64),\notag\\
+ .522<sV(s)&<.552 &&(16\le s\le64),\label{eq:v}\\
+ sV(s)&<.583-1.15/s &&(26\le s\le64).\notag
+\end{align}
+
+\subsection{An upper bound on the tilted variance}
+We show that the last bound in \eqref{eq:v} persists for $s>64$. At a first contact, put $c=1.417$. For $0<r<s$, $B''(r)=2/r-V(r)\ge c/r$ and
+\[
+ B''(r)\ge c/(r-\delta(r)),\qquad
+ \delta(r)=
+ \begin{cases}0&r<16,\\ .32&16\le r<26,\\ .785&r\ge26.\end{cases}
+\]
+Indeed $1.15/(c+1.15/26)>.785$, and $1.448(1-.32/16)>c$.
+For $R$ with density proportional to $A(r)A(s-r)$ on $(0,s)$,
+\begin{equation}\label{eq:bl}
+ B''(s)\ \ge\
+ \E\frac{B''(R)B''(s-R)}{B''(R)+B''(s-R)}-\frac1{s^2}.
+\end{equation}
+Here are details concerning the endpoints. First replace $B(r)$ in the convolution by $b(r)=B(r)+\varepsilon/r$ on $r>0$. For fixed $s$ differentiate the negative logarithm of the convolution twice. This gives the expectation of $b''(s-R)$ less the variance of $b'(s-R)$ under the modified density. For a law proportional to $e^{-W}$ on an interval with $W''>0$, the variance of $h$ is at most $\E(h'^2/W'')$. On a compact subinterval, center $h$, solve $j'-W'j=h$ with $j=0$ at both ends, and integrate by parts to obtain
+$\E h^2=-\E jh'$ and $\E h^2=\E(j'^2+W''j^2)$. Cauchy--Schwarz and exhaustion give the assertion. Apply it to $W=b(r)+b(s-r)$ and $h=b'(s-r)$. As $\varepsilon\downarrow0$ the convolution and its first two derivatives converge at $s$. To see this, split it as twice the integral on $(0,s/2)$ so that derivatives under the integral act away from zero. Fatou's lemma gives the lower bound for the convolution. The term $-1/s^2$ comes from $\log s$.
+
+The density of $R$ is symmetric about $s/2$ and its negative log has second derivative at least $4c/s$. Consequently $|R-s/2|$ is stochastically bounded by $|N(0,s/(4c))|$, by a decreasing density ratio on the positive half-axis. Thus
+\[
+ \Pr(\min(R,s-R)<26)<.08,\qquad
+ \Pr(\min(R,s-R)<16)<.000003 .
+\]
+These bounds follow at $s=64$ by the normal integral (or the alternating series for the error function), and the standardized distances increase. It follows that
+$\E[\delta(R)+\delta(s-R)]\ge1.57-.465(.08)-.32(.000003)>1.532$.
+The right side of \eqref{eq:bl} is therefore at least
+$c/s+(1.532c-1)/s^2>c/s+1.15/s^2$,
+a contradiction. This also proves the normal domination for every $s\ge64$.
+
+\subsection{A bound at high frequencies}
+Put $h_s(y)=(1+y^2/(42+19s))^{-5}$. The finite checks give
+\[
+ |C(-s,y)|\le h_s(y)\qquad(0\le s\le64,\ 0\le y\le24).
+\]
+This continues to hold for all $y\ge0$ when $s\le64$, and for $y\ge.84 s$ when $s>64$. In fact, set $X=y^2/(42+19s)$, $r=42/(42+19s)$, $v=1-u$ and
+\[
+ P(X,r,u)=\left(\frac{1+X}{(1+X u^2/(u+rv))(1+X v^2/(v+ru))}\right)^5.
+\]
+The new region has $X\ge.45$, $r\le\min(1,42X/576)$. The uniform integral of $P$ is strictly less than one there, as checked below. Moreover $P-1$ is positive near the endpoints and negative in the middle, since its sign in the interior is the sign of $r(1+r)-Xuv$. The tilted split density increases towards the middle by convexity of $B$, so its integral of $P$ is also less than one. Taking absolute values in the recursion proves the claim by first contact along each ray $(s,y)\mapsto(\lambda s,\lambda y)$, including $s=0$. Both children are on the same ray, and the starting rectangle is closed.
+
+Here and below \file{ratio.py} checks the required uniform integrals. For an $X$-interval $[x,z]$ take the largest allowed $r$ using $z$. Split $[0,1/2]$ equally. Let $m,n$ be lower bounds on the two fractions multiplying $X$ in the denominator, obtained by taking the minimum $u$ and minimum $v$ on each piece. A lower bound for $P^{-1/5}$ is
+\[
+ \min_{w=x,z}\frac{1+(m+n)w}{1+w}+\frac{mnx^2}{1+x}.
+\]
+For $X\ge128$ use $n(1+128m)$. The program subdivides the bounded $X$-intervals until the upper sums suffice. For $X\ge576/42$ it uses the stronger bounds for $r=1$ in Section~\ref{sec:posfinite}.
+
+\subsection{Stopping and retaining the phase}
+For $16\le r\le64$, $0\le b\le.84$, \file{cert.py} gives for the centered characteristic function $L=e^{-\ii br\mu(-r)} C(-r,br)$
+\begin{equation}\label{eq:leaf}
+ e^{-.282 b^2r}\le |L|\le e^{-.231 b^2 r},\qquad
+ |\arg L|\le .1 b^3r .
+\end{equation}
+Start with mass $s>64$ and split according to the tilted laws until each mass is at most 64. The tree is finite almost surely. Indeed the split is more central than uniform, so the expected sum of squared masses still active after $j$ generations is at most $s^2(2/3)^j$. Iterating the conditional recursion is justified first at bounded depth and then by this probability estimate. Conditional on the tree, $sZ$ under tilt $-s$ is a shift plus independent $rZ_r$ over the leaves, with $Z_r$ tilted by $-r$.
+
+Let $B_0$ be the total mass in leaves below 16. Then
+\begin{equation}\label{eq:bad}
+ \E e^{.164B_0}\le e^{.000003(s-32)}.
+\end{equation}
+For the induction assign factor one to leaves in $[16,64]$, factor $e^{.164r}$ to smaller leaves, and the proposed bound to internal nodes. If both children have mass at least 16, the sum of their positive parts $(r-32)_+$ is at most $s-48$ (also if both are below 32). On the exceptional event the product divided by the proposed bound is at most $e^{.164\cdot16}$. Its probability is below $.000003$. Thus the mean ratio is at most $e^{-.000048}+.000003 e^{2.624}<1$. Truncating with factor one at active nodes and using Fatou proves \eqref{eq:bad}.
+
+Condition also on the draws in the small leaves. Write $M$ for the resulting conditional mean of $s(Z-\mu(-s))$. By total variance, Jensen and \eqref{eq:v}--\eqref{eq:bad},
+\[
+ \E M^2\le .583s-.522(s-\E B_0)<.062s .
+\]
+At $y=bs$ put $q=b\sqrt{s}$. The conditional centered characteristic function has modulus between $e^{-.282 q^2}$ and $e^{-.231q^2} e^{.231b^2B_0}$, and an argument of the form $bM+\theta$ with $|\theta|\le .1q^3/\sqrt{s}$. Use $1-\cos w\le w^2/2$ on the part of the modulus up to $e^{-.231 q^2}$ and $1-\cos w\le2$ on the excess. By convexity of the log moment generating function in \eqref{eq:bad}, the real part after averaging is at least
+\[
+ e^{-.282 q^2}
+ -\tfrac12 e^{-.231q^2}\big(\sqrt{.062}\,q+.1q^3/8\big)^2
+ -2e^{-.231q^2}\big(e^{.000005 q^2}-1\big).
+\]
+Integrate against $q^2\dd q$ up to $.84\sqrt{s}$. The first term gives more than $2.95$, the losses extended to infinity are below $2.02$ and $.001$, by Gaussian integration. Above that cutoff the integral of $q^2 h_s(q\sqrt{s})$ is below $.20$. Indeed the cutoff increases and the integrand decreases with $s$. At 64, bound the function $h_s$ from its value at the cutoff by a power with exponent $-10X/(1+X)$ evaluated there, using concavity of its log in $\log y$. This proves $I(-s,\mu(-s))>0$.
+
+
+\section{A contour bound for positive tilts}\label{sec:posfinite}
+For $t>0$ let $m(t)=2e^t/t$, $a=t/2$, $z=t+\ii y$ with $y\ge0$, and $F(z)=z^{2z}\psi(z)$, using the principal logarithm and $F(0)=1$. Then
+\begin{equation}\label{eq:conv}
+ F(z)=\frac{e^z}{z}\int_0^z F(v)F(z-v)\dd v .
+\end{equation}
+On the straight segment this is just the recursion. Use instead the polygonal path through $a$ and $a+\ii y$. Deformation is valid by continuity at the endpoints and analyticity in the interior. Define
+\[
+ W_t(v)=F(v)F(t-v)/F(t),\qquad
+ Q_z(v)=(z-v)^{2(z-v)}z^{-2z}.
+\]
+Then $m(t) W_t(v)\dd v$ is a probability measure on $[0,a]$. On the horizontal segment $|Q_z(v)|\le Q_t(v)$, by integrating $-2(1+\log|z-v|)$ in $v$. On the vertical segment the modulus of the product of the two complex powers divided by $|z^{2z}|$ is at most $4^{-t}$, since $\re[(a+\ii r)\log(a+\ii r)]$ is concave in $r$ and the maximum is at $r=y/2$. Thus, with $\alpha=2\log2-1$,
+\begin{align}
+ |C(t,y)|\le{}&\frac{t}{|z|}\int_0^a m(t)W_t(v)|C(t-v,y)|\dd v\notag\\
+ &+\frac{\exp(-\alpha t+2K(a)-K(t))}{|z|}
+ \int_0^y |C(a,r)C(a,y-r)|\dd r .\label{eq:horizontal}
+\end{align}
+Write $h=h_0$. The integral divided by $y h(y)$ with both factors replaced by $h$ is $\int_0^1 P(y^2/42,1,u)\dd u$. For $y\ge Y$ its upper bounds $H(Y)$, used also at $Y=0$, are
+\[
+\begin{array}{c|rrrrrrrrr}
+Y&0&11&12.5&13.75&15.25&17.5&19.5&21.25&22.75\\ \hline
+H&3&2.91&2.66&2.37&2.04&1.57&1.24&1.01&.87
+\end{array}
+\]
+These are the other tests in \file{ratio.py}.
+
+\subsection{A finite recursion for the omitted high frequencies}
+Let $Y(t)$ be the following decreasing step function, with each entry giving the value up to and including the indicated right endpoint. Extend by the last value thereafter.
+\[
+\begin{array}{c|rrrrrrrrrr}
+t&.5&1&1.5&2&2.5&2.75&3&3.25&3.5&3.75\\ \hline
+Y&22.75&21.25&19.5&17.5&15.25&13.75&12.5&10.75&9&7.5\\[2pt]
+t&4&4.25&4.5&4.75&5&5.5&5.75&6&6.25&6.5\\ \hline
+Y&6.5&5.25&4.375&4.125&3.875&3.375&3&2.625&2.25&1.875
+\end{array}
+\]
+Partition $[0,6.5]$ into blocks $[T,T+\Delta]$ of width $\Delta=1/128$, indexed by $i=T/\Delta$ from zero. We construct $D_i\le1$ such that throughout each block
+\begin{equation}\label{eq:D}
+ |C(t,y)|\le h(y)\quad(y\ge0),\qquad
+ |C(t,y)|\le D_i h(y)\quad(y\ge Y(2t)).
+\end{equation}
+At a jump an endpoint bound from the appropriate side suffices, and bounds valid up to an endpoint extend to it by continuity. For $y\le Y(T+\Delta)$ the required estimates are direct rectangle tests in \file{cert.py}, using the smallest applicable $D_i$ in each tested subrectangle. The larger rectangles used to build the interpolation polynomials have all the block boundaries among their endpoints or internal dyadic subdivisions.
+
+Here are the remaining checks in \file{bounds.py}. Put $Y_*=Y(T+\Delta)$ and let $H_*$ be the bound in the table at the greatest listed threshold at most $Y_*$. Use
+\[
+ c_*=\frac{T+\Delta}{\sqrt{(T+\Delta)^2+Y_*^2}},\qquad
+ R_*=H_* \exp\{- .386T+K(\lfloor i/2\rfloor\Delta)
+     +K(\lceil i/2\rceil\Delta)-K(T)\}.
+\]
+The exponential coefficient in \eqref{eq:horizontal} is decreasing by convexity. For $T<2$ we take $D_i=1$ and check $c_*+R_*<1$. The estimate for $t=0$ already follows from the negative side. For a rigorous continuation on this initial strip we argue by first contact in frequency. On a bounded $y$-range the strict inequality excludes first contact for $y\ge Y_*$ by \eqref{eq:horizontal}, since horizontal arguments have the same frequency and vertical ones have smaller frequencies. More explicitly, if a violation exists, take the infimum of violating frequencies over the compact strip. At that frequency all values satisfy the bounds, and a limit of violating points must have equality in the high-frequency region of some closed block, contradicting the strict inequality.
+
+For $T\ge2$ the vertical child is already covered. On the horizontal segment, $Y(2(t-v))\le Y_*$ for interior $t$ of the block and $0\le v\le a$. Put $N=\lfloor i/2\rfloor$, $d_j=\max_{0\le l\le j}D_{i-1-l}$ for $0\le j\le N$. For $j\Delta\le v<(j+1)\Delta$, the earlier blocks contribute a multiplier at most $d_j$. For a point still in the current block include the candidate $D_i$ in the maximum. Define
+\[
+ w_j=\Delta m(T+\Delta)W_T(j\Delta),\qquad
+ P_j=\min\left(1,\frac{i+1-2N}{2}w_N+
+               \sum_{l=j}^{N-1}\frac{w_l+w_{l+1}}2\right).
+\]
+This bounds the probability of $v\ge j\Delta$. Indeed $\log F$ is convex on the real axis to the right of zero. Hence $W_t(v)$ decreases in $t$ at fixed $v$, decreases towards the midpoint in $v$, and is convex in $v$. Use trapezoids up to $N\Delta$ and monotonicity on the remainder. The code constructs dyadic $D_i$ and verifies
+\[
+ c_*\left(\max(D_i,d_0)+\sum_{j=1}^N(d_j-d_{j-1})P_j\right)+R_*<D_i.
+\]
+This proves \eqref{eq:D} by induction, since for any fixed $y\ge Y_*$ a maximum exceeding $D_i$ within the block would obey the same upper bound with that maximum in place of $D_i$ on the left, and $c_*<1$. At the left endpoint the same estimate applies directly, since $2(t-v)>T$ except at a single endpoint of integration. The construction also checks
+\begin{equation}\label{eq:seedhigh}
+ D_i\le 1.02\,10^{-7} e^{2(6.5-T-\Delta)}\qquad(T\ge5).
+\end{equation}
+
+\section{The positive half-line beyond the finite checks}\label{sec:right}
+Here $t\ge6.5$, $m=m(t)>204$. Put $q=\sqrt m\,y$,
+\[
+ H_0(q)=
+ \begin{cases}
+ e^{-.30q^2}&0\le q\le6,\\
+ e^{-10.8}(6/q)^4&q\ge6 .
+ \end{cases}
+\]
+We first prove, for $0\le y\le1.875$,
+\begin{equation}\label{eq:bootstrap}
+ |C(t,y)|\le H_0(q),\qquad
+ |\partial_t C(t,y)|\le1.2my H_0(q).
+\end{equation}
+The same bounds for $5.5\le t\le6.5$ are finite checks in \file{cert.py}, as are
+\begin{equation}\label{eq:mus}
+ m(t)-2t-4<\mu(t)<m(t)-2t+1\quad(3\le t\le6.5),\qquad
+ \mu(t)>.84m(t)\quad(5.5\le t\le6.5).
+\end{equation}
+
+\subsection{Estimates for the real split}
+The lower bound $\mu(t)>m-2t-4$ holds for all $t\ge6.5$. Otherwise use convexity $K(t-v)-K(t)\ge-v\mu(t)$ and
+$(t-v)\log(1-v/t)\ge-v$ in the normalization of $W_t$. With $r=mv$ and $K(v)\ge0$ this gives
+\[
+ 1\ge\int_0^{mt/2}e^{-r}\left[1+\frac r m(2-2\log 2+2\log r)\right]\dd r>1 .
+\]
+For the last inequality the full integral equals $1+(4-2\log2-2\gamma)/m$, with $\gamma$ Euler's constant, and the omitted integral is less than $1/m$ by $\log r\le r$ and $mt/2=e^t$.
+
+Below write $W=W_t$ and $J(v)=F'(v)/F(v)=2+2\log v+\mu(v)$. We use
+\begin{align}
+ W(v)&\le e^{-.86mv} &&(0\le v\le .1),\notag\\
+ W(v)&\le e^{-.52mv} &&(0\le v\le1),\qquad
+ W(v)\le e^{-.52m}\quad(1\le v\le a).\label{eq:W}
+\end{align}
+Indeed $K(v)\le .41v$ up to one (Section~\ref{sec:finite}). On $[t-1,t]$, $\mu(s)\ge.84m(s)$, and on $[t-.1,t]$, $\mu(s)\ge .91m(s)$ by the lower bounds above. Integrate using $m(t-v)\ge me^{-v}$, then use monotonicity. On $(0,.1]$, $-2|\log v|\le J(v)<0$ by $\mu(v)\le K(.25)/(.25-v)$. On $[.1,1]$, $|J|\le6$ by $\mu(1)\le K(2)<1.7$.
+
+Differentiating \eqref{eq:conv} at real $t$ and integrating once by parts gives
+\[
+ L_t:=\mu(t)+1+1/t+2\log t
+   =m\left(1+\int_0^a J(v)W(v)\dd v-\tfrac12W(a)\right).
+\]
+Consequently
+\begin{equation}\label{eq:Lt}
+ .94m<L_t<1.01m,\qquad \mu(t)<2m.
+\end{equation}
+For clarity, prove the last inequality by first contact using \eqref{eq:mus}. Then $|J(v)|\le4m$ on $[1,a]$ by monotonicity of $\mu$ and $2+2\log t<m$. The positive contribution to the integral is at most
+$6e^{-.052m}/(.52m)+4mt e^{-.52m}<.01$, which excludes contact and gives the stated upper bound. The lower bound follows from $\mu(t)>m-2t-4$ since $(2t+3-2\log t-1/t)/m<.06$.
+
+\subsection{A small error in the differential equation}
+Define $\rho=e^{\ii y}t/z$ and $D=\partial_t C$. Under \eqref{eq:bootstrap} up to the point in question we claim
+\begin{equation}\label{eq:mainode}
+ D=L_t(\rho-1)C+\mathcal E,\qquad
+ |\mathcal E|\le .13myH_0(q).
+\end{equation}
+We give the details since the cancellation at $y=0$ is important. With the split point $a$ held fixed during differentiation, the derivative of the convolution in \eqref{eq:conv} is
+\[
+ 2F(z)+2\int_0^a F'(v)F(z-v)\dd v-F(a)F(z-a)
+           +\int_a^{z-a}F(v)F'(z-v)\dd v .
+\]
+This follows by the product rule and integration by parts on the two equal horizontal pieces. The logarithmic singularity of $F'$ at zero is integrable. Put $P_z(v)=Q_z(v)/Q_t(v)$. For $0\le v\le a$,
+\[
+ |P_z(v)|\le1,\qquad |P_z(v)-1|\le2yv/(t-v)
+\]
+by integrating the logarithmic derivative in $y$. After subtraction of the real equation multiplied by $\rho C$, the error consists of the following three terms.
+\begin{enumerate}
+\item $[-1/z+1/t-2\log(z/t)]C$, of modulus at most $.34y H_0(q)$.
+\item The integral
+\[
+ m\rho\int_0^a J(v)W(v)\{P_z(v) C(t-v,y)-C(t,y)\}\dd v .
+\]
+\item The endpoint term $-m\rho W(a)\{P_z(a)C(a,y)-C(t,y)\}/2$ and the vertical integral in the differentiated formula multiplied by $e^z/(z z^{2z}\psi(t))$.
+\end{enumerate}
+For $v\le1$ the ratio of the envelopes at $t-v$ and $t$ is at most $e^{11v}$, since $0<(\log m)'<1$ and $|d\log H_0/d\log q|\le21.6$. The braces in the integral are bounded by
+\[
+ vyH_0(q)e^{11v}\left(1.2m+\frac{2}{t-1}\right)
+\]
+using the derivative estimate along the horizontal segment. Moreover
+\[
+ m\int_0^1 v|J(v)| W(v)e^{11v}\dd v < .074 .
+\]
+On $(0,.1)$ use $2(-\log v)e^{-.8mv}$ in place of $|J|We^{11v}$. Extending the signed integral to infinity gives $2(\log(.8m)-1+\gamma)/(.8^2m)$ after multiplication by $m$. The correction from $v>1$ is less than $10^{-6}$ by $\log v\le v$. On $[.1,1]$ integrate $6mv e^{-(.52m-11)v}$ out to infinity, giving less than $.00012$.
+
+For $0\le s\le t$ the tilted first absolute moment is at most $\mu(t)+2\E |Z|\le3m$ by bounding the negative part under the tilt ($\E Z^2=7-2\pi^2/3$). Thus the braces for $v\ge1$ and at the endpoint are bounded by $7my$. On the vertical segment $|F'(a+\ii r)|\le5m |(a+\ii r)^{2(a+\ii r)}|\psi(a)$ for $0\le r\le1.875$. Use the same complex-power bound as in \eqref{eq:horizontal}, noting that $4^{-t}\psi(a)^2/\psi(t)=W(a)$. All terms from $v\ge1$, the endpoint and the vertical integral together have modulus at most $50t m^3 y e^{-.52m}$. Since $H_0(q)\ge .002/m^2$ here, this costs less than $.001myH_0(q)$. Combining the estimates gives \eqref{eq:mainode}, using
+\[
+ .34/m+.074(1.2+2/(m(t-1)))+.001<.13 .
+\]
+
+
+\subsection{Closing the estimates}
+If $P$ is exponential with mean one then $\rho=\E e^{\ii y(1-P/t)}$. In particular $|\rho-1|\le y$ and $0\le1-\re\rho\le y^2/2$, since $\E(1-P/t)^2\le1$. Also
+\[
+ L_t\Im\rho\ge
+ \begin{cases}
+ .76my & (q\le6),\\
+ .45my & (0\le y\le1.875).
+ \end{cases}
+\]
+Indeed the argument is between $(1-1/t)y$ and $y$, and the modulus is $(1+y^2/t^2)^{-1/2}$. In the first range $y<.421$. In the second use concavity of sine on $[0,1.875]$ at the two possible endpoint arguments.
+
+By \eqref{eq:mainode} we have $|D|\le1.14my H_0(q)$. For $G=e^{-\ii y\mu(t)}C$ we have $\partial_yG=\ii e^{-\ii y\mu(t)}D$. At a contact $|G|=H_0(q)$ the derivative of the modulus is at most $-(.76-.13)myH_0(q)$ up to $q=6$ and at most $-(.45-.13)myH_0(q)$ thereafter. These are strictly below the corresponding envelope derivatives, which are $-.6myH_0$ and $-4myH_0/q^2$. Use the left derivative at the join. Thus a first contact in $t$ is impossible, since at that $t$ the modulus cannot touch from below in $y>0$. To include $y=0$ use the continuous ratios $D/(my)$ and $(1-|C|)/(my^2)$ there. Letting $y\downarrow0$ in the differential equation yields $K''(t)/m\ge .76-.13>.6$ and $K''(t)/m\le1.14$. These strict margins and the seed tests justify continuation on every compact $t$-interval. This proves \eqref{eq:bootstrap}.
+
+\subsection{The remaining frequencies}
+For $y\ge1.875$ and $t\ge6.5$ we have
+\begin{equation}\label{eq:highpos}
+ |C(t,y)|\le E(t)h(y),\qquad E(t)=1.1\cdot10^{-7}\exp(2(6.5-t)).
+\end{equation}
+The starting estimate, also for $5\le t\le6.5$, follows from \eqref{eq:D} and \eqref{eq:seedhigh}. The envelope in \eqref{eq:bootstrap} is smaller than $h$ on its range for $t\ge6.5$ (compare first with the Gaussian for $q\le6$ and then with $h(1.875)$). Induct on doubling intervals in $t$, so the vertical term in \eqref{eq:horizontal} uses the already proved global bound $h$ at $t/2$. For each fixed $y$ at first contact, divide \eqref{eq:horizontal} by $E(t)h(y)$. Its right side is at most
+\[
+ \frac{t}{|z|}\left(1+\int_0^1 m W(v)(e^{2v}-1)\dd v
+                  +\frac{mt e^{-.52m}}{E(t)}\right)
+       +\frac{3e^{-\alpha t+2K(a)-K(t)}}{E(t)} .
+\]
+For $v\le1$ use $E(t-v)/E(t)=e^{2v}$, and for $v>1$ use $h$. The integral is below $3/m$ by \eqref{eq:W}: integrate $2mv e^{-(.86m-2)v}$ on the positive half-axis and add the integral of $2mv e^{-(.52m-2)v}$ from $.1$ to infinity. For the last term use $e^{-\alpha t+2K(a)-K(t)}=e^t W(a)$. Both terms with $1/E(t)$ together are below $.01/m$ by \eqref{eq:W} (use $t\le m$ and $e^t=tm/2$). Since $|z|/t\ge1+1.7/t^2$ at $y=1.875$ and increases thereafter, and $m/t^2$ increases from a value above $4.8$, this contradicts contact.
+
+\subsection{Positivity after inversion}
+For fixed $t$ view $G$ as a function of $q$. Let $G_*$ solve the homogeneous equation
+\[
+ \frac{dG_*}{dq}=\frac{\ii L_t}{\sqrt m}(\rho-1)G_*,\qquad G_*(0)=1 .
+\]
+For $q\le6$ we have $e^{-.505q^2}\le |G_*|\le e^{-.38q^2}$ and a continuous argument bounded in absolute value by $1.01q^3/(6\sqrt m)$. By variation of constants,
+\[
+ |G-G_*|\le .13\int_0^q e^{-.38(q^2-u^2)} u e^{-.30u^2}\dd u
+ =\frac{.13}{.16}(e^{-.30q^2}-e^{-.38q^2}).
+\]
+Hence the integral of $q^2\re G$ up to 6 exceeds $1.23-.032-.655$. Here the first number bounds the integral of $q^2e^{-.505q^2}$ from below, and the two losses bound the argument cost via $1-\cos w\le w^2/2$ and the displayed error, extended to infinity. The power part of $H_0$ costs at most $216e^{-10.8}<.005$. Finally \eqref{eq:highpos} costs at most $17m^{3/2}E(t)<.006$ since $\int_0^\infty y^2h(y)\dd y<17$ by the beta integral. Thus $m^{3/2}I(t,\mu(t))>0$.
+
+\section{Finite verification}\label{sec:finite}
+We give the computational details, including the truncation arguments. Files with suffix \file{.cpp} use FLINT's real and complex balls. The Python programs use the same type of outward enclosures via python-flint. No external table of moments or density values is needed. The short script \file{constants.py} checks numerical margins in the two analytic tails, including the Gaussian integrals.
+
+\subsection{Real bounds for the analytic continuation}
+We need only
+\[
+\begin{array}{c|rrrrrr}
+ r&1&2&4&4.8&5.5&7.5\\ \hline
+ K(r)<&.41&1.7&16.5&38.5&78&516
+\end{array}
+\qquad
+ K(-r)\le .56r\log r-.22r\quad(r\ge16).
+\]
+For $|t|\le1/4$ use $K(t)\le t^2$. Indeed, at first contact on either side the fixed point gives $1\le \E e^X$ with $X=tg(U)-2t^2U(1-U)$. But $\E X=-t^2/3$, $\E g^2=(7-2\pi^2/3)/3$ by integration, $\|X\|_2\le |t|(\sqrt{\E g^2}+1/8)$ and $X\le1/4$. The second order remainder gives $\E e^X<1$. The variance at zero is $3\E g^2$ by the recursion, which starts the comparison.
+
+For either sign $\sigma$, on a mesh of width $h=1/60$, suppose $a_j$ bounds $K(\sigma jh)$, $j<i$. To test $a_i$, use the values at the mesh points $v=jh$, $t=ih$, of
+\[
+ a_j+a_{i-j}-a_i+\sigma[t+2(v\log v+(t-v)\log(t-v)-t\log t)] .
+\]
+For positive sign the chords majorize the normalized log integrand at a hypothetical contact. For negative sign add $h$ on the first and last subintervals, and $(h/4)(1/j+1/(i-1-j))$ on interior subinterval $j$. These are the chord errors for the entropy terms, by the second-derivative bound and $\max_{[0,h]}v\log(h/v)=h/e$. Integrate the exponentials of the chords exactly, dividing by $t$. An upper result below one proves the bound since increasing the hypothetical $K(\sigma t)$ only decreases the normalized chord integrals. This is \file{rup.py}. For the negative sign up to 16 the tests give excess over $.56r\log r-.22r$ below $.99$ everywhere, and below zero on $[8,16]$.
+
+At a first contact beyond 16 at most one child needs the $.99$ allowance. With $\mathcal H(u)=-u\log u-(1-u)\log(1-u)$, the normalized integral is bounded above by
+\[
+ e^{.99}\int_0^1\exp\{r(1.44\mathcal H(u)-1)\}\dd u
+ \le e^{.99}\sqrt{\pi/(2.88r)}<1,
+\]
+using $\mathcal H(u)\le\log2-2(u-1/2)^2$. This proves the asserted bounds.
+
+
+\subsection{Moments and disks}
+Put $P_j(z)=\prod_{l=1}^j(l+2z)$, $P_0=1$, and
+\[
+ B_*(z)=e^{2\gamma z}\Gamma(1+2z)\psi(z),\qquad a_j=[z^j]P_j(z)B_*(z).
+\]
+We use the triangular recursion
+\[
+ [z^n] e^{-z}P_{n+1}(z)B_*(z)=\sum_{j=0}^n a_j a_{n-j}.
+\]
+To verify it, write $v=uz$, $w=(1-u)z$. The equation for $e^{-z}B_*(z)$ has integrand $B_*(v)B_*(w)$ times
+\[
+ \frac{\Gamma(1+2v+2w)}{\Gamma(1+2v)\Gamma(1+2w)}u^{2v}(1-u)^{2w}.
+\]
+Multiply by $P_{n+1}(v+w)$. To extract degree $n$, take each bivariate coefficient of degrees $j,n-j$ after integrating with extra weight $u^j(1-u)^{n-j}$. The beta integral cancels $P_{n+1}$, leaving $P_j(v)P_{n-j}(w)$. Coefficients can be taken under the integral on small disks by integrable domination. The unknown coefficient of $B_*$ has net multiplier $(n-1)n!$ for $n\ge2$, and the initial coefficients are $1,0$.
+
+The program \file{moments.cpp} calculates these coefficients through $N=3600$. The files \file{gamma.cpp} and \file{make.cpp} recover $\psi$ by multiplying by the formal exponential of $\sum_{j=2}^N -(-2)^j\zeta(j)z^j/j$. All power series operations here are finite modulo $z^{N+1}$.
+
+For each row of the table put $A_*=2RL/(R+L)$, $p=(L-R)/(L+R)$, and use $z=A_*w/(1+pw)$. The image of the unit disk has real diameter $[-L,R]$. The real bounds above imply $|e^{dz}\psi(z)|\le e^M$ throughout by log-convexity on the real axis and the triangle inequality.
+\[
+\begin{array}{rrrr}
+ R&L&d&M\\ \hline
+ 4&240&2.8&28\\
+ 4.8&65&2.35&50\\
+ 5.5&20&2&89\\
+ 7.5&7.5&0&516
+\end{array}
+\]
+In \file{disks.cpp} if $c_j=[z^j]e^{dz}\psi(z)$ then the coefficient of $w^n$ for $n>0$ is
+$\sum_{j=1}^n c_j A_*^j\binom{n-1}{j-1}(-p)^{n-j}$.
+For the last row only rescaling is needed. The evaluation in \file{grid.cpp} adds the Cauchy remainder $e^M |w|^{N+1}/(1-|w|)$ before removing the exponential factor. Only evaluations with $|w|<1$ are used. Surplus nodes outside a disk are discarded. The code checks that each required interpolation range is covered.
+
+\subsection{Analytic interpolation on rectangles}
+The real tilt intervals and their widths $h$ in \file{grid.cpp} are
+\[
+\begin{array}{c|rrrrrr}
+\text{endpoints}&[-64,-32]&[-32,-16]&[-16,-4]&[-4,0]&[0,1]&[1,2.5]\\ \hline
+h&2&1&1/2&1/4&1/4&1/8\\[2pt]
+\text{endpoints}&[2.5,3.5]&[3.5,4.5]&[4.5,5]&[5,5.5]&[5.5,6.5]\\ \hline
+h&1/16&1/16&1/32&1/32&1/64
+\end{array}
+\]
+For each of the 216 centers $t_0$ choose any real dyadic $m_0$ near the mean for conditioning. Its accuracy is immaterial. For each frequency center $jh$ interpolate
+\[
+ U_j(w)=e^{-m_0h(w+\ii j)}\psi(t_0+h(w+\ii j))/\psi(t_0)
+\]
+at $w=\ii l/8$, $-8\le l\le8$. On $|w|=5$ a bound $A_0$ is the sum of the two values $U_0(\pm5)$ by convexity. We check $A_0<10$. The degree-16 interpolant in \file{common.py} has error on $|w|\le r<5$ at most
+\[
+ e(r)=\frac{A_0r}{5-r}\prod_{l=1}^8\frac{r^2+(l/8)^2}{25-(l/8)^2}.
+\]
+Indeed apply the residue formula for interpolation error on that circle with nodal polynomial $w\prod_{l=1}^8(w^2+(l/8)^2)$. The rectangles $|\re w|,|\Im w|\le1/2$ have radius less than $.711$. We use the error at $.711$ and for derivatives of order $k$ the Cauchy bound $k!e(.9)/.18^k$ (at real endpoints one can use $.39$ instead of $.18$). The few radii entered as binary floating-point numbers still have slack in these strict radius inequalities. All centers and subdivision endpoints used to index the mesh are dyadic. The slightly enlarged cutoff $.8401$ in \file{cert.py} covers $.84$ with room for rounding.
+
+For details of the tests let $t=t_0+hd$, $y=h(j+l)$ and $w=d+\ii l$. Then $e^{-\ii m_0y}C(t,y)=U_j(w)/U_0(d)$, and
+\[
+ \mu(t)=m_0+\frac{U_0'(d)}{hU_0(d)},\qquad
+ K''(t)=h^{-2}(\log U_0)''(d).
+\]
+The code uses these identities, differentiating the ratio at fixed $y$ for the bound on $D$. To enclose the centered argument sharply, start with its value at the center of a subrectangle and use the mean value theorem in both coordinates. The two partial derivatives with respect to $d,y$ are
+\[
+ \Im(U_j'/U_j)(w)-hyK''(t),\qquad
+ h^{-1}\re(U_j'/U_j)(w)-(\mu(t)-m_0).
+\]
+The denominator must exclude zero for the argument test to succeed. One can use any continuous lift from the center.
+
+In the cell at frequency zero the code bounds the real part of the second logarithmic derivative in physical units. A lower bound $10/c$ gives modulus at most $e^{-5y^2/c}\le(1+y^2/c)^{-5}$. For \eqref{eq:leaf} it uses the range $[.462/s,.564/s]$ and bounds the absolute real part of the third logarithmic derivative by $.60/s^2$. Integrating from zero gives both the modulus bounds and the cubic argument bound. For \eqref{eq:bootstrap} it uses real part greater than $.6m$ and absolute value less than $1.2m$ for the second logarithmic derivative, integrating once for the bound on $D/C$ and twice for the modulus. All these inequalities are for the whole cell, with subdivision when needed. The complex logarithmic derivatives are evaluated as rational expressions wherever the denominator excludes zero. The real-axis checks use the same interpolation with $y=0$.
+
+\subsection{Inversion on the middle interval}
+In \file{central.py} use the single tilt $t_0$ throughout the interval
+\[
+ [\mu(t_0-h/2),\mu(t_0+h/2)] .
+\]
+The interval is enclosed using the endpoint derivatives. For positive $t_0$ integrate to $Y(t_0+h/2)$, and for negative $t_0$ to $54,44,32,24$ respectively in the first four ranges of the mesh table. The negative-tilt high-frequency estimate used here holds at every frequency for $-t_0\le64$. On the positive side use \eqref{eq:D}. The omitted integral is bounded by integrating $y^2(1+y^2/c)^{-5}$ times the applicable multiplier. With $w=y/\sqrt c$ the primitive reduces to the difference of the order-four and order-five integrals of $(1+w^2)^{-k}$, obtained by integration by parts.
+
+More explicitly set $X=x-m_0$ and $w=\ii(y/h-j)$. Multiply the interpolant by
+\[
+ e^{-\ii Xhj}\left(\sum_{k=0}^9\frac{(-Xhw)^k}{k!}\right)
+             (jh-\ii hw)^2 .
+\]
+Integrate the polynomial by its antiderivative with $\dd y=-\ii h\dd w$, taking real parts. The absolute error is bounded by the cell length times the largest $y^2$ there times
+$e(.711)+2(|X|h/2)^{10}/10!$, since the true normalized function has modulus at most one on this line and the phase has imaginary exponent. When necessary subdivide the $x$-interval into eight equal parts. The program verifies that every resulting lower bound exceeds the omitted integral bound. The smallest displayed difference in the run was $0.00054255$ rounded down to eight decimal places. Only the interval comparisons enter the proof.
+
+The 216 ranges meet at their exact mean endpoints and cover $[\mu(-64),\mu(6.5)]$. Combining the inversion tests with the two half-line arguments proves strict negative curvature everywhere.
+
+\paragraph{Locating the mode.}
+The last test, \file{mode.py}, uses $t_0=-1/8$ and cutoff 24. Replace $(jh-\ii hw)^2$ in the preceding integration by $-t_0-\ii jh-hw$ and bound the corresponding factor in the cell error by $|t_0|$ plus the maximum frequency. This encloses $\pi e^{t_0 x-K(t_0)} f'(x)$, since differentiation of the inversion kernel for $f$ multiplies it by $-t_0-\ii y$. With $c=42-19t_0$, the omitted part costs at most
+\[
+ (1+|t_0|/24)\int_{24}^\infty y(1+y^2/c)^{-5}\dd y
+ =(1+|t_0|/24)\frac c8(1+576/c)^{-4}.
+\]
+The lower bound at $-.2717$ exceeds $.00030$ and the upper bound at $-.2716$ is below $-.00010$. This brackets the unique mode and completes the proof. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{fj} J.~A. Fill and S.~Janson, \emph{Smoothness and decay properties of the limiting Quicksort density function}, 2000. \href{https://arxiv.org/abs/math/0005235}{arXiv:math/0005235}.
+\bibitem{fh} J.~A. Fill and W.-C. Hung, \emph{QuickSort: improved right-tail asymptotics for the limiting distribution, and large deviations}, 2019. \href{https://arxiv.org/abs/1903.07775}{arXiv:1903.07775}.
+\end{thebibliography}
+\end{document}

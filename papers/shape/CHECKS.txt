@@ -1,0 +1,49 @@
+Finite verification, 8 December 2026
+C++ coefficient and grid generation followed by the real bounds, ratio,
+envelope, inversion and rectangle checks completed with exit status zero.
+The analytic constants and derivative bracket were also checked separately.
+The packaged run.sh includes all these checks.
+
+Left tail margins passed.
+Right tail margins passed.
+Checking rup
+240 [16.323677837848663330078 +/- 1.52e-22]
+288 [38.287044376134872436523 +/- 4.91e-22]
+330 [77.813966065645217895508 +/- 5.06e-22]
+450 [515.75936415791511535644 +/- 6.17e-21]
+Negative-axis comparison verified.
+Checking ratio
+22.75 6
+21.25 2
+19.5 2
+17.5 4
+15.25 5
+13.75 6
+12.5 4
+11 5
+0 25
+neg 12
+Checking bounds
+2.25 0.3231495876414991
+2.5 0.17853394197523806
+2.75 0.09735228256021065
+3.0 0.04075660764399368
+3.25 0.01302440224810102
+3.5 0.0027588832543634007
+3.75 0.00041739123341319386
+4.0 4.459781884107316e-05
+4.25 5.060613691563573e-06
+4.5 6.337555458588778e-07
+4.75 1e-07
+5.0 1e-07
+5.25 1.237434032545569e-06
+5.5 7.505416801107283e-07
+5.75 4.552265403793883e-07
+6.0 2.7610885385501017e-07
+6.25 1.674684852811784e-07
+6.5 1.0157477085866858e-07
+Checking central
+All 216 inversion tests passed. Smallest displayed margin 0.0005425598510337689
+Checking cert
+All 216 rectangles passed the transform bounds.
+Scaled derivative lower and upper bounds [0.00030666521902048758223264268543 +/- 4.95e-33] [-0.00010392541287203470098370502852 +/- 2.45e-33]

@@ -1,0 +1,44 @@
+Strict log-concavity of the limiting Quicksort density
+Research draft, 8 December 2026
+
+From this directory run
+
+    bash verify/run.sh
+
+To typeset the paper run pdflatex twice on main.tex. The PDF and the verifier
+belong together. The code verifies finite inequalities. The proof of why
+those inequalities suffice, including the unbounded tails, is in the paper.
+
+Tested on Linux with g++, OpenMP, GMP, FLINT 3.4.0 development headers and
+libraries, Python 3.13 and python-flint 0.9.0 (bundled FLINT 3.6.0). On a
+system with the C++ requirements installed, one way to prepare Python is
+
+    python3 -m venv /tmp/qs-proof-env
+    . /tmp/qs-proof-env/bin/activate
+    python3 -m pip install python-flint==0.9.0
+
+No network access or other data files are needed to run the check after the
+dependencies are installed. Run without Python optimization. The shell script
+creates a temporary directory, regenerates the coefficient and evaluation
+tables there, and removes that temporary directory on exit. The moment
+recurrence takes most of the time. Allow several minutes and a few GB of
+memory. Failure of any assertion or executable stops the run.
+
+How to read the verifier
+
+* moments.cpp, gamma.cpp, make.cpp and read.h recover Taylor coefficients
+  through degree 3600. The gamma calculation uses the zeta expansion.
+* disks.cpp and grid.cpp form the four disk expansions and compute the nodes.
+  common.py reads the ball enclosures and interpolates local polynomials.
+* constants.py checks numerical inequalities in the tail arguments.
+  rup.py establishes the real bounds required for the disk remainders.
+* ratio.py verifies the uniform integral bounds in Sections 2 and 3.
+  bounds.py builds the positive-tilt envelope and checks its inequalities.
+* central.py integrates the local polynomials and subtracts error bounds.
+  cert.py covers the continuous rectangles for the auxiliary inequalities.
+  mode.py verifies opposite derivative signs at two points.
+
+The expected final line is "All finite checks passed." The reported margin
+is diagnostic. The proof uses comparisons made before conversion to floats.
+This is an original proposed computer-assisted argument. It has not received
+independent peer review or formal proof-assistant verification.
