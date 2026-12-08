@@ -20,6 +20,11 @@ check code/equal_keys_check.py equal-keys
 check code/limited_independence_check.py limited-independence
 check code/transport_check.py transport
 check scripts/audit_right_tail_mass.py right-tail-mass
+check scripts/check_roots.py roots
+check code/symbol_integral_check.py symbol-integral-check
+check code/variant_checks.py variant-checks
+check code/adaptive_noise_audit.py adaptive-noise-audit
+check scripts/check_bands.py bands
 if [ "${1-}" = "--numeric" ]; then
     OPENBLAS_NUM_THREADS=1 python3 code/shape.py
 fi

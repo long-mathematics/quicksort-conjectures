@@ -6,7 +6,7 @@ From the repository root, use Python 3.10 or later with assertions enabled. The 
 ./check.sh
 ```
 
-The script creates a temporary directory, runs the nine programs below and compares their output with the saved text files. It does not fetch data or change the checkout.
+The script creates a temporary directory, runs the fourteen programs below and compares their output with the saved text files. It does not fetch data or change the checkout.
 
 | Program | Scope of the check |
 |---|---|
@@ -19,6 +19,24 @@ The script creates a temporary directory, runs the nine programs below and compa
 | [Limited independence](code/limited_independence_check.py) | Exhaustive schedules with cleanup through size five, quadratic draws over a field of size 11, and integer tests of the affine construction. [Output](results/limited-independence.txt) |
 | [Transport](code/transport_check.py) | Exact laws through size 64 and quantile matching at pairs of sizes. The final roots and logarithmic scales are rounded. [Output](results/transport.txt) |
 | [Right-tail mass](scripts/audit_right_tail_mass.py) | Decimal quadrature of the unexpanded kernel with a centered two-point partner. This is a numerical regression for the coefficient, with no claim of interval certification or integration of the actual Quicksort density. [Output](results/right-tail-mass.txt) |
+| [Convolution roots](scripts/check_roots.py) | A second rational cumulant recurrence and integer interval bounds on square expectations through moment 40. [Output](results/roots.txt) |
+| [Nested covariance](code/symbol_integral_check.py) | Floating-point integration of the unsplit covariance equation at two meshes. The rational variance program supplies the separate enclosure. [Output](results/symbol-integral-check.txt) |
+| [Base sorters and finite tails](code/variant_checks.py) | Two exact methods for the first two leaf-count moments, four size-63 base costs and discrete extrapolation tests. [Output](results/variant-checks.txt) |
+| [Adaptive and noise checks](code/adaptive_noise_audit.py) | Exact small-tree coupling and comparison witnesses under bounded-density noise. [Output](results/adaptive-noise-audit.txt) |
+| [Noise bands](scripts/check_bands.py) | Dynamic programming over every permitted split with zero, one or two exposed sides through size 512, for ten rank bounds. [Output](results/bands.txt) |
+
+## Optional comparison of cumulant recurrences
+
+The fast square test verifies the earlier degree-12 value internally. To compare all rational parts through degree 40 with the slower original bivariate expansion, run the following from the repository root. This comparison checks the algebra shared by the two certificates. It does not require a numerical zeta library.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=scripts python3 - <<'PY'
+from check_cumulant import rational_cumulants
+from check_roots import parts
+assert rational_cumulants(40) == parts(40)
+print("Both recurrences agree through order 40.")
+PY
+```
 
 ## Optional numerical experiment
 

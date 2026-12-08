@@ -9,6 +9,13 @@
 - **Other indexes.** [OpenAlex title search](https://api.openalex.org/works?filter=title.search:quicksort,from_publication_date:2024-01-01&per_page=200&sort=publication_date:desc) returned 36 records dated from 2024, and [Crossref title query](https://api.crossref.org/works?query.title=quicksort&filter=from-pub-date:2024-01-01&rows=100&select=title,DOI,issued) returned 21. Results overlap. We also searched author sites, conference proceedings, publisher records, thesis catalogs and references in the papers. Targeted terms included Kolmogorov distance, minimal Lp, local limit, large deviations, bell shape, infinite divisibility, equal keys, sampled median, optimal multi-pivot, symbol variance, random treaps, limited independence, smoothed analysis, shuffled subsequences and entropy.
 - **Limits.** Some publisher sites challenge automated access. Linked preprints and author copies were used when available. We located the bibliographic record for Patrick Bindjeme's 2012 dissertation but could not verify its full text. Related literature on every sorting implementation, hardware metric, nonuniform input model or binary tree functional was not exhaustively searched.
 
+## Targeted checks during the 8 December audit
+
+The [audit reports](../audit/README.md) link the source passages used in the second review. Two distinctions matter for the new extensions.
+
+* [Hoffman and Kuba, Theorem 6](https://arxiv.org/pdf/1906.08347#page=28) give the zeta form of the cumulants. The [integer square tests](../audit/limit-law.md) separately examine divisibility at each finite order. Targeted searches pairing Quicksort with convolution roots, infinite divisibility and bell shape did not locate an earlier exclusion of all i.i.d. roots. Hexagon returned zero catalog matches for [Quicksort](https://hexagonmath.org/search?q=quicksort), [Quicksort distribution](https://hexagonmath.org/search?q=quicksort+distribution) and [convolution roots](https://hexagonmath.org/search?q=convolution+roots). This limited check cannot establish novelty.
+* [Fouz et al., Table 1 and §5](https://arxiv.org/pdf/0904.3898#page=18) describe a median-of-three sorting lower bound. Corollary 5.2 prints a two-sided estimate, but its proof transfers a lower bound from selection. The [new median-of-three example](../notes/smoothed.md#first-middle-last-median-of-three) addresses the suggested generalization to bounded densities. It does not challenge the lower bound for uniform noise.
+
 ## Recent papers that affect interpretation
 
 | Date or version | What was checked | Effect on the register |

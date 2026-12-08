@@ -1,5 +1,20 @@
 # Second adversarial proof audit
 
+## Remaining eight notes
+
+**8 December 2026** · [Baseline c262c06](https://github.com/long-mathematics/quicksort-conjectures/tree/c262c06) · [Reproduction instructions](../REPRODUCE.md)
+
+The second round now covers the twelve original research notes and a new auxiliary lemma. The four reports below review the eight outside the initial group. They distinguish general proofs from finite tests and numerical evidence. All revised claims remain AI-assisted research drafts awaiting independent mathematical review.
+
+| Report and notes | Main outcome | Limits |
+|---|---|---|
+| [Limit law](limit-law.md) · [shape and cumulants](../notes/limit-law.md) · [left tail](../notes/left-refinement.md) | A second cumulant recurrence and integer square tests rule out every nontrivial i.i.d. convolution root. The left-tail argument gives a quantitative one-sided bound in terms of its periodic rate. | Nonidentical convolution factors, the first excess derivative sign change, unimodality, log-concavity and constancy of the phase are unresolved here. |
+| [Symbols](symbols.md) · [convergence and variance](../notes/symbols.md) · [endpoint](../notes/endpoint.md) | Checked the level filtrations and the rare-event construction. A telescoping sum gives the limiting one-sided covariance term exactly. Direct integration reproduced a variance near 2.191382479. | The variance enclosure relies on the recursion proof. The counterexample uses independent, nonstationary symbols. |
+| [Rates and deviations](variants.md) · [multi-pivot](../notes/variants.md) · [finite arrays](../notes/deviations.md) | One fixed implementation among four at 64 pivots must fail the proposed mean expansion and both rate families along the same subsequence. A crossing argument removes the need for precise tail equivalents in the local estimate. | The argument does not name the failing implementation. The faster relative error rate still uses the [transport proof](../notes/rates.md). |
+| [Adaptive sorting and noise](adaptive.md) · [adaptive](../notes/adaptive.md) · [smoothed](../notes/smoothed.md) · [band lemma](../notes/bands.md) | Checked stopping rules, entropy bounds and the workspace construction. A new rank-interval argument also gives a lower bound for stable median-of-three sorting under bounded-density noise. | The sorting examples vary the density cap with input size. Only the median-selection example uses one fixed density. |
+
+## First four notes
+
 **7 December 2026** · [Baseline 61755ea](https://github.com/long-mathematics/quicksort-conjectures/tree/61755ea) · [Run the checks](../REPRODUCE.md)
 
 Four parallel reviews tried to disprove the highlighted claims, checked the models against the original sources, and examined the points where the estimates might fail. The results below describe internal AI-assisted review. None of the four main claims required withdrawal. All remain research drafts pending independent review.
@@ -19,4 +34,4 @@ The [input-model discrepancy](equal-keys.md) concerns the comparison in [Wild §
 
 ## Evidence limits
 
-The [nine-program suite](../REPRODUCE.md) includes four new checks, one per report. The transport calculations at sizes through 64 are exact before the final normalization, yet the observed ratios are still far from the proposed limits. The right-tail test uses a two-point random variable to isolate the mean-dependent coefficient. Neither is numerical verification of the asymptotics. The other two new programs exhaust small cases and test model assumptions. The arguments in the linked notes carry the general claims.
+The [test suite](../REPRODUCE.md) includes a separate check for each of these first four reports. The transport calculations at sizes through 64 are exact before the final normalization, yet the observed ratios are still far from the proposed limits. The right-tail test uses a two-point random variable to isolate the mean-dependent coefficient. Neither is numerical verification of the asymptotics. The other two new programs exhaust small cases and test model assumptions. The arguments in the linked notes carry the general claims.
