@@ -1,4 +1,4 @@
-# Worst-rank selection under arbitrary bounded densities
+# Selection under bounded densities
 
 **Proposed proofs, 8 December 2026.** For the stable first-pivot algorithm and the stable first-middle-last median-of-three algorithm, the general upper bound for Hoare's Find survives arbitrary i.i.d. noise with a density cap. This part of the [Fouz–Kufleitner–Manthey–Zeini Jahromi conjecture, §7](https://arxiv.org/pdf/0904.3898#page=21) behaves differently from [sorting and selection of the median](smoothed.md). The latter is a question about a smaller, rank-specific upper bound.
 
@@ -24,7 +24,17 @@ Fix $`n\ge2`$ and arbitrary $`s_i\in[0,1]`$. Let $`X_i=s_i+\xi_i`$ for independe
 
 The constant is absolute. The maximum is **inside** the expectation. The result holds for every rule choosing a pivot value between the current first and last values, by the [deterministic comparison with two first-pivot runs](noise-progress.md#4-endpoint-domination-for-sorting-and-selection) and reversal of the shifts. The probabilistic proof below only has to treat the first pivot. It does not assume that the positions chosen along a search path remain independent after that path is revealed.
 
-For $`\phi\le n`$ this has the sharp worst-case order for both named algorithms, since $`q\asymp\phi/(1+\phi)`$ and uniform noise of width $`d=1/\phi`$ gives the [first-pivot lower bound, Theorem 2.1](https://arxiv.org/pdf/0904.3898#page=7) and [median-of-three lower bound, Theorem 5.1](https://arxiv.org/pdf/0904.3898#page=18). If $`\phi>n`$ take the quadratic ceiling and use the lower bound at cap $`n`$, an admissible density for the larger cap.
+**Sharpness for a fixed target.** Take both suprema below over shifts $`s\in[0,1]^n`$ and common noise densities $`f\le\phi`$. For every stable rule $`P`$ taking a pivot between the current endpoint values, inclusive, the proposed sharp order is
+
+```math
+\sup_{s,f}\mathbb E F_P(X,n)
+\asymp
+\sup_{s,f}\mathbb E\max_{1\le k\le n}F_P(X,k)
+\asymp
+n+nq\min\{n,\sqrt{n\phi}\}.
+```
+
+The constants are absolute. For the upper bound combine (1) with the quadratic ceiling, observing that the ceiling is needed only when $`\phi>n`$, so $`q=1`$. The [lower bound in §9](#9-a-fixed-target-already-attains-the-worst-order) uses uniform noise and asks for the maximum key. No choice of rank after perturbation is needed for that bound. Compare the published uniform-noise results for the [first pivot, Theorem 2.1](https://arxiv.org/pdf/0904.3898#page=7) and [median of three, Theorem 5.1](https://arxiv.org/pdf/0904.3898#page=18).
 
 ## 2. Block estimate for the first pivot
 
@@ -272,7 +282,7 @@ Once again at least half of the first $`T`$ positions and half of all positions 
 
 The three high-probability estimates of §5 therefore still hold, with the count estimate using $`\phi\le1`$. In particular the sample median is in $`[h-\delta,h+\delta]`$ and the cost after the prefix is $`O(n\log n)`$ except with probability $`O(n^{-4})`$.
 
-Before the end of the prefix, any pivots outside $`[h-w,h+w]`$ on this event belong to the two record processes of §5 at these wider cutoffs. The record proof still applies, since $`h-w\le m+r`$ and $`h+w\ge m-r`$. In particular a lower-record argument $`v_i`$ above $`m`$ now lies in $`[m,m+r]`$, and the reflected statement holds for upper records. The expected number of these possible pivots is $`O(\log n)`$.
+Before the end of the prefix, any pivots outside $`[h-w,h+w]`$ on this event belong to the two record processes of §5 at these wider cutoffs. The record proof still applies. Since $`m\le h\le m+1`$ and $`w=\tau+\delta`$, we have $`h-w\le m+r`$ and $`h+w\ge m+1-r=m+\tau`$. In particular a lower-record argument $`v_i`$ above $`m`$ now lies in $`[m,m+r]`$, and the reflected statement holds for upper records. The expected number of these possible pivots is $`O(\log n)`$.
 
 The pivots **inside** the wider interval are contained in an increasing and a decreasing subsequence of the first $`T`$ positions, plus possibly one terminal pivot. By the simplex calculation of §2, the probability of a monotone subsequence of length $`j`$ in the interval in either specified direction is at most
 
@@ -306,3 +316,26 @@ While any intact pair remains, consider the earliest such block. Both current en
 The [finite check](../code/noise_domination.py) minimizes the cost separately for each target over all admissible endpoint rules, for all permutations through size eight. It also counts the cost of the greedy choices from §6, stopping when the endpoints cease to be strictly on their **initial** side of the target. The [computed minimum](../results/noise-domination.txt) always covers that charge. The pathwise argument in §6 explains why the cutoff can only move faster for the greedy choice while both arms survive.
 
 Continuing the charge when both endpoints move to the other side can fail. In zero-based ranks take the list $`(0,5,2,4,3,6,1)`$ and target 4. Always choosing the nearer endpoint while both endpoints are on the same side charges $`6+4+2=12`$ for pivots 1, 5 and 3. An allowed rule picks 0 first and then 4 between the new endpoints 5 and 1, spending only $`6+5=11`$. This change of sides never occurs during the charged part of the two-arm construction.
+
+## 9. A fixed target already attains the worst order
+
+[Fouz et al., proof of Theorem 5.1](https://arxiv.org/pdf/0904.3898#page=18) already use two sloping ends with a high central block for the median-of-three lower bound. We adapt that construction to the marked pairs of §7. This gives a direct proof for every pivot rule between the endpoints, with the maximum key as the target for every width. Fix $`d=1/\phi>0`$ and use independent uniform noises on $`[0,d]`$. Set
+
+```math
+B=\min\{n,\sqrt{n/d}\},\qquad H=640/B,\qquad
+t=\lfloor n/40\rfloor,\qquad W=1/4.
+```
+
+The first partition costs $`n-1`$, which suffices if $`B < 5120`$. Otherwise $`t\ge n/80`$ and $`W/H=B/2560\ge2`$. Place $`t`$ keys on each end with shifts $`jW/t`$, $`0\le j < t`$, read from the outside inward. All interior keys have shift one. Call an interior key above $`d+1/2`$ an anchor. Its value exceeds every arm value, and the number $`A`$ of anchors satisfies
+
+```math
+\mathbb E A=(n-2t)\min\{1,1/(2d)\}\ge(19/40)nq.
+```
+
+In each complete width-$`H`$ block of $`[0,W]`$ starting at $`u`$, seek one key from each arm with shift in $`[u,u+H/4)`$ and noise at least $`d-H/4`$. Mark one pair if both exist. Each arm has at least $`nH/80-1\ge7nH/640`$ candidates, each successful with probability $`\min(1,H/(4d))`$. If this probability is below one, the expected number of successes per arm in the block is at least $`7nH^2/(2560d)\ge7\cdot640^2/2560`$. Independence and the bound $`(1-p)^m\le e^{-mp}`$ therefore give an absolute positive lower bound for success on both arms. There are $`\lfloor W/H\rfloor`$ complete blocks. The number $`J`$ of marked pairs satisfies $`\mathbb E J=\Omega(B)`$ and is independent of $`A`$.
+
+On every realization, $`F_P(X,n)\ge AJ`$. This is automatic if there is no anchor. Otherwise, while an intact pair remains, let $`u`$ be the start of the earliest block with such a pair. By stability the current endpoints precede or coincide with those two keys in the inward order. Their values are at most $`d+u+H/4`$. Every marked key in a later block is at least $`d+u+3H/4`$. Thus the pivot lies below all anchors and all later marked keys. Searching for the maximum retains them in the larger-value child. At most one intact pair can break per partition, and each such partition compares the pivot with every anchor. The path cannot terminate while a pair survives. This proves the deterministic bound for any allowed pivot choice.
+
+Taking expectations gives $`\Omega(nqB)`$, which together with the first partition proves §1. This construction works even when anchors are rare. It uses their expected number directly.
+
+The [finite check](../code/noise_domination.py) tests the deterministic charge on permutations through size eight. It uses each feasible common arm length, takes interior keys above both arms as anchors and forms successive pairs whose two values exceed both preceding arm prefixes. It compares their charge with the minimum cost over all admissible strategies for the maximum. These [counts](../results/noise-domination.txt) test the path argument only.

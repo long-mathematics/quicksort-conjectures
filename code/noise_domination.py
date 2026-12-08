@@ -56,7 +56,26 @@ def greedy_charge(order, target, *, switch=False):
             return charge
 
 
+def pair_charge(order, t):
+    """Section 9 of notes/noise-find.md, with arms read from the outside in."""
+    left, right = order[:t], order[:-t-1:-1]
+    ceiling = max(max(left), max(right))
+    anchors = sum(x > ceiling for x in order[t:-t])
+    # After each pair the cutoff dominates both prefixes up to the marks.
+    # Stop when either arm has no eligible key left.
+    cutoff, pairs = -1, 0
+    for _ in range(t):
+        a = next((x for x in left if x > cutoff), None)
+        b = next((x for x in right if x > cutoff), None)
+        if a is None or b is None:
+            break
+        cutoff = max(a, b)
+        pairs += 1
+    return anchors, pairs
+
+
 if __name__ == "__main__":
+    cases = positive = multiple = 0
     for n in range(1, 9):
         orders = 0
         for order in permutations(range(n)):
@@ -66,8 +85,17 @@ if __name__ == "__main__":
             assert max(worst[1:]) <= max(first[1:]) + max(last[1:])
             for target in range(n):
                 assert greedy_charge(order, target) <= best[target + 1]
+            for t in range(1, (n + 1)//2):
+                anchors, pairs = pair_charge(order, t)
+                assert anchors * pairs <= best[n]  # index n selects local rank n-1
+                cases += 1
+                positive += anchors * pairs > 0
+                multiple += anchors > 0 and pairs >= 2
             orders += 1
         print(f"n={n}: {orders} sorting orders and {n * orders} selection targets passed (upper and greedy lower bounds)")
+    assert multiple > 0
+    print(f"Maximum selection: {cases} arm splits, {positive} positive charges, "
+          f"{multiple} with at least two pairs and an anchor.")
     # An attempted extension that lets the two endpoints switch sides fails.
     order = (0, 5, 2, 4, 3, 6, 1)
     assert greedy_charge(order, 4, switch=True) == 12

@@ -6,4 +6,5 @@ n=5: 120 sorting orders and 600 selection targets passed (upper and greedy lower
 n=6: 720 sorting orders and 4320 selection targets passed (upper and greedy lower bounds)
 n=7: 5040 sorting orders and 35280 selection targets passed (upper and greedy lower bounds)
 n=8: 40320 sorting orders and 322560 selection targets passed (upper and greedy lower bounds)
+Maximum selection: 137790 arm splits, 67790 positive charges, 7364 with at least two pairs and an anchor.
 Switching sides fails at n=7: greedy charge 12, optimal cost 11.
