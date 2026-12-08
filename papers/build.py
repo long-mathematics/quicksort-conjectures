@@ -9,7 +9,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "output"
-PAPERS = ("left-tail", "sign-changes")
+PAPERS = ("left-tail", "sign-changes", "convergence-rates")
 
 
 def require(test, message):

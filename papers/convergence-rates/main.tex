@@ -1,0 +1,857 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153E56}
+\definecolor{accent}{HTML}{006568}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Sharp Kolmogorov and Wasserstein Rates for Quicksort},pdfauthor={Christopher D. Long}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}C. D. Long}
+\fancyhead[R]{\small\color{ink}Convergence rates for Quicksort}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb Z}
+\title{\bfseries\color{ink}Sharp Kolmogorov and Wasserstein\\Rates for Quicksort}
+\author{Christopher D. Long}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the centered Quicksort comparison count divided by the input size
+$n$, we prove that the Kolmogorov distance and every Wasserstein
+distance of fixed finite order to the limiting law are asymptotic to
+positive constants times $(\log n)/n$. This establishes the rates
+proposed by Fill and Janson. We identify the constants in terms of the
+limiting density and obtain uniform first corrections for both the
+distribution function and the lattice probabilities. A martingale
+coupling determines the Fourier correction. To control optimal
+transport in the tails, we extract a smooth component at a random
+scale with a bounded inverse moment.
+\end{abstract}
+
+\section{The rate problem}
+
+Let $C_n$ count the key comparisons in Hoare's Quicksort~\cite{Hoare}
+on $n$ distinct keys. At each call on at least two keys a fresh uniform pivot is
+compared once with every other key in the sublist. Put $C_0=0$ and
+write
+\[
+ H_n=\sum_{j=1}^n j^{-1},\qquad \mu_n=\E C_n=2(n+1)H_n-4n,\qquad
+ Y_n=(C_n-\mu_n)/n\quad(n\ge1).
+\]
+The mean follows from the split recurrence \cite[(1.1)]{FJ}.
+All logarithms are natural. By R\'egnier~\cite[Theorem~1]{Reg} and
+R\"osler~\cite[Theorems~2.1 and 3.1]{Ros}, $Y_n$ converges in law
+to a centered variable $Z$ satisfying
+\begin{equation}\label{eq:fixed}
+ Z\ \overset d=\ UZ_1+(1-U)Z_2+g(U),\qquad
+ g(u)=1+2u\log u+2(1-u)\log(1-u).
+\end{equation}
+Here $U$ is uniform on $(0,1)$ and $Z_1,Z_2$ are copies of $Z$, all
+independent. Take $0\log0=0$. Write $F$ for the distribution function
+of $Z$ and $f$ for its density. We use that $f$ is strictly positive on
+$\R$ and that both $f$ and its characteristic function are Schwartz
+functions \cite[Theorems~2.9 and 3.1, Corollary~4.2]{Smooth}.
+
+Let $d_{\rm KS}$ denote the supremum distance between distribution
+functions. For $1\le p<\infty$ write $W_p(X,Y)$ for the infimum
+of $\|X'-Y'\|_p$ over all couplings of the two laws. This is the
+metric $d_p$ of Fill and Janson~\cite{FJ}. On the line the quantile
+coupling attains the infimum simultaneously for all such $p$
+\cite[Theorems~I and IX]{Dall}, \cite[author version, p.~2]{FJ}.
+It suffices to apply the result to bounded truncations and pass
+to the limit in $L^p$, since truncation preserves quantile order.
+We use generalized inverses
+$G^{-1}(u)=\inf\{x:G(x)\ge u\}$, $0<u<1$.
+
+\begin{theorem}\label{thm:rates}
+Set $r_n=(\log n)/n$ and $x_m=(m-\mu_n)/n$. Uniformly in $x\in\R$
+and $m\in\Z$, respectively,
+\begin{align}
+ \Pr(Y_n\le x)&=F(x)-r_n f'(x)+o(r_n),\label{eq:cdf}\\
+ n\Pr(C_n=m)&=f(x_m)-r_n f''(x_m)+o(r_n).\label{eq:mass}
+\end{align}
+In particular, for each fixed $1\le p<\infty$,
+\begin{align}
+ \lim_{n\to\infty}\frac{d_{\rm KS}(Y_n,Z)}{r_n}
+   &=\|f'\|_\infty,\label{eq:ks}\\
+ \lim_{n\to\infty}\frac{W_p(Y_n,Z)}{r_n}
+   &=\left(\int_{\R}\left|\frac{f'(x)}{f(x)}\right|^p
+                                  f(x)\dd x\right)^{1/p}.\label{eq:wp}
+\end{align}
+Both constants are finite and strictly positive.
+\end{theorem}
+
+\paragraph{Previous work.}
+Fill and Janson \cite[printed pp.~2--3 of the revised manuscript]{FJ}
+proved an $O(n^{-1/2})$ upper bound for each $W_p$ and a lower bound
+of order $r_n$ for $p\ge2$. For $d_{\rm KS}$ their upper bound was
+$O_\varepsilon(n^{-1/2+\varepsilon})$ for every $\varepsilon>0$.
+Neininger and R\"uschendorf~\cite[Theorem~1.1]{NR} obtained order
+$r_n$ in the Zolotarev metric $\zeta_3$ after matching variances.
+Their Corollaries~3.3--3.4 also bound characteristic functions and
+distances after smoothing. Neininger and Straub~\cite[Section~4.1,
+(22)]{NS} give the corresponding upper bound for $\zeta_s$,
+$2<s\le3$.
+Citing Neininger and R\"uschendorf's 2002 result, Fill and Janson
+proposed order $r_n$ for
+both $W_p$ and $d_{\rm KS}$ in the revised introduction. Their
+earlier preprint~\cite[pp.~2--3]{FJearly} discusses the
+$n^{-1/2}$ scale instead.
+Equations \eqref{eq:ks} and \eqref{eq:wp} give leading constants
+for the normalization used in the revised question.
+
+Bollob\'as, Fill and Riordan~\cite[Theorem~1 and the following sentence]{BFR}
+answered the local limit question in \cite[Open Problem~6.2]{FJ}.
+They obtained a uniform absolute error $O(n^{-19/18}\log n)$ in the
+approximation of each probability by $f(x_m)/n$.
+Equation \eqref{eq:mass} identifies the next term, of order
+$(\log n)/n^2$ in the probabilities. It gives an absolute error
+estimate even where the leading density is small.
+
+There is also a natural coupling from successive insertions in a
+binary search tree. For normalization by $n+1$, Bindjeme and
+Fill~\cite[Theorem~1.4]{BF} computed its exact mean square error.
+Neininger~\cite[Theorem~1.1]{Nei} proved a central limit theorem for
+the residual and Fuchs~\cite[Theorem~1]{Fuchs} gave its absolute moment
+asymptotics. The norm of the residual in that coupling has order
+$\sqrt{r_n}$. Minimizing over couplings changes the order.
+
+\paragraph{Proof strategy.}
+The martingale residual is conditionally centered. Its variance yields
+a first variation of the characteristic function, which we control up
+to the edge of the lattice frequency interval. Inversion gives
+\eqref{eq:cdf}--\eqref{eq:ks}. The CDF expansion then identifies the
+displacement at each fixed quantile. Integrating the displacement
+requires a separate estimate near the endpoints of the quantile
+interval. Sections~\ref{sec:smoothing}--\ref{sec:transport} establish
+that estimate by smoothing a centered perturbation with the other
+child of a split. All constants may depend on fixed moment orders.
+
+\section{The tree martingale and its residual}\label{sec:tree}
+
+Use the number of external slots $N=n+1$ as size and put
+\[
+ M_N=\frac{C_{N-1}-\mu_{N-1}}{N},\qquad
+ L_N=1+\log N,\qquad s_N=L_N/N,\qquad N\ge1 .
+\]
+For $N\ge2$ take $j$ uniform on $\{1,\ldots,N-1\}$, $k=N-j$,
+$a=j/N$, $b=k/N$. The split recurrence is
+\begin{equation}\label{eq:split}
+ M_N\ \overset d=\ aM_j+bM_k'+c_N(j),\qquad
+ c_N(j)=\frac{N-2+\mu_{j-1}+\mu_{k-1}-\mu_{N-1}}{N},
+\end{equation}
+with independent children conditional on the split. Uniformly in $j$,
+$c_N(j)=g(a)+O(N^{-1})$, since
+$\mu_{j-1}=2j\log j+(2\gamma-4)j+O(1)$ also holds for $j=1$,
+where $\gamma$ is Euler's constant.
+
+\begin{lemma}\label{lem:residual}
+There is a coupling $Z=M_N+D_N$ with
+\begin{equation}\label{eq:residual}
+ \E[D_N\mid M_N]=0,\qquad
+ \|D_N\|_q=O_q(\sqrt{s_N})\quad(2\le q<\infty),\qquad
+ \E D_N^2=\frac{2\log N}{N}+O(N^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the estimates directly to keep track of the conditioning.
+Grow a random binary search tree by inserting at a uniformly chosen
+external slot each time. The ranks of successive insertions are
+independent and uniform on the available ranks, so each finite
+relative order is uniform. Each key contributes one comparison per
+ancestor. The internal path length thus has law $C_{N-1}$, also
+seen by splitting at the root. Write $\mathcal F_N$ for the history
+with $N$ external slots and $T_N$ for the next insertion depth,
+starting with the empty tree at depth zero.
+
+The sum of external depths equals the internal path length plus
+$2(N-1)$, since one insertion increases the two sums by $T_N+2$
+and $T_N$, respectively. Thus $\E[T_N\mid\mathcal F_N]$ is that
+external sum divided by $N$. Centering the update gives
+R\'egnier's martingale \cite[Proposition~3]{Reg} with increments
+\[
+ M_{N+1}-M_N=\frac{T_N-\E[T_N\mid\mathcal F_N]}{N+1}.
+\]
+The sum of $z^{\rm depth}$ over external slots increases by
+$(2z-1)z^{T_N}$. Taking expectations and dividing by the new
+slot count gives
+\[
+ \E z^{T_N}=\prod_{j=1}^{N-1}\left(1+\frac{2(z-1)}{j+1}\right).
+\]
+Thus $T_N$ has the law of a sum of independent Bernoulli variables
+of total mean $O(L_N)$. Its centered $L^q$ norm is $O_q(\sqrt{L_N})$.
+Indeed, in an even moment of order $2l\ge q$ each surviving term
+has at most $l$ distinct factors, each occurring at least twice.
+Each absolute centered moment of a Bernoulli variable of order at
+least two is at most its mean. Summing gives $O_l(L_N^l)$.
+Conditional centering costs at most a further factor two.
+
+For a partial martingale sum $V$ and its next difference $W$ we use
+\[
+ \|V+W\|_q^2\le \|V\|_q^2+(q-1)\|W\|_q^2.
+\]
+For completeness, differentiate
+$(\E|V+tW|^q+\varepsilon)^{2/q}$ twice. The derivative at zero
+vanishes by conditioning. The second derivative is at most
+$2(q-1)\|W\|_q^2$ by discarding the nonpositive term and applying
+H\"older's inequality to $\E(|V+tW|^{q-2}W^2)$. Integrate twice
+on $[0,1]$ and let $\varepsilon\downarrow0$. Iteration bounds the
+squared norm of every finite tail starting at $N$ by
+\[
+ C_q\sum_{j\ge N}\frac{L_j}{(j+1)^2}=O_q(s_N).
+\]
+The martingale converges in each such $L^q$ to a variable with the
+known limit law. Call it $Z$. Conditioning the limit gives the first
+two assertions of \eqref{eq:residual}.
+
+Finally $\Var T_j=2\log j+O(1)$ by the product formula, and
+$\Var(\E[T_j\mid\mathcal F_j])=\Var M_j=O(1)$ by the external-depth
+identity and the preceding norm bound. Orthogonality gives
+\[
+ \E D_N^2=\sum_{j\ge N}\frac{2\log j+O(1)}{(j+1)^2}
+ =\frac{2\log N}{N}+O(N^{-1}),
+\]
+as claimed.
+\end{proof}
+
+This also follows by subtracting $\Var M_N$ from
+$\Var Z=7-2\pi^2/3$ using \cite[(1.2)--(1.3)]{FJ}, or from
+\cite[Theorem~1.4]{BF}. The $O(1/n)$ variance remainder printed in
+\cite[Proposition~3, p.~340]{Reg} omits the logarithmic term.
+Only the martingale assertion of that proposition is used here.
+
+\section{First variation of the characteristic function}\label{sec:variation}
+
+Use the Fourier convention $\widehat{\mu}(t)=\int e^{itx}\dd\mu(x)$.
+Write $\phi_N,\phi$ for the characteristic functions of $M_N,Z$
+respectively, and set
+\[
+ B_N(t)=\frac{\phi_N(t)-\phi(t)}{s_N}.
+\]
+We first determine this difference at fixed frequency. Uniform control
+of high frequencies will be a separate step.
+
+\begin{lemma}\label{lem:variation}
+For all $N,t$ we have $|B_N(t)|\le Ct^2$. For each fixed $t\in\R$,
+\[
+ B_N(t)\longrightarrow t^2\phi(t).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:residual},
+$s_N B_N(t)=\E[e^{itM_N}(1-e^{itD_N}+itD_N)]$.
+Bounding the second-order remainder gives the first assertion. Expanding
+one order further yields, uniformly in $N$,
+\begin{equation}\label{eq:small}
+ B_N(t)=\frac{t^2\E D_N^2}{2s_N}+O(|t|^3).
+\end{equation}
+Indeed, $\E|D_N|^3=O(s_N^{3/2})$ and
+$\E[|M_N|D_N^2]\le\|M_N\|_2\|D_N\|_4^2=O(s_N)$.
+The functions $B_N$ are equicontinuous on compact intervals.
+Differentiating the same expectation bounds $s_N|B_N'(t)|$ by
+$t^2\E[|M_N|D_N^2]/2+|t|\E D_N^2$.
+
+With $\E_j$ denoting the uniform split average, put
+\[
+ R_N(t)=\E_j e^{it c_N(j)}\phi(at)\phi(bt)-\phi(t).
+\]
+For every $h\ge0$,
+\begin{equation}\label{eq:quad}
+ |R_N(t)|\le C_h N^{-1}(1+|t|)^{-h}.
+\end{equation}
+Replacing $c_N(j)$ by $g(a)$ costs $O(|t|/N)$ times a rapidly
+decreasing bound because $\max(a,b)\ge1/2$. The remaining error is
+the quadrature error for
+$w(u)=e^{itg(u)}\phi(ut)\phi((1-u)t)$ on $[0,1]$, by \eqref{eq:fixed}.
+It is bounded by $C N^{-1}(\|w\|_\infty+\int_0^1|w'(u)|\dd u)$,
+by comparison on each mesh interval and adjusting the endpoints and
+normalizing factor. The parenthesis decays faster than any inverse
+power of $|t|$. Each differentiated term has a factor $\phi$ or
+$\phi'$ at the larger argument, and $\int_0^1|g'(u)|\dd u<\infty$.
+
+Subtracting the product of the two limiting transforms in
+\eqref{eq:split}, one factor at a time, gives
+\begin{equation}\label{eq:rec}
+ B_N(t)=\frac{R_N(t)}{s_N}+\E_j e^{it c_N(j)}
+ \left\{\frac{L_j}{aL_N}B_j(at)\phi_k(bt)
+       +\frac{L_k}{bL_N}\phi(at)B_k(bt)\right\}.
+\end{equation}
+Replace each occurrence of $B_m(v)$ in this identity by $v^2\phi(v)$.
+For fixed $t$ the resulting discrepancy tends to zero. Indeed,
+$R_N(t)/s_N\to0$ by \eqref{eq:quad}. Couple the split to $U$ by
+$j=1+\lfloor(N-1)U\rfloor$. Almost surely $a\to U$, $b\to1-U$,
+both indices diverge and $L_j/L_N,L_k/L_N\to1$.
+The characteristic functions converge uniformly on compact sets by
+\eqref{eq:residual}. The two substituted terms have sum of absolute
+values at most $t^2(a+b)$, and the expectation tends to
+$t^2\phi(t)$ by \eqref{eq:fixed}.
+
+Let $H(0)=0$ and
+$H(t)=\limsup_{N\to\infty}|B_N(t)/t^2-\phi(t)|$ for $t\ne0$.
+This function is bounded, and \eqref{eq:small} and \eqref{eq:residual}
+give $H(t)\to0$ at zero. Subtract the substituted equation from
+\eqref{eq:rec} and divide by $t^2$. The coefficients of the two
+normalized child errors are bounded in modulus by $aL_j/L_N\le a$
+and $bL_k/L_N\le b$. For almost every $U$ the child arguments tend
+to nonzero limits when $t\ne0$. Equicontinuity on compact sets away
+from zero allows us to use these limiting arguments in taking upper
+limits. The errors are uniformly bounded, so reverse Fatou gives
+\[
+ H(t)\le 2\int_0^1 uH(ut)\dd u .
+\]
+Iterate with independent multipliers of density $2u$ on $(0,1)$.
+Their product tends almost surely to zero, for instance because
+infinitely many multipliers are below $1/2$. Bounded convergence
+now gives $H(t)=0$.
+\end{proof}
+
+\section{Uniform Fourier bounds and inversion}\label{sec:inversion}
+
+\begin{lemma}\label{lem:band}
+For every $h\ge0$ there is a finite constant $C_h$ such that
+\[
+ |\phi_N(t)|+|B_N(t)|\le C_h(1+|t|)^{-h},
+ \qquad |t|\le\pi N,\quad N\ge1.
+\]
+\end{lemma}
+
+\begin{proof}
+The constraint $|t|\le\pi N$ passes to both children since
+$|at|\le\pi j$ and $|bt|\le\pi k$.
+
+\paragraph{Excluding large peaks.}
+Take $A=4\pi$. For some $\rho<1$,
+$|\phi_N(t)|\le\rho$ on $A\le|t|\le2A$, $|t|\le\pi N$.
+For large $N$ use compact uniform convergence and $|\phi(t)|<1$
+away from zero, since $Z$ has a density. Every remaining nonempty
+band has $N\ge4$. The support of $C_3$ contains 2 and 3. Taking an
+extreme pivot propagates a consecutive pair of costs to each larger
+size. Thus modulus one requires $t/N\in2\pi\Z$, impossible here.
+Compactness handles the finitely many remaining sizes.
+
+Induction on $N$ gives the same bound on $A\le|t|\le\pi N$.
+Above $2A$ the larger child has argument of magnitude at least $A$,
+so take absolute values in the transform recurrence from \eqref{eq:split}.
+Set
+\[
+ D(R)=\sup\{|\phi_N(t)|:N\ge1,\ R\le |t|\le\pi N\}.
+\]
+For $R>2A$ the larger argument is at least $R/2$ in magnitude.
+When $|t|\ge R$, the smaller one has magnitude below $A$ for
+at most a fraction $2AN/(R(N-1))\le4A/R$ of the splits, by counting
+the integers at both ends. Consequently
+\[
+ D(R)\le D(R/2)(\rho+4A/R).
+\]
+The nonincreasing function $D$ has a limit bounded by $\rho$ times
+itself, so $D(R)\to0$.
+
+\paragraph{Bootstrapping the decay.}
+Let $m=\min(j,k)$, $v=mt/N$. Uniformly over the allowed frequencies,
+\[
+ E_N(t):=\E_j\max\{|\phi_m(v)|,|\phi(v)|\}\longrightarrow0
+ \qquad (|t|\to\infty).
+\]
+Indeed, $|v|<T$ has probability at most $4T/|t|$. On the complement
+use $D(T)+\sup_{|u|\ge T}|\phi(u)|$, then let $T\to\infty$.
+
+For fixed $h$ let $P_K$ be the maximum of $(1+|t|)^h|\phi_N(t)|$
+on the indicated intervals for $1\le N\le K$. At large $|t|$
+the larger child in \eqref{eq:split} gives the bound
+$2^h P_K E_N(t)$ for this weighted modulus. Choose a fixed
+threshold so the coefficient of $P_K$ is at most $1/2$.
+Below the threshold the bound is independent of $K$. Hence $P_K$
+is bounded uniformly, proving the claim for $\phi_N$.
+
+Define $Q_K$ analogously for $B_N$. In \eqref{eq:rec} the terms
+involving a $B$ argument of magnitude at least $|t|/2$ contribute
+at most $2^{h+2}Q_KE_N(t)$ after weighting. This allows a factor two
+for $1/a$ or $1/b$ and counts both terms at an equal split.
+For a smaller $B$ argument use $|B_j(at)|/a\le Ca t^2$ or its
+counterpart. Its companion transform at the larger argument has
+the decay just proved or the Schwartz bound. With exponent $h+2$
+these contributions are bounded after weighting. The forcing term
+is controlled by \eqref{eq:quad}, and bounded frequencies by
+Lemma~\ref{lem:variation}. Again absorb the coefficient of $Q_K$
+above a fixed threshold. All bounds are independent of $K$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cdf}--\eqref{eq:ks}]
+Write $I_N=[-\pi N,\pi N]$. By the two lemmas, $B_N$ restricted
+to $I_N$ and extended by zero converges to $t^2\phi(t)$ in both
+$L^1(\dd t)$ and $L^1(\dd t/|t|)$, using $|B_N(t)|\le Ct^2$ at zero.
+The signed density $f-s_N f''$ has transform
+$\psi_N(t)=(1+s_N t^2)\phi(t)$. In particular
+\begin{equation}\label{eq:inv}
+ \int_{I_N}|\phi_N(t)-\psi_N(t)|(1+|t|^{-1})\dd t=o(s_N).
+\end{equation}
+The integral of $|\psi_N|$ outside $I_N$, with the same weight,
+is $o(s_N)$ by rapid decay. For $y_m=(m-\mu_{N-1})/N$, lattice
+inversion gives
+\[
+ N\Pr(C_{N-1}=m)=\frac1{2\pi}\int_{I_N}e^{-ity_m}\phi_N(t)\dd t
+ = f(y_m)-s_N f''(y_m)+o(s_N)
+\]
+uniformly in $m$. In particular the largest atom is $O(N^{-1})$.
+
+For CDF inversion, let $\widetilde M_N$ be $M_N$ plus
+independent uniform noise on $[-1/(2N),1/(2N)]$. Its CDF differs
+from that of $M_N$ by at most the largest atom, since the cells
+have disjoint interiors. Its transform is $\phi_N(t)J_N(t)$ with
+$J_N(t)=\sin(t/(2N))/(t/(2N))$ and $J_N(0)=1$.
+On $I_N$, inserting this factor costs at most
+\[
+ \int_{I_N}|\phi_N(t)|\,|1-J_N(t)|\frac{\dd t}{|t|}
+ \le \frac{C}{N^2}\int_{I_N}|t|\,|\phi_N(t)|\dd t=O(N^{-2}).
+\]
+Outside $I_N$ write $t=2\pi Nl+u$, $u\in I_N$, $l\in\Z\setminus\{0\}$.
+Lattice spacing implies $|\phi_N(t)|=|\phi_N(u)|$, even though the
+lattice is shifted. Since $|t|\ge\pi N|l|$,
+\[
+ \frac{|J_N(t)|}{|t|}=\frac{2N|\sin(u/(2N))|}{t^2}
+ \le\frac{|u|}{\pi^2N^2l^2}.
+\]
+Summing over $l$ gives another $O(N^{-2})$ by Lemma~\ref{lem:band}.
+
+The CDF of $\widetilde M_N$ minus $F-s_N f'$ is continuous and
+integrable by equality of total masses and finite absolute first
+moments. Integration by parts gives its transform off zero as
+$(\phi_N J_N-\psi_N)/(-it)$. The preceding estimates and
+\eqref{eq:inv} bound its $L^1$ norm by $o(s_N)$. Fourier inversion
+and the $O(N^{-1})$ cost of removing the noise yield
+\[
+ \Pr(M_N\le x)=F(x)-s_N f'(x)+o(s_N)
+\]
+uniformly on the line.
+
+Finally $N=n+1$, $y_m=(n/N)x_m$, $Y_n=(N/n)M_N$ and
+$s_N/r_n\to1$. Replacing $x$ by $(n/N)x$ in $F,f,f',f''$
+costs $O(1/n)$ uniformly, by the mean value theorem and boundedness
+of $x$ times each derivative involved. The mass prefactor changes by
+$n/N$. This proves \eqref{eq:cdf} and \eqref{eq:mass}.
+Taking the supremum gives \eqref{eq:ks}, with a finite positive
+constant because $f$ is Schwartz and nonconstant.
+\end{proof}
+
+\section{Smoothing a centered perturbation}\label{sec:smoothing}
+
+The expansion \eqref{eq:cdf} determines the first displacement of each
+fixed interior quantile. Integrating those displacements requires control
+near both ends of the quantile interval. We obtain that control by proving
+an order bound in every finite Wasserstein distance. The key is to smooth
+one child of a split by the other. Centering then makes the transport cost
+quadratic in the size of the perturbation.
+
+Fix $1\le p<\infty$ and let $S$ have probability density
+\[
+ h(x)=c_m(1-x^2)_+^m,\qquad m=\lceil p\rceil+2 .
+\]
+Constants denoted by $C_p$ may change at each occurrence and use this
+particular choice of $m$.
+
+\begin{lemma}\label{lem:bump}
+If $D\in L^{2p}$ is centered and independent of $S$, then
+\begin{equation}\label{eq:bump}
+ W_p(S,S+D)\le C_p\|D\|_{2p}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $|D|\le 1/2$ almost surely. Let $G$ be the distribution
+function of $S$. For $|d|\le1/2$ set
+\[
+ A_d(x)=G(x-d)-G(x)+dh(x),\qquad B_d(x)=h(x)+h(x-d).
+\]
+The maximum of $h$ between $x$ and $x-d$ is at most $C_pB_d(x)$.
+Indeed, if the segment crosses zero, both endpoints lie in
+$[-1/2,1/2]$, where $h$ is bounded below by a positive constant.
+Otherwise use monotonicity on each side of zero.
+Since $|h'|\le C_p h^{1-1/m}$, Taylor's formula gives
+\[
+ |A_d(x)|\le C_p |d|^2 B_d(x)^{1-1/m}.
+\]
+Consequently
+\begin{equation}\label{eq:weighted}
+ \int_{\R}\frac{|A_d(x)|^p}{B_d(x)^{p-1}}\dd x
+ \le C_p|d|^{2p}\int_{-3/2}^{3/2} B_d(x)^{1-p/m}\dd x
+ \le C_p |d|^{2p}.
+\end{equation}
+Here and below a quotient is set to zero where both numerator and
+denominator vanish. The exponent $1-p/m$ is positive.
+
+Write $G_1(x)=\E G(x-D)$ and $h_1(x)=\E h(x-D)$.
+By centering, $G_1-G=\E A_D$. At each $x$, H\"older's inequality gives
+\[
+ |\E A_D|^p\le(\E B_D)^{p-1}
+                  \E\left(\frac{|A_D|^p}{B_D^{p-1}}\right),
+\]
+with the ordinary triangle inequality when $p=1$. Since $\E B_D=h+h_1$,
+integration and \eqref{eq:weighted} yield
+\[
+ \int_{\R}\frac{|G_1-G|^p}{(h+h_1)^{p-1}}\dd x
+ \le C_p\,\E |D|^{2p}.
+\]
+
+For $0<v<1$ put $G_v=(1-v)G+vG_1$, $h_v=G_v'$ and $Q_v=G_v^{-1}$,
+where inverses of distribution functions are left quantiles.
+The positivity set of $h_v$ is an interval. It is the union of $(-1,1)$
+and $(d-1,d+1)$ over $d$ in the support of $D$. Indeed strict inclusion
+of a point in a translated interval persists in a neighborhood of $d$
+of positive probability, and all these intervals meet $(-1,1)$.
+Thus for $0<u<1$ implicit differentiation gives
+\[
+ \partial_v Q_v(u)=\frac{(G-G_1)(Q_v(u))}{h_v(Q_v(u))}.
+\]
+Changing variables $u=G_v(x)$ and using
+$h_v\ge\min(v,1-v)(h+h_1)$, we get
+\[
+ \|\partial_v Q_v\|_{L^p(0,1)}^p
+ =\int_{\R}\frac{|G_1-G|^p}{h_v^{p-1}}\dd x
+ \le C_p\min(v,1-v)^{1-p}\E |D|^{2p}.
+\]
+The $p$th root is integrable in $v$ for every finite $p$.
+Apply the fundamental theorem of calculus on closed subintervals of
+$(0,1)$ and use Minkowski's integral inequality. As $v$ tends to
+either endpoint, the distribution functions converge uniformly and the
+quantiles converge at every continuity point of the limiting quantile,
+by bracketing. The quantiles are bounded by $3/2$ in absolute value,
+so convergence holds in $L^p(0,1)$. Coupling the endpoint quantiles by
+a common uniform variable now proves \eqref{eq:bump} for bounded noise
+of the specified size.
+
+For general $D$, set $R=D\mathbf 1_{\{|D|>1/4\}}$ and
+$D'=D-R-\E(D-R)$. Then $|D'|\le1/2$, $\|D'\|_{2p}\le 2\|D\|_{2p}$
+and
+\[
+ \|D-D'\|_p=\|R-\E R\|_p\le2\|R\|_p\le8\|D\|_{2p}^2,
+\]
+since $|R|^p\le 4^p|D|^{2p}$. Apply the preceding estimate to $D'$
+and couple $S+D'$ with $S+D$ using the same $S,D$.
+\end{proof}
+
+\section{Extracting a smooth component}\label{sec:extraction}
+
+The law of $M_N$ is discrete. We will change it by at most one lattice
+spacing to obtain a mixture of smooth densities. The mixture radii may
+be small, so an inverse moment estimate is essential.
+
+\begin{lemma}\label{lem:extraction}
+For each $N\ge1$ there is a coupling of $M_N$ with $T+RS$, where
+$S$ has the density above and is independent of the pair $(T,R)$, such
+that
+\begin{equation}\label{eq:extraction}
+ |M_N-(T+RS)|\le N^{-1}\quad\text{almost surely},\qquad
+ 0<R\le1,\qquad \E R^{-p}\le C_p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $\eta,\delta>0$ with $\delta<1/2$ and
+$\theta=2^p(\eta+4\delta)<1$.
+For a child of size $j$ in the external-slot convention, add to $M_j$
+independent uniform noise on $[-1/(2j),1/(2j)]$.
+The resulting density $q_j$ is constant on the half-open cells of
+width $1/j$ centered at $(i-\mu_{j-1})/j$, $i\in\mathbb Z$, with value
+$j\Pr(C_{j-1}=i)$. By \eqref{eq:mass}, $q_j\to f$ uniformly on compact
+sets. Indeed at a cell center $x$ the argument of $f$ in that formula is
+$jx/(j-1)$ and the prefactor changes by $j/(j-1)$.
+Both effects vanish uniformly on compacts, as does the oscillation of
+$f$ within a cell.
+
+There are $j_0$, a fixed $0<r_0\le1$ and a finite subdensity
+\[
+ g_0(x)=\sum_{\nu=1}^d w_\nu r_0^{-1}h((x-z_\nu)/r_0),\qquad
+ w_\nu>0,\qquad 1-\eta\le\sum_\nu w_\nu\le1,
+\]
+such that $g_0\le q_j$ for all $j\ge j_0$. To see this, choose a
+continuous cutoff $0\le\chi\le1$ of compact support with
+$\int\chi f>1-\eta/4$. Set $g_*=(1-\eta/4)\chi f$ and let $K$ be a
+compact interval containing the closed unit neighborhood of its support.
+On $K$ the gap $f-g_*$ is at least $(\eta/4)\min_K f>0$.
+Convolution of $g_*$ with the density of $r_0 S$ approximates $g_*$
+uniformly as $r_0\downarrow0$. For fixed $r_0$ a positive Riemann sum
+approximates the convolution uniformly on $K$ by uniform continuity,
+with all terms supported in $K$. Take the combined error small enough
+to preserve half the gap and total mass at least $1-\eta$. The asserted
+domination follows by compact uniform convergence.
+
+We construct the coupling by induction on $N$. Fix $N_0\ge2$ with
+$\delta N_0\ge j_0$. For $N<N_0$ take $T=M_N$, $R=1/N$ and $S$
+independent. For $N\ge N_0$ sample the original split, then refer to the
+smaller child as $j$ and the larger as $k$, breaking ties deterministically.
+Write $a=j/N$, $b=k/N$ and let $c$ be the toll for this split. The exact
+parent variable is $aM_j+bM_k'+c$.
+
+If $j\ge\delta N$, generate a variable $V$ of density $q_j$ by using
+component $\nu$ with probability $w_\nu$ and the residual subdensity
+$q_j-g_0$ with its remaining probability, normalizing the residual
+when it has positive mass. Obtain $M_j$ by rounding $V$ to the nearest
+point of $(\mathbb Z-\mu_{j-1})/j$. This gives the exact smaller-child
+law conditional on the split, after mixing all outcomes. Call the
+selection of a component of $g_0$ a success. If $j<\delta N$, draw
+$M_j$ directly from its law and count the trial as unsuccessful.
+
+On success, $V=z_\nu+r_0 S$. Generate $M_k'$ independently and use
+$aV+bM_k'+c$ as the approximation. Its radius is $ar_0\ge\delta r_0$
+and the error is at most $a/(2j)=1/(2N)$. On any unsuccessful trial,
+retain the exact smaller-child value just generated. Use a fresh,
+independent inductive coupling $(M_k',T_k+R_kS)$ on the larger child,
+and approximate the parent by
+\[
+ aM_j+bT_k+c+bR_kS .
+\]
+The radius is $bR_k$ and the error is at most $b/k=1/N$.
+In each branch the larger child has the same marginal law and is
+independent of the smaller-child draw given the split. Thus the exact
+parent has its required law. Also, conditional on the split, branch,
+component label when present, and the translation and radius, $S$
+has density $h$. On success this conditioning excludes the rounded
+smaller-child value, which depends on $S$. This proves the asserted
+independence in the mixture.
+
+At most a fraction $2\delta N/(N-1)\le4\delta$ of the original
+splits skip the trial. The residual probability on a trial is at most
+$\eta$. Since $b\ge1/2$, the resulting inverse moments
+$B_N^*=\E R^{-p}$ satisfy
+\[
+ B_N^*\le(\delta r_0)^{-p}+\theta\max_{k<N}B_k^* .
+\]
+The base cases are bounded by $N_0^p$, and $\theta<1$ proves the
+uniform bound. The induction retains only one rounding or base-case
+error regardless of the number of unsuccessful trials.
+\end{proof}
+
+\begin{proposition}\label{prop:smoothing}
+Let $X\in L^p$, $D\in L^{2p}$, $\E[D\mid X]=0$, and let the pair be
+independent of $M_N$. For every $b>0$,
+\begin{equation}\label{eq:smoothing}
+ W_p(X+bM_N,X+D+bM_N)
+ \le C_p\left(\frac bN+\frac{\|D\|_{2p}^2}{b}\right).
+\end{equation}
+For an independent copy of $Z$ in place of $M_N$ the estimate holds
+without $b/N$.
+\end{proposition}
+
+\begin{proof}
+Realize Lemma~\ref{lem:extraction} independently of $(X,D)$. Replacing
+$M_N$ by $T+RS$ on both sides costs at most $2b/N$ in total.
+Condition on $(X,T,R)$. Up to translation, the two resulting laws are
+those of $bRS$ and $bRS+D$ under this conditioning. The conditional
+noise is centered and independent of $S$. Scaling Lemma~\ref{lem:bump}
+bounds the conditional cost to the power $p$ by
+\[
+ C_p(bR)^{-p}\E[|D|^{2p}\mid X].
+\]
+To mix these couplings measurably, one may use the conditional quantiles
+with a common fresh uniform variable. The infimum defining a quantile
+can be taken over rational thresholds. For almost every conditioning value the quantile
+coupling is optimal on the line \cite[author version, p.~2]{FJ}.
+The mixture need only be an admissible coupling.
+The expectation of the displayed bound factors
+by independence of $R$ and $X$. Take the $p$th root and use
+\eqref{eq:extraction} to obtain \eqref{eq:smoothing}. For the last
+assertion, the two additional replacement errors together are at most
+$2bW_p(M_N,Z)$, which tends to zero by \eqref{eq:residual}.
+\end{proof}
+
+\section{The transport rate and its constant}\label{sec:transport}
+
+\begin{proposition}\label{prop:order}
+For every fixed $1\le p<\infty$, $\sup_{N\ge1}W_p(M_N,Z)/s_N<\infty$.
+\end{proposition}
+
+\begin{proof}
+Fix $0<\delta<1/8$. For a given root split again label the two sizes
+$j\le k$, and set $a=j/N$, $b=k/N$. We compare the child sum with
+$aZ_1+bZ_2$ for independent copies of the limit, keeping the same toll.
+The intermediate law is that of $aZ_1+bM_k'$ with independent summands.
+
+First apply \eqref{eq:smoothing} with $X=aM_j$, $D=aD_j$ from
+\eqref{eq:residual} and independent smoothing variable $M_k'$.
+The cost is bounded by
+\[
+ C_p\left(\frac b k+\frac{a^2s_j}{b}\right)
+ =C_p\left(\frac1N+\frac{aL_j}{bN}\right)\le 2C_ps_N .
+\]
+For the second replacement, if $a\ge\delta$ use the limit version
+of Proposition~\ref{prop:smoothing} with $X=bM_k'$, $D=bD_k'$ and
+an independent $Z_1$ scaled by $a$. This costs at most
+$C_pb^2s_k/a\le C_ps_N/\delta$. If $a<\delta$, couple the larger
+child optimally to its limit and leave $aZ_1$ unchanged, at cost
+$bW_p(M_k,Z)$. The two estimates combine by the triangle inequality
+through the intermediate law.
+
+Finally compare the mixture of the two limit children and the discrete
+toll with $Z$. Restore the original orientation using exchangeability.
+For $U$ uniform on $(0,1)$ take $J=1+\lfloor(N-1)U\rfloor$ and use the
+same two independent limit variables in the discrete and continuous
+splits, independently of $U$. The difference in coefficients is bounded
+by $1/N$. The uniform toll estimate $c_N(J)=g(J/N)+O(1/N)$ and the
+modulus of continuity $O(t(1+|\log t|))$ of $g$ at distances $t\le1/2$
+bound the toll difference by $C s_N$. The modulus follows by integrating
+$g'(u)=2\log(u/(1-u))$ over an interval of length $t$. Thus this final
+transport cost is at most $C_p s_N$.
+
+Put $A_N=W_p(M_N,Z)/s_N$. For the discrete mixture, average the $p$th
+powers of the conditional costs and apply Minkowski's inequality to
+separate the recursive term. Since $\Pr(a<\delta)\le4\delta$ and
+$b s_k/s_N=L_k/L_N\le1$, we obtain
+\begin{equation}\label{eq:recursion}
+ A_N\le C_{p,\delta}+(4\delta)^{1/p}\max_{1\le k<N}A_k
+ \qquad(N\ge2).
+\end{equation}
+The coefficient is less than one and $A_1$ is finite, proving the claim.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:rates}]
+It remains to identify the Wasserstein constant.
+Since $Y_n=(1+1/n)M_{n+1}$ and $\sup_N\|M_N\|_p<\infty$ by
+\eqref{eq:residual}, the change of normalization costs at most $C_p/n$.
+Thus $W_p(Y_n,Z)\le C_p r_n$ for $n\ge2$.
+
+Let $F_n$ denote the distribution function of $Y_n$. Fix $0<u<1$ and
+put $x=F^{-1}(u)$. For any fixed real $y$, \eqref{eq:cdf} gives
+\[
+ F_n(x+r_n y)=u+r_n\{y f(x)-f'(x)\}+o(r_n).
+\]
+Since $f(x)>0$, taking $y=f'(x)/f(x)\pm\epsilon$ puts the two
+distribution values strictly on opposite sides of $u$ for all large $n$.
+This brackets the quantile even at a lattice jump. Hence
+\begin{equation}\label{eq:displacement}
+ V_n(u):=\frac{F_n^{-1}(u)-F^{-1}(u)}{r_n}
+ \longrightarrow \frac{f'(F^{-1}(u))}{f(F^{-1}(u))}.
+\end{equation}
+The same quantile coupling is optimal for every finite exponent
+\cite{FJ}. Applying Proposition~\ref{prop:order} and the normalization
+bound at exponent $2p$ gives
+\[
+ \int_0^1 |V_n(u)|^{2p}\dd u
+ =\left(\frac{W_{2p}(Y_n,Z)}{r_n}\right)^{2p}\le C_{2p}.
+\]
+Thus the $p$th powers are uniformly integrable. Integrating
+\eqref{eq:displacement} after taking absolute $p$th powers gives
+\[
+ \lim_{n\to\infty}\left(\frac{W_p(Y_n,Z)}{r_n}\right)^p
+ =\int_{\R}\left|\frac{f'(x)}{f(x)}\right|^p f(x)\dd x.
+\]
+This integral is finite by the same moment bound and strictly positive
+since $f$ is smooth, positive and nonconstant.
+\end{proof}
+
+\section{Scope and further questions}
+
+The transport proof gives more than convergence of the norms. The
+normalized quantile differences in \eqref{eq:displacement} converge
+in $L^p(0,1)$ for each fixed finite $p$, by the same uniform
+integrability argument applied to the differences from the limit.
+At $p=2$ the squared constant is the Fisher information for translation
+of the limiting density. Neither the moment estimates nor the choice of
+smoothing component are uniform in $p$. Indeed, at each finite input
+size the cost is bounded, whereas $Z$ has unbounded support.
+
+There are two natural next scales. In the CDF and the quantiles,
+the lattice spacing becomes visible at order $1/n$. It would be
+useful to separate that oscillation from a further smooth correction.
+For the individual probabilities, one can ask how far into either
+tail a relative approximation holds. The absolute errors in
+\eqref{eq:cdf} and \eqref{eq:mass} alone do not answer this question.
+
+\paragraph{AI assistance.}
+OpenAI Codex contributed proof arguments and manuscript text and
+assisted with literature searches, finite-law checks and internal
+proof audits.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BF}
+P.~Bindjeme and J.~A. Fill,
+Exact $L^2$-distance from the limit for QuickSort key comparisons
+(extended abstract), \emph{Discrete Math. Theor. Comput. Sci. Proc.}
+\textbf{AQ} (2012), 339--348. \doi{10.46298/dmtcs.3003}.
+\arxiv{1201.6445v1}.
+
+\bibitem{BFR}
+B.~Bollob\'as, J.~A. Fill and O.~Riordan,
+\emph{A local limit theorem for Quicksort key comparisons via
+multi-round smoothing}, 2017. \arxiv{1701.04365v1}.
+
+\bibitem{Dall}
+G.~Dall'Aglio, Sugli estremi dei momenti delle funzioni di ripartizione
+doppia, \emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (3) \textbf{10}
+(1956), no.~1--2, 35--74.
+\href{https://www.numdam.org/item/ASNSP_1956_3_10_1-2_35_0/}{NUMDAM}.
+
+\bibitem{Smooth}
+J.~A. Fill and S.~Janson, Smoothness and decay properties of the
+limiting Quicksort density function, in \emph{Mathematics and Computer
+Science: Algorithms, Trees, Combinatorics and Probabilities}, Trends
+in Mathematics, Birkh\"auser, Basel, 2000, 53--64.
+\doi{10.1007/978-3-0348-8405-1_5}. Numbering follows
+\arxiv{math/0005235v1}.
+
+\bibitem{FJearly}
+J.~A. Fill and S.~Janson, \emph{Quicksort asymptotics},
+early preprint, 29 May 2001. \arxiv{math/0105248v1}.
+
+\bibitem{FJ}
+J.~A. Fill and S.~Janson, Quicksort asymptotics,
+\emph{J. Algorithms} \textbf{44} (2002), no.~1, 4--28.
+\doi{10.1016/S0196-6774(02)00216-X}.
+\href{https://www.ams.jhu.edu/~fill/papers/quick_asy.pdf#page=4}{Revised
+author manuscript, printed p.~3}.
+
+\bibitem{Fuchs}
+M.~Fuchs, A note on the Quicksort asymptotics,
+\emph{Random Structures Algorithms} \textbf{46} (2015), no.~4,
+677--687. \doi{10.1002/rsa.20524}.
+\href{https://web.math.nccu.edu.tw/mfuchs/quick_asymp_rev.pdf#page=2}{Author manuscript}.
+
+\bibitem{Hoare}
+C.~A.~R. Hoare, Quicksort, \emph{The Computer Journal} \textbf{5}
+(1962), no.~1, 10--16. \doi{10.1093/comjnl/5.1.10}.
+
+\bibitem{Nei}
+R.~Neininger, Refined Quicksort asymptotics,
+\emph{Random Structures Algorithms} \textbf{46} (2015), no.~2,
+346--361. \doi{10.1002/rsa.20497}. \arxiv{1207.4556v2}.
+
+\bibitem{NR}
+R.~Neininger and L.~R\"uschendorf, Rates of convergence for Quicksort,
+\emph{J. Algorithms} \textbf{44} (2002), no.~1, 52--62.
+\doi{10.1016/S0196-6774(02)00206-7}.
+\href{https://www.math.uni-frankfurt.de/~neiningr/quickrate.pdf}{Author manuscript}.
+
+\bibitem{NS}
+R.~Neininger and J.~Straub, Convergence rates in the probabilistic
+analysis of algorithms, in \emph{AofA 2020}, LIPIcs \textbf{159}
+(2020), 22:1--22:13. \doi{10.4230/LIPIcs.AofA.2020.22}.
+
+\bibitem{Reg}
+M.~R\'egnier, A limiting distribution for quicksort, \emph{RAIRO
+Inform. Th\'eor. Appl.} \textbf{23} (1989), no.~3, 335--343.
+\doi{10.1051/ita/1989230303351}.
+
+\bibitem{Ros}
+U.~R\"osler, A limit theorem for \textquotedblleft quicksort\textquotedblright,
+\emph{RAIRO Inform. Th\'eor. Appl.} \textbf{25} (1991), no.~1, 85--100.
+\doi{10.1051/ita/1991250100851}.
+\end{thebibliography}
+\end{document}
