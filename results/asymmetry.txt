@@ -1,0 +1,10 @@
+All 119 polynomials have uniform error below 1e-41.
+Checked common quadrature error and Fourier tail.
+Median in ('-.09067376556', '-.09067376555')
+Tail crossing in ('.61719622416', '.61719622417')
+Density crossing in ('1.02742801294', '1.02742801295')
+Left inflection in ('-.80864458613', '-.80864458612')
+Right inflection in ('.28798206414', '.28798206415')
+Sixth log derivative at -3/20 [31.7189902465588965554861 +/- 4.05e-23]
+F(0) [0.557285630605700198116068298478 +/- 5.75e-31]
+Verified log derivative signs + - + on [-17/8,9] in 258 subintervals.

@@ -24,6 +24,8 @@ Compare [Fill and Hung, Theorems 3.3–3.4](https://arxiv.org/pdf/1903.07775#pag
 
 ### Tails and shape
 
+[How the two sides of the density compare](asymmetry.md) builds on Paper 4. At every pair of points of equal height, the left slope is steeper in absolute value. A [companion graph](../output/figures/quicksort-asymmetry.png) shows why the tail probabilities switch order at a smaller distance from the mean than the densities do. The note also gives a conjecture on the third derivative of the log density.
+
 The [expanded shape manuscript](../output/pdf/quicksort-shape.pdf) and [audit](../audit/shape.md) supersede the earlier numerical evidence on the mode and order eight. They also give strict log-concavity and identify a nonconstant left-tail correction. The following entries describe the earlier notes.
 
 * [Fill and Hung, p. 5](https://arxiv.org/pdf/1903.07775#page=5) ask to remove a double-logarithmic loss. The [balanced-split argument](limit-law.md#1-the-left-tail-at-bounded-logarithmic-error) gives bounded error for the density and derivative suprema. The [stopped-tree argument](left-derivatives.md#3-a-uniform-local-estimate-on-good-trees) uses the elementary density lower bound to obtain eventual pointwise positivity for every fixed derivative.
