@@ -25,12 +25,12 @@ The argument uses Janson's published bound, so it can be read independently of p
 
 ## Hexagon submissions
 
-Hexagon received both papers on 8 December 2026. Both compiled successfully and were awaiting moderator review when the receipts were checked. Publication and mathematical peer review are separate from [Hexagon moderation](https://hexagonmath.org/about).
+Both submissions compiled successfully. Publication and mathematical peer review are separate from [Hexagon moderation](https://hexagonmath.org/about).
 
-| Paper | Hexagon ID | Received (UTC) | Primary subject | Cross-list |
+| Paper | Hexagon ID | Received (UTC) | Subject / cross-list | Status on 8 Dec 2026 |
 |---|---|---|---|---|
-| 1. Left-tail bounds | `2612.00776` | 06:34 | math.PR | cs.DS |
-| 2. Convolution roots and sign changes | `2612.00777` | 06:39 | math.PR | cs.DS |
+| 1. Left-tail bounds | `2612.00776` | 8 Dec 2026, 06:34 | math.PR / cs.DS | Awaiting moderator review |
+| 2. Convolution roots and sign changes | `2612.00777` | 8 Dec 2026, 06:39 | math.PR / cs.DS | Awaiting moderator review |
 
 Both submissions list **Christopher D. Long** as sole contributor, name OpenAI Codex, and use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The declarations report primarily AI-generated text and no human verification at submission.
 

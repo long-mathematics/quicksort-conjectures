@@ -6,12 +6,19 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 
 **Research status · 8 December 2026.** The proofs and counterexamples proposed here are AI-assisted drafts awaiting independent mathematical review. We mark a question open when neither our search nor our drafts supply a resolution. We make no priority claim.
 
-## Manuscripts
+## Hexagon submissions
 
-1. [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The proposed constant and exact prefactors remain open.
-2. [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
+| Manuscript (PDF) | Hexagon ID | Received (UTC) | Status on 8 Dec 2026 |
+|---|---|---|---|
+| [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) | `2612.00776` | 8 Dec 2026, 06:34 | Awaiting moderator review |
+| [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) | `2612.00777` | 8 Dec 2026, 06:39 | Awaiting moderator review |
 
-Hexagon received both papers on 8 December 2026 under [IDs 2612.00776 and 2612.00777](papers/README.md#hexagon-submissions). Both compiled successfully and entered moderation. The [source archives](papers/README.md), [source-by-source audit](audit/manuscripts.md) and [exact arithmetic checks](results/paper2.txt) accompany them.
+<!-- After each confirmed Hexagon submission, update this table and papers/README.md from the receipt. Link the identifier to the public record once available. Keep private receipt URLs out of the repository. -->
+
+Both papers compiled successfully. Both list Christopher D. Long as sole contributor, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are filed under math.PR (Probability) with a cross-list in cs.DS (Data Structures and Algorithms). [Submission details and source archives](papers/README.md#hexagon-submissions) · [Proof and citation audit](audit/manuscripts.md) · [Exact arithmetic checks](results/paper2.txt)
+
+- **Left-tail bounds.** The paper answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The proposed constant and exact prefactors remain open.
+- **Convolution roots and sign changes.** The paper excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
 
 ## Major conjectures and explicit open questions
 
