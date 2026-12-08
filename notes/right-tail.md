@@ -125,7 +125,7 @@ Indeed the derivative of the central mass with respect to a signed tilt $`s`$ is
 For fixed $`\epsilon`$, $`f/q^{\rm up}\to0`$ at $`+\infty`$ by the published density upper bound, and $`f/q^{\rm lo}\to\infty`$ there by the preliminary lower bound. The former ratio is bounded at $`-\infty`$ by boundedness of $`f`$. If its supremum exceeded the one on $`(-\infty,X_0]`$, it would attain a positive maximum to the right, contradicting $`f=Tf`$ and the full upper integral bound. Likewise the infimum of $`f/q^{\rm lo}`$ on $`[X_0-2,\infty)`$ cannot lie below that on $`[X_0-2,X_0]`$, by the restricted lower inequality and $`v\ge-2`$ there. In the upper comparison the boundary ratio is at most $`\sup_{y\le X_0}f(y)/q_{-1}(y)`$, and in the lower comparison it is bounded below by $`\min_{[X_0-2,X_0]}f/q_{+1}>0`$. Thus the constants are uniform in $`\epsilon`$. Sending $`\epsilon`$ down to zero yields
 
 ```math
-0<c_2\le h(x):=f(x)/q_0(x)\le C_2<\infty\qquad(x\ge X_0).
+0 < c_2\le h(x):=f(x)/q_0(x)\le C_2<\infty\qquad(x\ge X_0).
 \tag{4}
 ```
 

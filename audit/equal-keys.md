@@ -14,7 +14,7 @@ Here is an exact expression for the discrepancy using Algorithm 1. For fixed pos
 
 ```math
 \mathbb E C_x-\mathbb E C_{n,p}
-=2\sum_{i<j}\frac{p_i p_j}{s_{ij}^2}\left[1-(1-s_{ij})^n\right].
+=2\sum_{i < j}\frac{p_i p_j}{s_{ij}^2}\left[1-(1-s_{ij})^n\right].
 ```
 
 Every value contributes its multiplicity once on its own pivot scan. For distinct values $`i<j`$, the earliest record in the inclusive interval determines any comparison between the two groups. If it is of type $`i`$, all $`x_j`$ records are scanned against it, and vice versa. An interior type separates the endpoints. Thus the fixed expectation is $`n+2n\sum_{i<j}p_i p_j/s_{ij}`$.

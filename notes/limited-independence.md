@@ -30,7 +30,7 @@ Number the keys by sorted rank $`0,\ldots,n-1`$. In Setting 2 use $`Z_i=\{Ai+B\}
 Take ranks $`i,i+m`$. They compare whenever $`Z_i`$ is the smallest priority on their inclusive interval, because no earlier pivot can separate them. For each reduced fraction $`a/q`$ in $`[0,1)`$ with $`q\le m`$, consider
 
 ```math
-a/q\le A<a/q+1/(2qm),\qquad 0\le Z_i<1/(2q).
+a/q\le A < a/q+1/(2qm),\qquad 0\le Z_i<1/(2q).
 ```
 
 For $`1\le j\le m`$, the fractional part of $`ja/q`$ is at most $`1-1/q`$. The increase to $`jA`$ is less than $`1/(2q)`$, so adding $`Z_i`$ causes no wrap. Except on a null set all $`Z_{i+j}>Z_i`$. The slope intervals are disjoint since distinct reduced fractions with denominators $`q,q'`$ are separated by at least $`1/(qq')`$. Thus the comparison probability is at least

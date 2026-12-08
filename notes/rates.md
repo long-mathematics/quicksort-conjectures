@@ -180,7 +180,7 @@ At a fixed root split relabel so $`j\le k`$. First replace $`aM_j`$ by $`aZ_1`$ 
 Writing $`A_N=W_p(M_N,Z)/s_N`$ and mixing the conditional costs in $`L^p`$ gives
 
 ```math
-A_N\le C_{p,\delta}+(4\delta)^{1/p}\max_{k<N} A_k,
+A_N\le C_{p,\delta}+(4\delta)^{1/p}\max_{k < N} A_k,
 ```
 
 because $`b s_k/s_N=L_k/L_N\le1`$. Thus $`\sup_N A_N<\infty`$ for every fixed finite $`p`$. The scale change to $`Y_n`$ adds only $`O_p(1/n)`$ in transport (here the subscript indicates dependence of the constant on $`p`$).

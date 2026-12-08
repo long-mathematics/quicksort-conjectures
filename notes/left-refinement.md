@@ -92,7 +92,7 @@ Equality holds at $`u=1/2`$ because $`\Lambda(2s)=2\Lambda(s)+2as`$. Put $`Q(t)=
 Thus $`Q`$ is concave. The left and right derivatives of $`\Lambda`$ are ordered both ways by convexity of $`\Lambda`$ and concavity of $`Q`$, so $`\Lambda`$ is differentiable and
 
 ```math
-0\le\Lambda'(t)-\Lambda'(s)\le2\log(t/s)\quad(0<s<t).
+0\le\Lambda'(t)-\Lambda'(s)\le2\log(t/s)\quad(0 < s < t).
 ```
 
 In particular $`\Lambda'`$ is continuous. Since $`\Lambda'(2s)=\Lambda'(s)+a`$, its range is all of $`\mathbb R`$.
