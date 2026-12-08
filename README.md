@@ -1,10 +1,17 @@
 # Quicksort conjectures
 
-[Research index](notes/README.md) · [Literature search](literature/README.md) · [Proof audits](audit/README.md) · [Reproduce the checks](REPRODUCE.md)
+[Manuscripts and Hexagon source packages](papers/README.md) · [Research index](notes/README.md) · [Literature search](literature/README.md) · [Proof audits](audit/README.md) · [Reproduce the checks](REPRODUCE.md)
 
 This repository tracks open questions about Quicksort, from the shape of its limiting distribution to how pivot choices affect running time. The [research index](notes/README.md) connects all 21 notes to the original questions, mathematical arguments and computational evidence.
 
 **Research status · 8 December 2026.** The proofs and counterexamples proposed here are AI-assisted drafts awaiting independent mathematical review. We mark a question open when neither our search nor our drafts supply a resolution. We make no priority claim.
+
+## Manuscripts
+
+1. [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The proposed constant and exact prefactors remain open.
+2. [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
+
+Both drafts include complete proofs, references and an AI disclosure. The [source archives](papers/README.md), [source-by-source audit](audit/manuscripts.md) and [exact arithmetic checks](results/paper2.txt) accompany them.
 
 ## Major conjectures and explicit open questions
 
@@ -49,4 +56,4 @@ The [eight reports](audit/README.md) cover twelve original notes and an auxiliar
 
 For a short proof, read the [balanced-split recursion](notes/limit-law.md#1-the-left-tail-at-bounded-logarithmic-error). For an exact calculation, compare the [sign-change proof](notes/sign-changes.md) with its [integer verifier](scripts/check_signs.py) and [saved interval](results/signs.txt).
 
-Run `./check.sh` for the 18 offline checks. [Reproduction instructions](REPRODUCE.md) also cover the numerical experiments and live GitHub rendering check. The [literature record](literature/README.md) describes the arXiv and Hexagon searches, including what the [147-record snapshot](literature/arxiv-index.txt) covers.
+Run `./check.sh` for the offline checks, including the manuscript certificates. [Reproduction instructions](REPRODUCE.md) also cover the numerical experiments and live GitHub rendering check. The [literature record](literature/README.md) describes the arXiv and Hexagon searches, including what the [147-record snapshot](literature/arxiv-index.txt) covers.

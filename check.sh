@@ -30,6 +30,10 @@ check scripts/check_signs.py signs
 check code/pivot_progress_check.py pivot-progress
 check code/noise_domination.py noise-domination
 check code/symbol_residual_check.py symbol-residual
+python3 scripts/check_paper2.py --tex papers/sign-changes/main.tex --compare > "$d/out"
+python3 scripts/check_paper2_cross.py >> "$d/out"
+diff -u results/paper2.txt "$d/out"
+echo "PASS paper 2 manuscript certificates and cross-checks"
 if [ "${1-}" = "--numeric" ]; then
     OPENBLAS_NUM_THREADS=1 python3 code/shape.py
     OPENBLAS_NUM_THREADS=1 python3 code/shape_orders.py

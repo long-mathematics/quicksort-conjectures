@@ -1,5 +1,7 @@
 # Second adversarial proof audit
 
+The [manuscript audit](manuscripts.md) covers the current standalone papers, their proof dependencies, references and certificate checks.
+
 The reports below describe the versions reviewed at the two linked baselines. The [research index](../notes/README.md) distinguishes eight later notes, including the [specified 64-pivot example](../notes/pivot-progress.md#2-selection-sort-fails-all-three-64-pivot-extensions). Links labeled **Later results** in individual reports point beyond the original audit scope.
 
 ## Remaining eight notes

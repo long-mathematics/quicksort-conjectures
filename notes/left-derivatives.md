@@ -1,5 +1,7 @@
 # Pointwise derivative signs in the left tail
 
+[Paper 1](../papers/left-tail/main.tex) combines these arguments with the balanced-split bound, the consecutive-order limit and a sharper one-sided estimate for the prefactors.
+
 **Proposed proof, 8 December 2026.** [Fill and Hung, Remark 1.3(b)](https://arxiv.org/pdf/1808.00643#page=3) ask about the eventual signs of the density derivatives. The earlier [periodic estimate](left-refinement.md) controls the density and suprema of absolute derivatives. It does not by itself permit differentiation. This note obtains a local ratio for every fixed derivative order by conditioning on a stopped tree.
 
 ## Claim and inputs

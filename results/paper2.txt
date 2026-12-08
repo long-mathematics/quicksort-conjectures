@@ -1,0 +1,13 @@
+Order 90, grid 2^480, 1152 Euler terms.
+c_12 = 76372354431694636659849988531/466996528845000000, -0.860 < kappa_12 < -0.859.
+m = 2, degree 20, square expectation <= -77662092546066375336684
+m = 3, degree 14, square expectation <= -540772619462
+m = 5, degree 10, square expectation <= -308167
+m = 7, degree 9, square expectation <= -424
+m >= 8, upper bounds in powers of m-8: [-18572309, -111437587, -60832420, -13910109, -1630255, -99359, -2744, -18, 0]
+Orders 4 and 6 reduce to order 2 by grouping.
+n = 11, degree 44, sign-test interval: [-67275493, -67275492]
+Euler-Maclaurin brackets fit inside all 89 intervals, orders 2..90.
+Original beta recursion verified modulo 1000000007, degrees 0..90.
+Original beta recursion verified modulo 1000000009, degrees 0..90.
+Original beta recursion verified modulo 998244353, degrees 0..90.

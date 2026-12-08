@@ -1,6 +1,6 @@
 # Research index
 
-[Open questions](../README.md#major-conjectures-and-explicit-open-questions) · [Literature record](../literature/README.md) · [Audit reports](../audit/README.md) · [Reproduction guide](../REPRODUCE.md)
+[Manuscripts](../papers/README.md) · [Open questions](../README.md#major-conjectures-and-explicit-open-questions) · [Literature record](../literature/README.md) · [Audit reports](../audit/README.md) · [Reproduction guide](../REPRODUCE.md)
 
 **8 December 2026.** This index separates results in the cited literature from the proposed arguments in this repository. All repository proofs await independent review. The [second audit](../audit/README.md) covered twelve original notes and the band lemma. Its reports refer to the versions reviewed then.
 

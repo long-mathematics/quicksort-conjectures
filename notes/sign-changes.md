@@ -1,5 +1,7 @@
 # How many times can the derivatives change sign?
 
+[Paper 2](../papers/sign-changes/main.tex) develops the classification of bounded excess in both directions and prints the complete integer witnesses. See the [manuscript audit](../audit/manuscripts.md).
+
 **Proposed results, 8 December 2026.** Let $`s_n`$ be the number of sign changes of the $`n`$-th derivative of the limiting Quicksort density $`f`$. Count alternations of nonzero values in increasing order, allowing infinity. We obtain
 
 ```math

@@ -1,0 +1,724 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153E56}
+\definecolor{accent}{HTML}{006568}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Convolution Roots and Excess Sign Changes of the Quicksort Density},
+  pdfauthor={Christopher D. Long},pdfkeywords={Quicksort, convolution roots, bell shape, cumulants, sign changes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}C. D. Long}
+\fancyhead[R]{\small\color{ink}Convolution roots and excess sign changes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\bfseries\color{ink}Convolution Roots and Excess Sign Changes\\of the Quicksort Density}
+\author{Christopher D. Long}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The limiting law of the centered Quicksort comparison count divided
+by the input size has no convolution root of any integer order greater
+than one. If $s_n$ counts sign changes of the $n$th derivative of its
+density, then $s_{11}\ge13$ and $s_n-n\to\infty$. We give explicit
+integer witnesses and rational error bounds for the two finite tests.
+Divergence follows separately from a classification. Among positive
+real analytic Schwartz densities with all exponential moments,
+precisely the polynomial multiples of Gaussian densities have bounded
+excess. The eventual excess then equals the degree of the polynomial.
+\end{abstract}
+
+\section{Questions about the limiting law}
+
+In Hoare's Quicksort~\cite{Hoare} on $N$ distinct keys, compare a fresh uniform pivot
+with each other key at every partition. For the comparison count $C_N$ and
+$H_N=\sum_{j=1}^N 1/j$, put
+\[
+ Z_N=\frac{C_N-2(N+1)H_N+4N}{N}.
+\]
+The centering is exact \cite[before (1.1)]{FJ}. Counting ancestors gives
+the internal path length interpretation of $C_N$. The limit law of $Z_N$
+is that of $Z$ from
+R\'egnier~\cite[Theorem~1]{Regnier} and
+R\"osler~\cite[Theorems~2.1 and 3.1]{Rosler}. Its fixed point equation is
+\begin{equation}\label{eq:fixed}
+ Z\ \stackrel{\mathrm{law}}{=}\ UZ_1+(1-U)Z_2+g(U),\qquad
+ g(u)=1+2u\log u+2(1-u)\log(1-u),
+\end{equation}
+where $Z_1,Z_2$ are copies of $Z$ and they and $U$, uniform on $(0,1)$,
+are independent. All logarithms are natural. R\"osler's
+Theorem~4.2 gives $\psi(t)=\E e^{tZ}<\infty$ for all real $t$.
+Consequently $\psi$ extends to an entire function. The density $f$ is
+strictly positive and belongs to the Schwartz class
+\cite[Theorem~3.1 and Corollary~4.2]{FJ}. It is real analytic by
+Zacharovas~\cite[Corollary~2]{Zacharovas}.
+
+Fill~\cite[slide~46]{Fill} asked whether this law is infinitely divisible
+and how often its density derivatives change sign. By a convolution
+root of order $m$ we mean a probability measure $\rho$ on $\R$ for which
+$\rho^{*m}$ is the law of $Z$. For a real function $h$ let $s(h)$ be
+the supremum of the integers $r$ for which there are $r+1$ increasing
+points with alternating nonzero values of $h$. We allow infinity.
+Set $s_n=s(f^{(n)})$.
+
+\begin{theorem}\label{thm:main}
+The limiting Quicksort law has no convolution root of any integer order
+$m\ge2$. Its density satisfies
+\[
+ s_{11}\ge13,\qquad \lim_{n\to\infty}(s_n-n)=+\infty.
+\]
+\end{theorem}
+
+Hennequin's table of limiting cumulants \cite[p.~332]{Hennequin}
+already indicates why infinite divisibility fails. The negative value
+$\kappa_{12}<0$ is certified below in Section~\ref{sec:certificates}. If roots existed for arbitrarily large orders
+$m$, a root would have log moment generating function $m^{-1}\log\psi$
+near zero. Its twelfth moment would be
+$\kappa_{12}/m+O(m^{-2})$, eventually negative. This leaves open the
+existence of a square root or any other particular small order.
+The first assertion of Theorem~\ref{thm:main} rules out every order.
+It allows the possibility of a decomposition into nonidentical factors.
+
+Every derivative contributes at least one more sign change than its
+predecessor. Indeed, take any finite sequence of alternating nonzero
+values and add one point at each end where the absolute value is
+smaller than that of the adjacent sample. Decay at infinity allows
+these choices. The mean value theorem on each consecutive interval
+gives alternating nonzero values of the derivative. Thus $s_n\ge n$
+and $s_n-n$ is nondecreasing. A density with $s_n=n$ for every $n$
+is called strictly bell-shaped. Kwa\'snicki and Simon
+\cite[Corollary~1.4]{KS} show that such a law is infinitely divisible.
+Hence the earlier cumulant information alone implies an excess at
+some order. Our results give a specific order and show that the
+excess cannot stabilize.
+
+For a different analytic function, the Riemann--Jacobi kernel,
+Koide~\cite[Theorems~1.3 and 4.1]{Koide} gives a quantitative lower
+bound on the excess and a general identity relating the zeros at two
+successive orders. Here we classify positive densities with bounded
+excess under the assumptions of Section~\ref{sec:poly}.
+
+The divergence proof uses only published facts about the law. It does
+not require the certificates or precise tail equivalents. We give the
+analytic argument first, then derive a finite test at a prescribed
+order and the arithmetic for both certificates. The conclusions are compatible with
+unimodality and log-concavity of $f$.
+
+\section{The polynomial of sign changes}\label{sec:poly}
+
+In this section and the next two, $f$ may be any strictly positive
+real analytic probability density in the Schwartz class with all real
+exponential moments. We use $Z,\psi,s_n$ for the corresponding variable,
+transform and counts. We adapt the construction of Kwa\'snicki and
+Simon \cite[arXiv version, proof of Theorem~1.3, (2.8)--(2.9)]{KS}, who trace the
+sign polynomial to Hirschman~\cite{Hirschman}. With extra sign changes,
+polynomial terms survive the integrations by parts. Controlling those
+terms is the main point of the argument.
+
+Suppose $n\ge1$ and $s_n=n+d<\infty$. On the far right
+$(-1)^n f^{(n)}\ge0$, and on the far left $f^{(n)}\ge0$. Indeed each
+tail has a weak sign, fixed by integrating $n$ times from its infinite
+endpoint and using $f>0$. Real analyticity excludes intervals of zeros.
+It follows that $d$ is even. Write the sign-changing zeros in increasing
+order as $n\alpha_1,\ldots,n\alpha_{n+d}$. Zeros without sign changes
+are omitted. Define
+\[
+ P_n(z)=\prod_{j=1}^{n+d}(1-\alpha_jz),\qquad
+ R_n(y)=\prod_{j=1}^{n+d}(y-\alpha_j),
+\]
+\[
+ \mathrm d\mu_n(y)=\frac{(-1)^n n^{n+1}}{n!} f^{(n)}(ny)\dd y,\qquad
+ \mathrm d\nu_n(y)=R_n(y)\dd\mu_n(y).
+\]
+Then $\nu_n$ is a nonzero positive measure with all moments. By
+integration by parts the moments of $\mu_n$ below order $n$ vanish and
+\begin{equation}\label{eq:a}
+ \int y^{n+j}\dd\mu_n(y)=a_{n,j}
+ :=\binom{n+j}{j}n^{-j}\E Z^j,\qquad j\ge0 .
+\end{equation}
+Write $A_n(z)=\sum_{j\ge0}a_{n,j}z^j$ as a formal power series.
+On the imaginary axis use the function
+\[
+ A_n(it)=\E(1-itZ/n)^{-n-1}.
+\]
+Its Taylor coefficients at zero agree to every finite order with the
+formal ones, by differentiation under the expectation. We make no
+assertion of convergence of the series away from zero.
+
+\begin{lemma}\label{lem:poly}
+Put $c_{n,j}=[z^j]P_n(z)A_n(z)$. For $z=it$ we have
+\begin{equation}\label{eq:cauchy}
+ P_n(z) A_n(z)
+ =\sum_{j=0}^{d-1}c_{n,j}z^j
+     + z^d\int\frac{\mathrm d\nu_n(y)}{1-zy},
+ \qquad
+ c_{n,d+j}=\int y^j\dd\nu_n(y)\quad(j\ge0).
+\end{equation}
+The sum is empty when $d=0$.
+\end{lemma}
+
+\begin{proof}
+For imaginary $z$, integration by parts $n$ times gives
+$\int(1-zy)^{-1}\dd\mu_n(y)=z^n A_n(z)$.
+Write $P_n(z)=\sum_{j=0}^{n+d}p_jz^j$, so
+$R_n(y)=\sum_j p_j y^{n+d-j}$. For $z\ne0$ apply
+\[
+ \frac{y^k}{1-zy}=z^{-k}\left(\frac{1}{1-zy}
+                         -\sum_{a=0}^{k-1}(zy)^a\right)
+\]
+to each term of $R_n$. Multiply by $z^d$ and integrate against $\mu_n$.
+The first part gives $P_n A_n$. In the subtracted terms only
+$a\ge n$ survives, with exponent $j+a-n$ between $0$ and $d-1$.
+Matching Taylor coefficients at zero proves both identities, including
+the value at zero. All integrations are justified by Schwartz decay.
+\end{proof}
+
+\section{What bounded excess would imply}\label{sec:bounded}
+
+\begin{theorem}\label{thm:bounded}
+Under the hypotheses of Section~\ref{sec:poly}, the excess $s_n-n$ is
+bounded if and only if $f$ is the product of a polynomial and a Gaussian
+density of positive variance. In that case the eventual excess equals
+the degree of the polynomial.
+\end{theorem}
+
+\begin{proof}
+Bounded excess is eventually a fixed even integer $d$ by monotonicity.
+In what follows $n$ runs through these sufficiently large orders.
+For every fixed $j$, $a_{n,j}\to\E Z^j/j!$. Also $A_n(it)\to\psi(it)$
+uniformly on bounded real intervals. This follows by truncating $Z$,
+using uniform convergence on the truncated set and the bound one on the
+modulus of the integrand.
+
+\paragraph{Bounding the roots.}
+Suppress the dependence on $n$ in
+\[
+ r=\#\{j:|\alpha_j|>1\},\quad B=\prod_{|\alpha_j|>1}|\alpha_j|,
+ \quad S=\sum_{|\alpha_j|\le1}\alpha_j,\quad
+ V=\sum_{|\alpha_j|\le1}\alpha_j^2.
+\]
+For $|z|=\rho=(1+r+|S|+V)^{-1}$ we have $|P_n(z)|\le C B$.
+Indeed the large factors divided by $|\alpha_j|$ contribute at most
+$(1+\rho)^r$. For the others use
+$|1-w|\le\exp(-\Re w+|w|^2/2)$.
+Cauchy's estimate for the coefficients of $P_n$, followed by
+multiplication by the first $d+1$ coefficients of the formal series
+$A_n$, gives
+\[
+ |c_{n,j}|\le C_d B(1+r+|S|+V)^d,\qquad 0\le j\le d.
+\]
+Choose $T>1$ with $\psi(iT)\ne0$, possible by analyticity. In
+\eqref{eq:cauchy} the integral at $iT$ is bounded in modulus by
+$c_{n,d}$, the total mass of $\nu_n$. Since $|A_n(iT)|$ is bounded
+away from zero, this bounds $|P_n(iT)|$ by a constant times the last
+display. On the other hand,
+\[
+ |P_n(iT)|\ge B T^r(1+T^2)^{V/2}
+\]
+by concavity of $\log(1+T^2u)$ on $[0,1]$. Taking logarithms yields
+\begin{equation}\label{eq:rootbound}
+ r+V\le C_{T,d}\{1+\log(1+r+|S|+V)\}.
+\end{equation}
+
+\paragraph{Bounding the signed sum.}
+Choose $0<t_0<1$ such that $|A_n(it)-1|\le1/2$ on $[0,t_0]$
+for all large $n$. Put $\ell=d/2$. As a function of $u=t^2$, the real
+part in \eqref{eq:cauchy} is a polynomial of degree below $\ell$ plus
+\[
+ (-1)^\ell\int\frac{u^\ell}{1+uy^2}\dd\nu_n(y).
+\]
+Its $\ell$th derivative has strict sign $(-1)^\ell$, since the
+derivative of the integrand without the sign is
+$\ell!/(1+uy^2)^{\ell+1}$. The moments of $\nu_n$ justify this
+differentiation, also at zero from the right. For $\ell=0$ the real
+part is positive. Thus the real part has at most $\ell$ zeros by
+Rolle's theorem.
+
+The product $P_n(it)A_n(it)$ is nonzero on this interval. A continuous
+argument starting at zero stays within $(\ell+1)\pi$ of zero, since
+a larger excursion crosses more than $\ell$ distinct odd multiples
+of $\pi/2$. The argument of $A_n(it)$ is bounded by the disk condition.
+The continuous argument of $P_n(it)$ at $t_0$ equals
+$-\sum_j\arctan(t_0\alpha_j)$. Each large root contributes at most
+$\pi/2$ in absolute value. For a small root, replacing the arctangent
+by $t_0\alpha_j$ costs at most $C\alpha_j^2$. Hence
+$|S|\le C_{d,t_0}(1+r+V)$. Substitution in \eqref{eq:rootbound}
+bounds $r,V,|S|$ uniformly.
+
+\paragraph{The limiting product.}
+The entire functions $P_n/B$ are now locally uniformly bounded, since
+\[
+ |P_n(z)|/B\le (1+|z|)^r\exp(|S||z|+V|z|^2/2).
+\]
+By Montel's theorem a subsequence converges locally uniformly to an
+entire function $P$. It is nonzero as a function because
+$|P_n(i)|/B\ge1$. The Taylor coefficients of $P\psi$ in degrees
+$d+j$ are
+\[
+ M_j=\lim_n c_{n,d+j}/B=\lim_n\int y^j\dd\nu_n(y)/B .
+\]
+Here and below limits are along the chosen subsequence. The first
+equality follows coefficient by coefficient from \eqref{eq:a}.
+In particular $M_j^2\le M_0M_{2j}$.
+
+All $M_j$ with $j>0$ vanish. This is immediate if $M_0=0$.
+Otherwise, if $M_{2j}>0$ for some $j>0$, Jensen's inequality for
+the measures normalized to mass one gives
+$M_{2jk}\ge M_0(M_{2j}/M_0)^k$ for all positive integers $k$.
+This contradicts the infinite radius of convergence of $P\psi$.
+The odd moments then vanish by the preceding square inequality.
+Consequently $P\psi$ is a nonzero polynomial of degree at most $d$.
+
+\paragraph{Recovering the density.}
+The zeros of $P$, with multiplicity, form a finite submultiset of
+those of $P\psi$. Factor out the real monic polynomial $D$ of these
+zeros, using conjugation symmetry. The zero-free entire function
+$P/D$ has the form $c e^g$, where $c$ is real and nonzero and
+$g(0)=0$. The logarithm exists by simple connectivity, and $g$ is real
+on the real line by continuity. The preceding growth estimate gives
+$\Re g(z)\le C(1+|z|^2)$, first outside a large disk and then everywhere.
+On a circle of radius $R$ the mean of $\Re g$ is zero. Its mean
+absolute value is therefore at most twice the bound for its positive
+part. Extracting its Fourier coefficients gives
+$|[z^j]g|\le C'(1+R^2)/R^j$ for $j\ge1$. Sending $R$ to infinity
+eliminates all degrees above two. We have proved
+\begin{equation}\label{eq:normal}
+ \psi(z)=Q(z)e^{az^2+bz},\qquad
+ Q=(P\psi)/(cD),\qquad \deg Q\le d ,
+\end{equation}
+with $Q$ real, $Q(0)=1$ and $a,b$ real. The Riemann--Lebesgue lemma
+gives $\psi(it)\to0$ as $|t|\to\infty$, forcing $a>0$.
+If $\varphi$ is the normal density with mean $b$ and variance $2a$,
+Fourier inversion gives $f=Q(-\mathrm d/\mathrm dx)\varphi$.
+This is a polynomial of degree $\deg Q$ times $\varphi$, since
+$\varphi^{(j)}/\varphi$ has degree exactly $j$.
+
+Conversely, for a polynomial of degree $m$ times a Gaussian density,
+the $n$th derivative is a polynomial of degree $n+m$ times the same
+Gaussian. Its excess is at most $m$. In the bounded case just proved
+we thus have $d\le m=\deg Q\le d$. This also proves the assertion
+about eventual equality.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+The Quicksort density satisfies $s_n-n\to\infty$.
+\end{corollary}
+\begin{proof}
+With $\gamma=(2-1/\log 2)^{-1}$, Janson
+\cite[Theorem~1.1(i)]{Janson} gives
+$\Pr(Z<-x)\le C\exp(-c e^{\gamma x})$ for large $x$ and some
+$c,C>0$. A positive polynomial times a Gaussian density has mass at
+least $\exp(-C' x^2)$ on $[-x-1,-x]$ for all large $x$, since the
+polynomial is bounded below there by a positive constant. Theorem
+\ref{thm:bounded} and monotonicity of the excess finish the proof.
+\end{proof}
+
+\section{A finite obstruction to the minimum count}
+
+We return to \eqref{eq:cauchy} at a single order. For $s_n=n$ the
+measure $\nu_n$ has total mass one, and formally $P_nA_n=H$, where
+$H(z)=\sum_{j\ge0}z^j\int y^j\dd\nu_n(y)$.
+
+\begin{proposition}\label{prop:log}
+If $s_n=n$, then every real polynomial $p(x)=\sum_{i=0}^r p_i x^i$
+satisfies
+\begin{equation}\label{eq:sign-test}
+ \sum_{i,j=0}^r p_i p_j[z^{i+j+2}]\log A_n(z)\ge0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The contribution of $-\log P_n$ to the left side is
+$\sum_j\int_0^1 u\alpha_j^2 p(u\alpha_j)^2\dd u\ge0$. We prove the
+same positivity for $\log H$.
+
+First suppose the probability measure is finitely supported. Let $D$
+be diagonal with its support points on the diagonal and $v$ the unit
+column vector of square roots of the masses. Then
+$H=v^{\mathsf T}(I-zD)^{-1}v$. Use the formal identity
+\[
+ \log H=\int_0^1\frac{H-1}{1+u(H-1)}\dd u .
+\]
+Writing $B=I-u vv^{\mathsf T}$, the integrand is
+$zv^{\mathsf T}D(I-zBD)^{-1}v$. Indeed, multiplication by $I-zBD$
+shows that $(I-zBD)^{-1}v=(I-zD)^{-1}v/(1+u(H-1))$.
+Since $B$ is positive semidefinite, set
+$T=B^{1/2}DB^{1/2}$ and $w=B^{1/2}Dv$.
+In degree $l\ge2$ the coefficient of the integrand is
+$w^{\mathsf T}T^{l-2}w$. Its quadratic form in \eqref{eq:sign-test}
+is $\|p(T)w\|^2$. Integration preserves the inequality.
+
+For a general probability measure with all moments, truncate a variable
+with this law to $[-M,M]$ and round to a grid of mesh $1/M$.
+Each fixed moment converges by dominated convergence, and each formal
+logarithm coefficient is a polynomial in finitely many moments. The
+inequality therefore passes to the limit.
+\end{proof}
+
+The next section provides an explicit polynomial violating
+\eqref{eq:sign-test} at $n=11$. Since a finite excess is even, that
+will give $s_{11}\ge13$, including the possibility of infinitely many
+changes.
+\section{Finite moment certificates}\label{sec:certificates}
+
+Two positivity tests will use the same cumulants of $Z$.  The integer
+witnesses came from numerical searches for negative directions of
+the corresponding quadratic forms. We give recurrences and rounding
+rules to check them using rational arithmetic alone.
+Hennequin \cite[p.~332]{Hennequin} already tabulated a negative
+twelfth cumulant.  Hoffman and Kuba~\cite[arXiv version,
+Theorem~6]{HK} record the rational-plus-zeta form below, crediting
+Hennequin's thesis.  We derive a coefficient recursion suited to
+the higher orders needed here.
+
+\subsection{A diagonal recursion}
+
+From here on $Z$ has the Quicksort law \eqref{eq:fixed}. Let $\gamma_E$ be Euler's constant.
+Put
+\[
+ B(t)=e^{2\gamma_E t}\Gamma(1+2t)\psi(t)=\sum_{j\ge0}b_jt^j,
+ \qquad L_h(t)=\prod_{i=1}^h(i+2t).
+\]
+Write $a_h=[t^h]L_h(t)B(t)$.  Thus $L_0=1$, $b_0=1$ and $b_1=0$ by centering.
+
+\begin{lemma}\label{lem:cert-diag}
+For every $n\ge0$,
+\begin{equation}\label{eq:cert-diag}
+ [t^n]e^{-t}L_{n+1}(t)B(t)=\sum_{h=0}^n a_h a_{n-h}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Quicksort fixed point with toll
+$1+2u\log u+2(1-u)\log(1-u)$ gives
+\[
+ e^{-t}B(t)=\int_0^1 B(ut)B((1-u)t)K(ut,(1-u)t;u)\,du,
+\]
+where
+\[
+ K(v,w;u)=
+ \frac{\Gamma(1+2v+2w)}{\Gamma(1+2v)\Gamma(1+2w)}
+ u^{2v}(1-u)^{2w}.
+\]
+Multiply by $L_{n+1}(t)$.  On the right substitute $t=v+w$ in
+this multiplier before setting $v=ut$, $w=(1-u)t$.  The coefficient
+of $v^hw^{n-h}$ acquires the weight $u^h(1-u)^{n-h}$.  We may
+integrate this weight against the kernel before extracting the
+coefficient, since on sufficiently small complex discs the integrand
+is bounded by a constant times $[u(1-u)]^{-1/2}$.  The beta integral gives
+\[
+ \int_0^1 u^h(1-u)^{n-h}K(v,w;u)\,du
+ =\frac{L_h(v)L_{n-h}(w)}{L_{n+1}(v+w)}.
+\]
+The denominator cancels the multiplier.  The coefficient therefore
+factors as $a_h a_{n-h}$, proving \eqref{eq:cert-diag}.
+\end{proof}
+
+At order $n\ge2$ the coefficients of $b_n$ on the two sides of
+\eqref{eq:cert-diag} are $(n+1)!$ and $2n!$.  Set $b_n=0$
+temporarily, subtract the left side from the right, and divide by
+$(n-1)n!$ to obtain $b_n$.  All operations here are exact over
+$\mathbb Q$.  For any formal series $D(t)=1+\sum_{j\ge1}d_jt^j$
+write $\lambda_j(D)=j[t^j]\log D(t)$.  From
+$D(t)\sum_{j\ge1}\lambda_j(D)t^j=tD'(t)$ we obtain
+\begin{equation}\label{eq:cert-log}
+ \lambda_j(D)=j d_j-\sum_{i=1}^{j-1}\lambda_i(D)d_{j-i}.
+\end{equation}
+Let $c_j=(j-1)!\lambda_j(B)$.  For $|x|<1/2$ the beta integral gives
+\[
+ N^x\prod_{i=1}^N(1+x/i)^{-1}
+ =\int_0^N y^x(1-y/N)^{N-1}\,dy\longrightarrow\Gamma(1+x)
+\]
+by domination by $(y^{-1/2}+y^{1/2})e^{-y/2}$ for $N\ge2$.
+Expanding the logarithm near zero, the linear term tends to
+$-\gamma_E x$ and the higher terms converge absolutely to
+$\sum_{j\ge2}(-x)^j\zeta(j)/j$.  Hence
+\begin{equation}\label{eq:cert-kappa}
+ \kappa_1=0,\qquad
+ \kappa_j=c_j-(-2)^j(j-1)!\zeta(j)\quad(j\ge2).
+\end{equation}
+For checks, $c_2=7$, $c_3=-19$ and
+\[
+ c_{12}=\frac{76372354431694636659849988531}{466996528845000000},
+ \qquad -0.860<\kappa_{12}<-0.859.
+\]
+The last inequality follows already by summing $i^{-12}$ through
+$i=100$ and bounding the remaining sum by $1/(11\cdot100^{11})$.
+
+\subsection{Rational bounds and moment coefficients}
+
+Use $M=1152$ and $S=2^{480}$ throughout.  For $2\le j\le90$ compute
+\[
+ T_j=\sum_{i=1}^M\left\lfloor
+ \frac{(-1)^{i-1}}{i^j}\sum_{s=i}^{M}\binom Ms
+ \right\rfloor,\qquad
+ \zeta(j)\in
+ \frac{[T_j,T_j+M+1]}{2^M(1-2^{1-j})}.
+\]
+Indeed, let $U$ be a product of $j$ independent uniform variables
+on $(0,1)$.  Then $\mathbb E U^{i-1}=i^{-j}$, so the alternating
+series gives $\mathbb E(1+U)^{-1}=(1-2^{1-j})\zeta(j)$.
+Subtracting $(1-U)^M/(1+U)$ from $2^M/(1+U)$ leaves the polynomial
+\[
+ \sum_{i=1}^M(-U)^{i-1}\sum_{s=i}^M\binom Ms ,
+\]
+as multiplication by $1+U$ verifies.  The subtracted term lies in
+$[0,1]$ and each signed floor loses less than one.  This proves the
+stated bounds, including for negative summands.
+
+For clarity, write $\mathcal R([l,u])=
+ [\lfloor Sl\rfloor,\lceil Su\rceil]/S$.
+Substitute the zeta intervals into \eqref{eq:cert-kappa} and apply
+$\mathcal R$ to get intervals $K_j$ for the cumulants.
+All subsequent expressions use ordinary interval sums and products,
+taking the minimum and maximum of the four endpoint products.
+Round only where $\mathcal R$ is indicated.  Exact numbers denote
+singleton intervals.
+
+Define $\mu_r(x)=r![t^r]\exp(x\log\psi(t))$.  Differentiation gives
+\[
+ \mu_0(x)=1,\qquad
+ \mu_r(x)=x\sum_{j=2}^r\binom{r-1}{j-1}\kappa_j\mu_{r-j}(x)
+ \quad(r\ge1).
+\]
+Thus $\deg\mu_r\le\lfloor r/2\rfloor$.  Enclose $[x^\ell]\mu_r(x)$
+by $C_{r,\ell}$, with $C_{0,0}=1$, $C_{r,0}=0$ for $r>0$,
+and zeros outside $0\le\ell\le\lfloor r/2\rfloor$.  In increasing
+order of $r$ through 90 set
+\begin{equation}\label{eq:cert-C}
+ C_{r,\ell}=\mathcal R\left(
+ \sum_{j=2}^r\binom{r-1}{j-1}K_j C_{r-j,\ell-1}\right),
+ \qquad 1\le\ell\le\lfloor r/2\rfloor .
+\end{equation}
+Inclusion follows inductively.  In particular $\mathbb E Z^r=\mu_r(1)$
+lies in $\sum_\ell C_{r,\ell}$.
+
+\subsection{Obstruction to every integer convolution root}
+
+\begin{proposition}\label{prop:cert-roots}
+For no integer $m\ge2$ is the law of $Z$ the $m$-fold convolution
+of one probability law on $\mathbb R$.
+\end{proposition}
+
+\begin{proof}
+If $Y$ were such a summand, independence would give
+$(\mathbb E e^{tY})^m=\psi(t)$, finite for all real $t$.
+The positive real root near zero determines all the moments,
+$\mathbb E Y^r=\mu_r(1/m)$.  In particular every real polynomial
+$p(y)=\sum_{i=0}^d p_i y^i$ would satisfy
+\[
+ Q_p(m)=\sum_{i,j=0}^d p_i p_j\mu_{i+j}(1/m)
+       =\mathbb E[p(Y)^2]\ge0.
+\]
+For example, $m\mathbb E Y^{12}=\kappa_{12}+O(1/m)$ excludes all
+sufficiently large orders.  To exclude even small orders we use
+the following five polynomials.  Column $b$ gives the coefficients
+of $p^{[b]}$ in ascending degree, with blanks denoting zeros.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{r|rrrrr}
+ i& b=2& b=3& b=5& b=7& b=8\\ \hline
+0 & -318200005857 & -419346 & 5 & 2 & 0\\
+1 & 2408681328537 & 1476209 & -788 & 55 & 1\\
+2 & 13975887282611 & 20641372 & -1327 & -58 & -17\\
+3 & -34950593400943 & -28402847 & 14150 & -880 & -25\\
+4 & -70328418831598 & -117214656 & -1014 & 1461 & 180\\
+5 & 161847987339725 & 202988921 & -54586 & 38 & -224\\
+6 & 44575481020662 & 56155505 & 76994 & -1124 & 107\\
+7 & -262571256726400 & -338874766 & -45232 & 671 & -20\\
+8 & 152482717335209 & 320386233 & 13163 & -144 & 1\\
+9 & 67175230152499 & -153694815 & -1855 & 10 & \\
+10 & -131877053977635 & 43446384 & 100 &  & \\
+11 & 81067833627141 & -7487911 &  &  & \\
+12 & -28986730145463 & 769389 &  &  & \\
+13 & 6788709736588 & -43032 &  &  & \\
+14 & -1081918511423 & 1000 &  &  & \\
+15 & 117825492459 &  &  &  & \\
+16 & -8570490496 &  &  &  & \\
+17 & 391901883 &  &  &  & \\
+18 & -9718208 &  &  &  & \\
+19 & 73104 &  &  &  & \\
+20 & 1000 &  &  &  & \\
+\end{array}
+\]}
+
+Here are explicit arithmetic instructions for the bounds below.
+For each column of degree $d$ form the intervals
+\[
+ D_\ell=\sum_{i,j=0}^d p_i p_j C_{i+j,\ell},
+ \qquad
+ E_h(b)=\sum_{\ell=0}^{d-h}\binom{d-\ell}{h}b^{d-\ell-h}D_\ell.
+\]
+By the binomial theorem $E_h(b)$ encloses the coefficient of $z^h$
+in $(b+z)^d Q_p(b+z)$.  For $b=2,3,5,7$, the ceilings of the
+upper endpoints of $E_0(b)/b^d$ are respectively
+\[
+ -77662092546066375336684,\quad -540772619462,\quad
+ -308167,\quad -424 .
+\]
+For $b=8$ we have $E_8(8)=[0,0]$ since $p_0=0$.  The ceilings of the
+upper endpoints of $E_h(8)$ for $h=0,\ldots,7$ in order are
+\[
+ \begin{array}{rrrr}
+ -18572309,&-111437587,&-60832420,&-13910109,\\
+ -1630255,&-99359,&-2744,&-18 .
+ \end{array}
+\]
+Consequently $m^8 Q_{p^{[8]}}(m)<0$ for every $m\ge8$ by taking
+$z=m-8$.  Each of orders four and six would give a square root by
+grouping the summands into two equal blocks.  This exhausts the
+integers $m\ge2$.
+\end{proof}
+
+\subsection{The eleventh derivative}
+
+For the series $A_{11}$ of \eqref{eq:sign-test}, enclose
+$[z^r]A_{11}$ by $I_r$ and $[z^r]\log A_{11}$ by $J_r$.
+Use $I_0=1$ and, for $1\le r\le90$, the following instances of
+the moment formula and \eqref{eq:cert-log}:
+\[
+ \begin{aligned}
+ I_r&=\mathcal R\left(\frac{\binom{11+r}{r}}{11^r}
+                  \sum_\ell C_{r,\ell}\right),\\
+ H_r&=\mathcal R\left(rI_r-\sum_{i=1}^{r-1}H_i I_{r-i}\right),
+ \qquad J_r=\mathcal R(H_r/r).
+ \end{aligned}
+\]
+Here $H_r$ encloses $\lambda_r(A_{11})$.  The integer coefficients
+of the final witness $p$ are given by the two pairs of columns below.
+{\small\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{r|r@{\qquad}r|r}
+ i&p_i&i&p_i\\ \hline
+0 & -534826 & 23 & 416785018538991610617514\\
+1 & 16926860 & 24 & -589543920378433720586465\\
+2 & 863099254 & 25 & 655219583170401982800722\\
+3 & -5411513573 & 26 & -566877743669683128741645\\
+4 & -211200689008 & 27 & 359948495672198939168553\\
+5 & 1165552850876 & 28 & -128550322618603323016688\\
+6 & 20168958535077 & 29 & -39663069403243493614103\\
+7 & -146891069491679 & 30 & 112021287087974324942727\\
+8 & -777104943258544 & 31 & -109980254056359779360478\\
+9 & 9463500400626483 & 32 & 75508867762584336669348\\
+10 & -2099776490546461 & 33 & -40553082322388144596810\\
+11 & -288033093494276915 & 34 & 17685106493675581039507\\
+12 & 1076176376337602362 & 35 & -6351318644489392133901\\
+13 & 2374101930333398609 & 36 & 1884667509275415091316\\
+14 & -28534054689598288197 & 37 & -460464086412521190385\\
+15 & 68392932195242437903 & 38 & 91767942962342950736\\
+16 & 130456697692622221274 & 39 & -14685194181955820181\\
+17 & -1292023329076557789842 & 40 & 1841614265865148253\\
+18 & 3573039332077464517820 & 41 & -174292968759566323\\
+19 & -2181721894024502937211 & 42 & 11701091810172783\\
+20 & -19243247075039520793094 & 43 & -496410866569442\\
+21 & 88515366664831409203395 & 44 & 10000000000000\\
+22 & -226696510320273534986324 &  & \\
+\end{array}
+\]}
+Summing the intervals with these signed multipliers, and rounding
+only the two final endpoints outwards to integers, gives
+\[
+ \sum_{i,j=0}^{44}p_i p_j J_{i+j+2}
+ \ \subseteq\ [-67275493,-67275492].
+\]
+The largest index is $2\cdot44+2=90$.  This violates
+\eqref{eq:sign-test} for $n=11$, excluding exactly eleven sign
+changes.  The lower bound and parity for finite counts consequently
+give $s_{11}\ge13$, also valid if the count is infinite.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:cert-roots} proves the convolution assertion.
+The last certificate and Proposition~\ref{prop:log} give the lower
+bound at order eleven. Corollary~\ref{cor:tail} gives divergence.
+\end{proof}
+
+\section*{Scope and further questions}
+The square tests use identical summands. Whether there is a decomposition
+into two independent nondegenerate summands of different laws remains
+a separate question. The sign test gives no upper bound on $s_{11}$.
+Determining the first $n$ with $s_n>n$, finding a quantitative growth
+bound for the excess and deciding unimodality are natural next problems.
+
+\paragraph{AI assistance.}
+OpenAI Codex contributed proof arguments and manuscript text and assisted with the literature search,
+computational verification and internal proof audits.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Fill}
+J.~A. Fill, \emph{A local limit theorem for QuickSort key comparisons},
+BIRS Workshop in Analytic and Probabilistic Combinatorics,
+25 October 2016. \href{https://archive.birs.ca/files/2016/16w5048/files/Fill.pdf#page=46}{Slides, p.~46}.
+
+\bibitem{FJ}
+J.~A. Fill and S.~Janson, Smoothness and decay properties of the
+limiting Quicksort density function, in \emph{Mathematics and Computer
+Science: Algorithms, Trees, Combinatorics and Probabilities}, Trends in
+Mathematics, Birkh\"auser, Basel, 2000, 53--64.
+\doi{10.1007/978-3-0348-8405-1_5}. \arxiv{math/0005235v1}.
+
+\bibitem{Hennequin}
+P.~Hennequin, Combinatorial analysis of quicksort algorithm,
+\emph{RAIRO Inform. Th\'eor. Appl.} \textbf{23} (1989), no.~3, 317--333.
+\doi{10.1051/ita/1989230303171}.
+
+\bibitem{Hirschman}
+I.~I. Hirschman, Jr., Proof of a conjecture of I.~J. Schoenberg,
+\emph{Proc. Amer. Math. Soc.} \textbf{1} (1950), 63--65.
+\doi{10.1090/S0002-9939-1950-0032705-7}.
+
+\bibitem{Hoare}
+C.~A.~R. Hoare, Quicksort, \emph{The Computer Journal} \textbf{5}
+(1962), no.~1, 10--16. \doi{10.1093/comjnl/5.1.10}.
+
+\bibitem{HK}
+M.~E. Hoffman and M.~Kuba, Logarithmic integrals, zeta values,
+and tiered binomial coefficients, \emph{Monatsh. Math.} \textbf{195}
+(2021), no.~1, 119--154. \doi{10.1007/s00605-021-01533-9}.
+\arxiv{1906.08347v3}.
+
+\bibitem{Janson}
+S.~Janson, On the tails of the limiting Quicksort distribution,
+\emph{Electron. Commun. Probab.} \textbf{20} (2015), no.~81, 1--7.
+\doi{10.1214/ECP.v20-4525}. \arxiv{1508.07230v2}.
+
+\bibitem{Koide}
+A.~Koide, \emph{Unbounded sign-change excess in derivatives of the
+Riemann--Jacobi kernel}, Zenodo preprint, version~3, 14 November 2026.
+\doi{10.5281/zenodo.24215560}.
+
+\bibitem{KS}
+M.~Kwa\'snicki and T.~Simon, Characterisation of the class of
+bell-shaped functions, \emph{Math. Z.} \textbf{301} (2022), no.~3,
+2659--2683. \doi{10.1007/s00209-022-02997-7}. \arxiv{1910.07752v1}.
+
+\bibitem{Regnier}
+M.~R\'egnier, A limiting distribution for quicksort, \emph{RAIRO
+Inform. Th\'eor. Appl.} \textbf{23} (1989), no.~3, 335--343.
+\doi{10.1051/ita/1989230303351}.
+
+\bibitem{Rosler}
+U.~R\"osler, A limit theorem for \textquotedblleft quicksort\textquotedblright,
+\emph{RAIRO Inform. Th\'eor. Appl.} \textbf{25} (1991), no.~1, 85--100.
+\doi{10.1051/ita/1991250100851}.
+
+\bibitem{Zacharovas}
+V.~Zacharovas, \emph{On the exponential decay of the characteristic
+function of the quicksort distribution}, AofA 2016, Krak\'ow.
+\arxiv{1605.04018v1}.
+\end{thebibliography}
+\end{document}

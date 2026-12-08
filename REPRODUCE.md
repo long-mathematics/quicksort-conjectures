@@ -6,7 +6,7 @@ From the repository root, use Python 3.10 or later with assertions enabled. The 
 ./check.sh
 ```
 
-The script creates a temporary directory, runs the eighteen programs below and compares their output with the saved text files. It does not fetch data or change the checkout.
+The script creates a temporary directory, runs the original eighteen programs below and the separate [paper 2 manuscript checks](papers/README.md#reproduction) and compares their output with the saved text files. It does not fetch data or change the checkout.
 
 | Program | Scope of the check |
 |---|---|

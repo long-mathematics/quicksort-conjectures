@@ -1,5 +1,7 @@
 # The left tail has a common periodic correction on the double-log scale
 
+[Paper 1](../papers/left-tail/main.tex), Corollary 11, strengthens the one-sided upper bound below. Constancy of the periodic correction is still open.
+
 **Draft proof for review.** This sharpens the [bounded-error left-tail argument](limit-law.md#1-the-left-tail-at-bounded-logarithmic-error). The remaining question is whether the periodic function below is constant. No nontrivial oscillation is asserted.
 
 ## What the original formulas predict

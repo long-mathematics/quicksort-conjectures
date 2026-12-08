@@ -1,0 +1,726 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153E56}
+\definecolor{accent}{HTML}{006568}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Sharp Left-Tail Bounds for the Limiting Quicksort Distribution},pdfauthor={Christopher D. Long}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}C. D. Long}
+\fancyhead[R]{\small\color{ink}Left-tail bounds for Quicksort}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title{\bfseries\color{ink}Sharp Left-Tail Bounds for the\\Limiting Quicksort Distribution}
+\author{Christopher D. Long}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ and $f$ be the distribution function and density of the limiting
+Quicksort comparison count after centering and division by the input size.
+We prove that $\log(-\log F(-x))=x/b+O(1)$, where $b=2-1/\log 2$.
+The same bound holds for $f(-x)$ and the tail suprema of all fixed
+derivatives, resolving a question of Fill and Hung. The proof assigns a
+different tolerance to each nearly balanced split. Stopping the recursion
+when the weights become small gives eventual positivity of every fixed
+density derivative on the left. We also identify a common continuous
+periodic correction on the double logarithmic scale and obtain pointwise
+ratios between successive derivatives. Whether the correction is constant
+remains open.
+\end{abstract}
+
+\section{Results and background}
+
+Let $C_n$ count key comparisons in Hoare's Quicksort~\cite{Hoare} on $n$ distinct keys.
+The pivot is uniform at each call, the two recursive calls use independent
+randomness, and a partition of size $j$ costs $j-1$ comparisons. Put
+\[
+ \mu_n=2(n+1)\sum_{j=1}^n\frac1j-4n,\qquad
+ \frac{C_n-\mu_n}{n}\ \xrightarrow{\ d\ }\ Z .
+\]
+Here $\mu_n=\E C_n$ \cite[before (1.1)]{FJ}.
+Each key contributes one comparison per ancestor in the corresponding
+random binary search tree. Thus $C_n$ is its internal path length.
+The convergence follows from R\'egnier \cite[Theorem~1]{Reg}
+and R\"osler \cite[Theorem~3.1]{Ros}. Write $F$ and $f$ for the distribution
+function and density of $Z$. It will be convenient to reflect the variable,
+so that
+\[
+ X=-Z,\quad L(x)=\Prob(X\ge x)=F(-x),\quad h(x)=f(-x).
+\]
+All logarithms are natural. The centered variable $X$ has all real
+exponential moments and satisfies
+\begin{equation}\label{fp}
+ X\ \overset d=\ UX_1+(1-U)X_2-g(U),\qquad
+ g(u)=1+2u\log u+2(1-u)\log(1-u).
+\end{equation}
+Here $U$ is uniform on $(0,1)$ and $X_1,X_2$ are copies of $X$, all
+independent. See R\"osler \cite[Theorems~2.1 and 4.2]{Ros} and
+Fill and Janson \cite[(1.1)--(1.3)]{FJ}. By \cite[Theorems~3.1
+and 4.1, Corollary~4.2]{FJ}, $f$ is strictly positive, smooth with
+all derivatives bounded, and satisfies a pointwise density equation.
+
+The largest possible increase from the toll $-g$ occurs at the midpoint.
+Write
+\[
+ a=-g(1/2)=2\log 2-1,\qquad b=\frac{a}{\log 2},\qquad
+ D_k(x)=\sup_{v\ge x}|L^{(k)}(v)|\quad(k\ge0).
+\]
+Thus $D_0=L$. For $q=h$ or $q=D_k$ with $k$ fixed, the bounds of
+Janson \cite[Theorem~1.1(i)]{J} and Fill and Hung
+\cite[Theorems~1.1 and 1.2]{FH} give
+\[
+ \frac{x}{b}-O(1)\ \le\ \log(-\log q(x))\
+ \le\ \frac{x}{b}+\log\log x+O(1).
+\]
+Fill and Hung \cite[p.~5, Open Problem, (1.19)--(1.20)]{FH2}
+asked whether the extra $\log\log x$ can be removed.
+
+\begin{theorem}\label{basic}
+For $q=h$ and for $q=D_k$ at every fixed order $k\ge0$,
+\[
+ \log(-\log q(x))=x/b+O(1)\qquad (x\to\infty).
+\]
+\end{theorem}
+
+The proof in Section~\ref{sec:elementary} needs no analysis of a
+transform. For the finer result define $K(t)=\log\E e^{tX}$.
+For $t>0$ and $y\in\R$ put
+\begin{equation}\label{rates}
+ \Lambda(t)=\lim_{m\to\infty}
+   \left(2^{-m}K(2^m t)-ma t\right),\qquad
+ I(y)=\sup_{t>0}\{ty-\Lambda(t)\}.
+\end{equation}
+
+\begin{theorem}\label{main}
+The limit in \eqref{rates} exists. The function $I$ is positive and
+convex, $I(y+a)=2I(y)$, and $I'$ is positive and locally Lipschitz.
+For each fixed integer $k\ge0$,
+\begin{equation}\label{ratios}
+ f^{(k)}(-x)\sim I'(x)^k f(-x)
+           \sim I'(x)^{k+1}F(-x)\qquad (x\to\infty).
+\end{equation}
+In particular $f^{(k)}(-x)>0$ for all sufficiently large $x$.
+For every $q$ in Theorem~\ref{basic}, and also for $q(x)=f^{(k)}(-x)$,
+\begin{equation}\label{periodic}
+ \log(-\log q(x))=x/b+P(x)+o(1),\qquad
+ P(x)=\log I(x)-x/b .
+\end{equation}
+The same continuous $a$-periodic function $P$ works at every order.
+\end{theorem}
+
+Fill and Hung \cite[Remark~1.3(b), (1.8)]{FH} conjectured a constant
+in place of $P$ and noted that even the eventual signs were unknown.
+Section~\ref{sec:tree} proves the signs using only Theorem~\ref{basic}
+and properties of the law from the literature. Section~\ref{sec:dyadic}
+identifies the periodic correction. Section~\ref{sec:slopes} proves the
+ratios by showing that the exponential tilts in the stopped recursion
+concentrate at a single slope. Section~\ref{sec:open} compares the result
+with the formal asymptotics of Knessl and Szpankowski \cite{KS}.
+
+\section{Summable losses at balanced splits}\label{sec:elementary}
+
+Janson \cite[\S3]{J} and Fill and Hung \cite[Lemma~3.1 and
+Proposition~3.2]{FH} iterate a nearly balanced split with a tolerance
+chosen for the final target $x$. In the logarithm of the resulting lower
+bound, a loss incurred $i$ steps from the start carries relative weight
+$2^{-i}$. This allows the tolerance to decrease geometrically.
+
+\begin{proof}[Proof of Theorem~\ref{basic}]
+For $t\ge0$ let $m(t)=\min\{1,\min_{0\le z\le t}h(z)\}>0$.
+We first show, for $t\ge1$ and $0<\delta\le a/2$, that
+\begin{equation}\label{one-step}
+ m(t+a-\delta)\ge c\,\delta^{3/2}m(t)^2
+\end{equation}
+with an absolute $c\in(0,1)$. For $t<y\le t+a-\delta$, the reflected
+density equation from \cite[Theorem~4.1]{FJ} gives
+\[
+ h(y)=\int_0^1\int_{\R}
+ h(z)h\left(\frac{y+g(u)-uz}{1-u}\right)\frac{\dd z\dd u}{1-u}.
+\]
+Restrict to $|u-1/2|\le\sqrt\delta/6$. Then $1/3\le u\le2/3$,
+and $0\le g(u)+a\le\delta/2$ since $g''\le9$ on that interval.
+Thus $s=y+g(u)$ lies between $t-a$ and $t-\delta/2$.
+For $|z-s|\le\delta/8$ the second argument differs from $s$ by at most
+$\delta/4$. Both arguments belong to $[0,t]$. The retained area in
+$(u,z)$ is $\delta^{3/2}/12$, proving \eqref{one-step} on the new
+interval. On the old interval $m(t)\le1$ suffices.
+
+Set $t_0=1$, $\delta_i=a2^{-i-1}$ and $t_i=t_{i-1}+a-\delta_i$ for
+$i\ge1$. By \eqref{one-step},
+\[
+ 2^{-j}\log\frac1{m(t_j)}
+ \le \log\frac1{m(1)}
+ +\sum_{i=1}^j 2^{-i}\left(\log\frac1c+\frac32\log\frac1{\delta_i}\right)
+ \le C .
+\]
+Since $1+ja-a/2\le t_j\le1+ja$, the least $j$ with $t_j\ge x$
+satisfies $2^j=O(e^{x/b})$. Hence $h(x)\ge\exp(-C'e^{x/b})$
+for large $x$. Integration from $x$ to $x+1$ gives the same bound
+for $L$ with a changed constant. The cited upper bounds now give
+\begin{equation}\label{crude}
+ e^{-C e^{x/b}}\le q(x)\le e^{-c e^{x/b}}\qquad(q=h,L)
+\end{equation}
+for suitable $C>c>0$.
+
+For $k\ge1$ choose a fixed step $d>0$ with $ce^{d/b}>C$.
+In the $k$th forward difference of $L$ with step $d$, all terms
+after the first have total absolute value at most
+$(2^k-1)L(x+d)=o(L(x))$. Iterating the fundamental theorem of calculus
+gives $d^kD_k(x)\ge|\Delta_d^k L(x)|\ge L(x)/2$ for large $x$.
+The upper bound for $D_k$ in \cite[Theorem~1.2]{FH} completes the proof.
+\end{proof}
+
+\section{Stopping the recursion by mass}\label{sec:tree}
+
+We next obtain signs and two-sided bounds for the derivatives. Throughout
+the proof let $N=2^m$ and $x=ma+y$, with $y$ in a fixed compact interval
+$J$. Estimates will be uniform on $J$ as $m\to\infty$. We write
+$\asymp$ for two-sided bounds by positive constant multiples.
+
+\begin{proposition}\label{rough}
+For each fixed $j\ge0$, as $x\to\infty$,
+\[
+ \frac{f^{(j)}(-x)}{f(-x)}\asymp e^{jx/b},\qquad
+ \frac{h(x)}{L(x)}\asymp e^{x/b}.
+\]
+In particular these ratios are positive eventually.
+\end{proposition}
+
+\subsection{The stopped tree}
+
+Start with weight one. At each active node of weight $w$ take a fresh
+uniform $u$, add $-wg(u)$ to a sum $A$, and split the weight into
+$wu$ and $w(1-u)$. Stop each branch at its first weight at most $1/T$,
+where $T>1$. Write $M$ for the number of leaves and $w_i$ for their
+weights. At generation $l$ in the unrestricted tree the expected sum of
+squared weights is $(2/3)^l$. The probability of an active node there
+is at most $T^2(2/3)^l$. Thus the tree is finite almost surely. If
+$G$ is the number of active generations, then $M\le1+TG$, since
+each generation has at most $T$ active nodes. Summing the geometric
+tail for $G$ beyond a sufficiently large multiple of $\log(2T)$ yields
+\begin{equation}\label{moments}
+ \E M^q=O_q\big((T\log(2T))^q\big)
+ \qquad(q=1,2,\ldots).
+\end{equation}
+With independent copies $X_i$ independent of the tree,
+\begin{equation}\label{stop}
+ X\ \overset d=\ A+S,\qquad S=\sum_{i=1}^M w_iX_i,\qquad
+ \sum_i w_i=1,\qquad \max_i w_i\le 1/T .
+\end{equation}
+Indeed impose also a deterministic generation cutoff, iterate \eqref{fp},
+then let the cutoff tend to infinity. The chance that the cutoff affects
+the construction tends to zero.
+
+\begin{lemma}\label{shift}
+Every finite stopped tree satisfies $A\le b\log T+C$ with an absolute $C$.
+\end{lemma}
+\begin{proof}
+Measure weights in units of $1/T$. For a subtree of scaled weight $t$,
+bound its contribution to $TA$ by $B(t)=bt\log t+Ct$ if $t>1$, and
+by zero otherwise. If the logarithmic formula is used at both children,
+the slack at an internal node is
+\[
+ B(t)+tg(u)-B(tu)-B(t(1-u))=t(1-H(u)/\log2),
+\]
+where $H(u)=-u\log u-(1-u)\log(1-u)$. Replacing the formula for a
+stopped child of scaled weight $v$ by zero can cost at most
+$b\exp(-1-C/b)$, the maximum of $-bv\log v-Cv$. A loss occurs only
+if $v<e^{-C/b}$. Choose $C$ so that $e^{-C/b}<1/4$ and twice the
+maximum loss is below $1-H(1/4)/\log2$. Whenever there is a loss,
+one split proportion is below $1/4$ because $t>1$. The slack covers
+both replacements. Induction up the tree gives $TA\le B(T)$.
+\end{proof}
+
+\subsection{Discarding trees after differentiation}
+
+Put $T=N/D$ with $D$ a sufficiently large fixed constant.
+Since $b\log N=ma$, Lemma~\ref{shift} ensures $z=x-A\ge1$ throughout $J$.
+Set $v_i=Nw_i$, so $v_i\le D$ and $\sum_i v_i=N$. Let $p$ denote the
+density of $S$ conditional on the tree. Convolution with the summand
+of largest weight, at least $1/M$, gives
+$\|p^{(j)}\|_\infty\le C_jM^{j+1}$. By \eqref{moments}, differentiation
+under the tree average is justified for each fixed order, giving
+\begin{equation}\label{mix}
+ h^{(j)}(x)=\E p^{(j)}(z).
+\end{equation}
+We always hold the stopping rule fixed during differentiation.
+
+By \eqref{crude}, $h(x)\ge e^{-C_JN}$ for all large $m$. Fix
+$H_0>C_J+2$. Call a tree good at $y$ if
+\begin{equation}\label{good}
+ \sum_i v_i^2\ge\epsilon N,\qquad 1\le z\le R .
+\end{equation}
+The constants $\epsilon>0$ and $R$ can be chosen so that on all other
+trees $\Prob(S\ge z/2\mid\text{tree})\le e^{-2H_0N}$. Indeed for $B>0$
+the exponential bound is
+\[
+ \exp\left(-NBz/2+\sum_i K(Bv_i)\right)
+ \le\exp\left(-NBz/2+C_{B,D}\sum_i v_i^2\right)
+\]
+because $K(t)=O(t^2)$ near zero. First choose $B>4H_0$, then take
+$\epsilon$ small and $R$ large, using $\sum_i v_i^2\le DN$.
+
+For a function $u$ write $\|u\|_r=\sup_{v\ge r}|u(v)|$ in the next
+inequality. The half-line Landau--Kolmogorov inequality
+\cite[Lemma~2.1]{FH} gives, for $0<l<k$,
+\[
+ \|u^{(l)}\|_r\le C_{k,l}\|u\|_r^{1-l/k}\|u^{(k)}\|_r^{l/k}.
+\]
+Apply it to the conditional survival function at $r=z/2$ with
+$l=j+1$, $k=2j+2$. On bad trees it gives
+$|p^{(j)}(z)|\le C_jM^{j+1}e^{-H_0N}$. By \eqref{moments},
+\begin{equation}\label{bad}
+ \E\left[\mathbf1_{\rm bad}|p^{(j)}(z)|\right]
+ \le e^{-N}h(x)
+\end{equation}
+for each fixed $j$ and all large $m$. The sets of good and bad trees
+are used only after taking the derivatives in \eqref{mix}.
+
+\subsection{A uniform estimate under exponential tilting}
+
+On a good tree choose $s$ by
+\begin{equation}\label{saddle}
+ z=\frac1N\sum_i v_iK'(s v_i).
+\end{equation}
+The right side is zero at $s=0$ and strictly increasing. Since
+$\sum_i v_i=N$, at least $\epsilon N/2$ of the sum of squares comes
+from $v_i\ge\epsilon/2$. There are at least $\epsilon N/(2D^2)$ such
+indices. Also $K'(t)\to\infty$, by convexity and unbounded support.
+Thus the right side eventually exceeds $R$ uniformly, while it is
+bounded above by $K'(sD)$ for $s\ge0$. The solution lies in a fixed
+compact subinterval of $(0,\infty)$.
+
+\begin{lemma}\label{local}
+On good trees, uniformly for each fixed $j\ge0$,
+\[
+ \frac{p^{(j)}(z)}{N^j p(z)}=(-s)^j+O_j(N^{-1/2}),\qquad
+ (\log p)''(z)\ge-CN.
+\]
+\end{lemma}
+\begin{proof}
+Tilt each copy $X_i$ by $\theta_i=sv_i$, multiplying its density at $u$
+by $e^{\theta_i u-K(\theta_i)}$. This tilts $S$ by $Ns$, giving it mean
+$z$ by \eqref{saddle}. Let $q$ be the tilted density of $\sqrt N(S-z)$.
+Its variance is
+\[
+ V=\frac1N\sum_i v_i^2 K''(\theta_i)\asymp1
+\]
+by \eqref{good} and strict positivity and continuity of the variance
+$K''$ on the compact parameter set. We claim
+\begin{equation}\label{ll}
+ q(0)=(2\pi V)^{-1/2}+o(1),\qquad \|q^{(j)}\|_\infty=O_j(1).
+\end{equation}
+
+Let $\chi_\theta$ be the centered characteristic function of a single
+tilted copy. All third absolute centered moments are uniformly bounded
+by finiteness of the exponential moments. Thus $|\chi_\theta(u)|\le
+e^{-c u^2}$ near zero, uniformly. On each compact annulus the moduli
+are uniformly below one by continuity and absolute continuity of the
+laws. At infinity they are uniformly $O(1/|u|)$ by integration by
+parts. Indeed both tails of $X$ decrease faster than every exponential
+by Markov's inequality. Applying the half-line inequality above to each
+tail, also after reflection, shows the same for $h$ and $h'$ in absolute
+value, since all their derivatives are bounded. Hence the tilted densities
+have uniformly integrable absolute derivatives.
+
+The characteristic function of $\sqrt N(S-z)$ under the tilt is
+$\prod_i\chi_{\theta_i}(t v_i/\sqrt N)$. On bounded frequency intervals
+it equals $e^{-Vt^2/2}+o(1)$ uniformly by Taylor expansion of the
+logarithms, since $\sum_i v_i^3\le D^2N$. For $|t|\le c_0\sqrt N$
+with small fixed $c_0>0$ its modulus is bounded by $e^{-c_1t^2}$.
+For $c_0\sqrt N\le |t|\le C_0\sqrt N$ use the annulus bound on at
+least $c_2N$ factors with $v_i\ge\epsilon/2$ to get exponential decay
+in $N$. Beyond $C_0\sqrt N$ those factors give the bound
+$(C_3\sqrt N/|t|)^{c_2N}$, with $C_0>2C_3$. The last two integrals
+tend to zero even with weight $|t|^j$. Fourier inversion proves \eqref{ll}.
+
+For real $u$ the change of measure gives
+\[
+ p(z+u)=\sqrt N\exp\left(\sum_iK(sv_i)-Ns(z+u)\right)q(\sqrt N u).
+\]
+Differentiating at $u=0$ and using \eqref{ll} proves the first assertion.
+The linear term disappears from the second logarithmic derivative,
+leaving $N(\log q)''(0)=O(N)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{rough}]
+By \eqref{bad} the good trees contribute $(1+o(1))h(x)$ to the density.
+For fixed $j$ the leading terms $(-s)^j$ in Lemma~\ref{local} have the
+same sign and are bounded away from zero in absolute value. Average
+using \eqref{mix} and \eqref{bad}, and recall
+$f^{(j)}(-x)=(-1)^jh^{(j)}(x)$. Taking $0\le y\le a$ gives the first
+claim since $N\asymp e^{x/b}$. In particular
+$c e^{x/b}\le-(\log h)'(x)\le C e^{x/b}$ for large $x$. Integration
+bounds $h(x+u)/h(x)$ above by $e^{-c u e^{x/b}}$ for $u\ge0$ and
+below by a positive constant for $0\le u\le e^{-x/b}$. Integrating
+again yields $L(x)/h(x)\asymp e^{-x/b}$.
+\end{proof}
+\section{The dyadic limit}\label{sec:dyadic}
+
+By \eqref{crude},
+\begin{equation}\label{kgrowth}
+ K(t)=bt\log t+O(t)\qquad(t\to\infty).
+\end{equation}
+For the lower bound restrict to $X\ge b\log t$. For the upper bound
+take $L(x)\le C\exp(-c e^{x/b})$ on $x\ge0$ and use
+\[
+ \E e^{tX}\le1+t\int_0^\infty e^{tx}L(x)\dd x
+ \le1+Cbt\,c^{-bt}\Gamma(bt).
+\]
+Stirling's formula gives \eqref{kgrowth}.
+
+\begin{lemma}\label{transform}
+The limit $\Lambda$ in \eqref{rates} exists locally uniformly on
+$(0,\infty)$. It is convex and continuously differentiable, with
+\begin{equation}\label{dyad}
+ \Lambda(2t)=2\Lambda(t)+2at,\qquad
+ 0\le\Lambda'(t)-\Lambda'(s)\le 2\log(t/s)\quad(0<s<t).
+\end{equation}
+Moreover $\Lambda'$ maps $(0,\infty)$ onto $\R$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{fp} gives
+\[
+ e^{K(t)}=\int_0^1\exp\{K(tu)+K(t(1-u))-tg(u)\}\dd u.
+\]
+By convexity the first two terms sum to at least $2K(t/2)$.
+On $|u-1/2|\le t^{-1/2}$ we have $-tg(u)\ge at-C$ for large $t$.
+Consequently
+\begin{equation}\label{transform-step}
+ K(t)\ge 2K(t/2)+at-\tfrac12\log t-C .
+\end{equation}
+Write $\Lambda_m(t)=K(2^mt)/2^m-ma t$. For fixed $t>0$ the sequence
+is bounded by \eqref{kgrowth}, since $a=b\log 2$. By
+\eqref{transform-step} its downward increments are at most
+$O_t((1+m)2^{-m})$. Their sum is finite, so the sequence converges.
+The functions $\Lambda_m$ are convex. Their finite limit is convex and
+the convergence is locally uniform, as follows by bounding all secant
+slopes on a compact interval by the slopes on two fixed intervals lying
+strictly to either side. Shifting $m$ by one gives the scaling in
+\eqref{dyad}.
+
+In the integral equation at $Nt$ subtract $Nma t$ in the exponent
+on both sides, with $N=2^m$. Restrict the integral to a fixed small
+neighborhood of $u\in(0,1)$, take logarithms and divide by $N$.
+By local uniform convergence and then shrinking the neighborhood,
+\[
+ \Lambda(t)\ge\Lambda(tu)+\Lambda(t(1-u))-tg(u).
+\]
+The scaling gives equality at $u=1/2$. Thus for
+$Q(t)=\Lambda(t)-2t\log t$ we have
+\[
+ Q(tu)+Q(t(1-u))\le Q(t)+t=2Q(t/2).
+\]
+Continuity and midpoint concavity imply concavity of $Q$. Convexity
+of $\Lambda$ and concavity of $Q$ order the two one-sided derivatives
+of $\Lambda$ in opposite ways. They therefore agree, and the same two
+properties give the bounds on increments in \eqref{dyad}. In particular
+$\Lambda'$ is continuous. Since $\Lambda'(2t)=\Lambda'(t)+a$, it
+takes every real value.
+\end{proof}
+
+The function $r(t)=\Lambda(t)/t-b\log t$ satisfies $r(2t)=r(t)$ and
+is continuous, hence bounded. Thus $\Lambda(t)/t$ tends to $-\infty$
+at zero and to $+\infty$ at infinity. For each $y\in\R$, the supremum
+defining $I(y)$ is finite, positive and attained at an interior point
+$s$ with $\Lambda'(s)=y$. In particular $I$ is convex and continuous.
+Since each maximizing slope is positive, $I$ is strictly increasing.
+Substitution of $2s$ for $t$ in \eqref{rates} gives $I(y+a)=2I(y)$.
+
+\begin{proposition}\label{ld}
+Locally uniformly in $y\in\R$, for $N=2^m$,
+\[
+ N^{-1}\log L(ma+y)\longrightarrow-I(y),\qquad
+ N^{-1}\log h(ma+y)\longrightarrow-I(y).
+\]
+\end{proposition}
+\begin{proof}
+For the first limit, the exponential Markov bound gives the upper
+limit at most $-I(y)$. For the reverse inequality fix $\delta>0$ and
+take $s>0$ with $\Lambda'(s)=y+\delta$. Tilt the law of $X$ by the
+factor $\exp\{Ns(X-ma)-N\Lambda_m(s)\}$. Under this law the probability
+of $y<X-ma<y+2\delta$ tends to one. Indeed for $0<\eta<s$ the upper
+limits of the normalized log probabilities of escape below and above
+are bounded respectively by
+\[
+ \Lambda(s-\eta)-\Lambda(s)+\eta y,\qquad
+ \Lambda(s+\eta)-\Lambda(s)-\eta(y+2\delta).
+\]
+Both are $-\eta\delta+o(\eta)$ as $\eta\downarrow0$.
+Undoing the tilt on the indicated interval gives lower limit at least
+$-I(y+\delta)-s\delta$. The choices of $s$ stay bounded as
+$\delta\downarrow0$ by Lemma~\ref{transform}. This proves the first
+limit. Monotonicity in $y$ and continuity of $I$ make it uniform on
+compact intervals by a finite mesh. The second limit follows from
+Proposition~\ref{rough}, since the two logarithms differ by $O(m+1)$
+on such intervals.
+\end{proof}
+
+\section{Concentration of the slopes}\label{sec:slopes}
+
+The last proposition is a statement about logarithms. To recover
+derivatives we return to the good trees of Section~\ref{sec:tree}.
+Fix a compact interval $J$ and use the same cutoffs throughout it.
+
+\begin{lemma}\label{curvature}
+The function $I$ is differentiable, with $I'>0$ locally Lipschitz.
+\end{lemma}
+\begin{proof}
+Write $H_N(y)=\log h(ma+y)$, and give the tree law weight $p(z)/h(x)$
+to obtain a probability measure $\nu_y$. Put $G_y$ equal to the set of
+good trees and $R_p=p'(z)/p(z)$. By \eqref{mix},
+\[
+ H_N''(y)=\frac{\E p''(z)}{h(x)}
+          -\left(\frac{\E p'(z)}{h(x)}\right)^2 .
+\]
+On $G_y$, Lemma~\ref{local} gives $p''/p\ge R_p^2-CN$ and
+$|R_p|=O(N)$. The bad parts of both quotients are $O(e^{-N})$
+by \eqref{bad}. Hence
+\[
+ H_N''(y)\ge
+ \int_{G_y} R_p^2\dd\nu_y-
+ \left(\int_{G_y}R_p\dd\nu_y\right)^2-CN-o(1)\ge-C'N ,
+\]
+by Cauchy--Schwarz and $\nu_y(G_y)\le1$. Passing to the limit in the
+convex functions $H_N(y)/N+C'y^2/2$ shows that $-I(y)+C'y^2/2$ is
+convex on $J$. Since $I$ is also convex, its one-sided derivatives
+coincide in the interior and $0\le I'(v)-I'(u)\le C'(v-u)$ for
+interior points $u<v$. The interval is arbitrary. Any maximizer in
+\eqref{rates} is a subgradient of $I$ and therefore equals $I'(y)$,
+which is positive.
+\end{proof}
+
+\begin{lemma}\label{concentration}
+For every $\eta>0$ there exists $c_\eta>0$ such that, uniformly on
+$J$ for all sufficiently large $m$,
+\[
+ \nu_y\big\{\text{good trees with }|s-I'(y)|\ge\eta\big\}
+ \le e^{-c_\eta N},
+\]
+where $s$ is the solution of \eqref{saddle}.
+\end{lemma}
+\begin{proof}
+For a tree good at $y$ and $|d|\le1/2$, the same weights satisfy the
+square bound in \eqref{good} and $1/2\le z+d\le R+1$. The proof of
+Lemma~\ref{local} works throughout this enlarged interval with new
+uniform constants. Taylor's formula with its curvature bound and the
+estimate of $R_p$ at the initial point give
+\[
+ p(z+d)\ge p(z)\exp\{-Nsd-CNd^2-C\sqrt N\,|d|\}.
+\]
+For $s\ge I'(y)+\eta$ use $d<0$, and for $s\le I'(y)-\eta$ use $d>0$.
+In either case let $E$ denote the corresponding subset of good trees.
+Integrating over $E$, using the original tree law also at $x+d$, yields
+\[
+ \frac{h(x+d)}{h(x)}
+ \ge \nu_y(E)\exp\{-NI'(y)d+N\eta|d|-CNd^2-C\sqrt N\,|d|\}.
+\]
+By Proposition~\ref{ld} on an enlargement of $J$ and convexity of $I$,
+the left side is at most $\exp\{-NI'(y)d+o(N)\}$. Take $|d|$ fixed
+and sufficiently small compared with $\eta$ and add the two bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Average the first estimate of Lemma~\ref{local} over good trees with
+measure $\nu_y$. Their mass tends uniformly to one by \eqref{bad}.
+The slopes are uniformly bounded there, so Lemma~\ref{concentration},
+followed by $\eta\downarrow0$, gives
+\begin{equation}\label{avg}
+ \frac{h^{(j)}(ma+y)}{N^j h(ma+y)}=(-I'(y))^j+o(1)
+\end{equation}
+locally uniformly for each fixed $j$, using \eqref{bad} again for the
+omitted derivatives.
+
+Take $0\le y\le a$ and $x=ma+y$. Integrating \eqref{avg} with $j=1$
+gives $h(x+u/N)/h(x)=e^{-uI'(y)}+o(1)$ uniformly on each bounded
+interval of $u\ge0$. For all $u\ge0$ this ratio is bounded by $e^{-cu}$
+by the proof of Proposition~\ref{rough}. Therefore
+\[
+ \frac{NL(x)}{h(x)}=\int_0^\infty\frac{h(x+u/N)}{h(x)}\dd u
+ =\frac{1}{I'(y)}+o(1)
+\]
+uniformly in $y$. Since $I'(x)=NI'(y)$, reflection gives \eqref{ratios}.
+
+By Proposition~\ref{ld} and the positive minimum of $I$ on $[0,a]$,
+$-\log L(x)\sim I(x)$. The same follows for each $f^{(j)}(-x)$ by
+\eqref{ratios} since $\log I'(x)=O(x)$ and $I(x)\asymp e^{x/b}$.
+For $k\ge1$, $L^{(k)}(x)=(-1)^k f^{(k-1)}(-x)$. Its magnitude is
+eventually decreasing by positivity at orders $k-1$ and $k$. Thus the tail
+supremum equals its endpoint value for large $x$. Taking logarithms
+and using $I(x+a)=2I(x)$ proves \eqref{periodic}.
+\end{proof}
+
+\begin{corollary}\label{fh-limits}
+The expression inside the limsup in Fill and Hung
+\cite[(5.2) and Remark~5.2]{FH} tends to zero. More precisely, for each
+fixed $k\ge0$,
+\[
+ \log(-\log D_k(x))-\log(-\log D_{k+1}(x))
+ \sim\frac{x}{b I(x)}.
+\]
+The limsup in their (5.1) equals $-\min_{[0,a]}P$ at every order.
+It is a limit if and only if $P$ is constant.
+\end{corollary}
+\begin{proof}
+By the endpoint identity just proved, $D_{k+1}(x)/D_k(x)\sim I'(x)$
+also for $k=0$. Thus $\log(D_{k+1}(x)/D_k(x))=x/b+O(1)$ by the scaling
+of $I'$. Apply the mean value theorem to the logarithm between
+$-\log D_k(x)$ and $-\log D_{k+1}(x)$, both asymptotic to $I(x)$.
+For (5.1), the expression inside the limsup is $-P(x)+o(1)$
+by \eqref{periodic}. Every phase recurs arbitrarily far out.
+\end{proof}
+
+The proof also gives a limited form of log-concavity. For each fixed
+$d>0$ and $j\ge0$ put $q(x)=f^{(j)}(-x)$. Then for all large $x$,
+\[
+ \frac{q(x-d)q(x+d)}{q(x)^2}\le\exp(-c_d e^{x/b})
+\]
+with $c_d>0$. Indeed $\Lambda'(I'(y))=y$, so \eqref{dyad} implies
+$I'(y+v)\ge e^{v/2}I'(y)$ for $v>0$. The second difference
+$I(y+d)+I(y-d)-2I(y)$ has positive minimum on $[0,a]$. Now use
+$-\log q(x)\sim I(x)$ and dyadic scaling. The threshold depends on
+$d$, so this does not settle log-concavity even in the far left tail.
+\section{The constant and the prefactors}\label{sec:open}
+
+Knessl and Szpankowski \cite[(63), p.~55, and (86), p.~59]{KS}
+give formal predictions which in our notation read
+\begin{align}
+ e^{K(t)}&\sim \frac{2\sqrt2}{\sqrt{\pi\log2}}\,\sqrt t\,
+              \exp(bt\log t-\beta t), \label{ks-mgf}\\
+ h(x)&\sim B\,\frac{D}{b}e^{x/b}\exp(-D e^{x/b}),\qquad
+ L(x)\sim B\exp(-D e^{x/b}), \label{ks-tail}\\
+ D&=\frac b e\,e^{\beta/b},\qquad B=\frac{2}{\pi\sqrt a}.\notag
+\end{align}
+Here $\beta$ is undetermined. Equation \eqref{ks-mgf} uses their
+$w=-t$, and \eqref{ks-tail} uses their $y=-x$ followed by integration
+of the density. See also Janson \cite[(1.6)]{J}.
+
+Constancy of $P$ is equivalent to constancy of
+$r(t)=\Lambda(t)/t-b\log t$. If $r=-\beta$, optimization in
+\eqref{rates} gives $I(y)=D e^{y/b}$. Conversely, a constant $P$
+makes $I$ a pure exponential, and
+$\Lambda(t)=\sup_y(ty-I(y))$ by taking $y=\Lambda'(t)$. This forces
+$r$ to be constant. The scaling and curvature conditions alone permit
+small oscillations. For example
+\[
+ \widetilde\Lambda(t)=bt\log t+\epsilon t
+       \cos(2\pi\log t/\log2)
+\]
+has the same scaling and $0<t\widetilde\Lambda''(t)<2$ for sufficiently
+small nonzero $\epsilon$. It satisfies the limiting split inequality
+by the midpoint argument in Lemma~\ref{transform}. This example makes
+no assertion about which limit the exact integral equation selects.
+
+There is a one-sided bound on the error. Apply \eqref{transform-step}
+at $2^jt$ for $j\ge1$, divide by $2^j$ and telescope the normalized
+differences. For large $t$ this gives
+\[
+ K(t)\le\Lambda(t)+
+ \sum_{j\ge1}2^{-j}\big(\tfrac12\log(2^jt)+C\big)
+ =\Lambda(t)+\tfrac12\log t+O(1).
+\]
+The curvature bound in the proof of Lemma~\ref{curvature} removes the
+square-root loss that would result from applying Markov's inequality.
+
+\begin{corollary}
+For all sufficiently large $x$,
+\[
+ L(x)\le C e^{-I(x)},\qquad
+ 0<f^{(k)}(-x)\le C_k I'(x)^{k+1}e^{-I(x)}\qquad(k\ge0),
+\]
+where the threshold may depend on the fixed order $k$.
+\end{corollary}
+\begin{proof}
+Write $x=ma+y$, $0\le y\le a$, and take $t=I'(x)\asymp N=2^m$.
+On $|u|\le t^{-1/2}$ the proof of Lemma~\ref{curvature} on
+$[-1,a+1]$ gives $(\log h)''(x+u)\ge-Ct$. Consequently, with
+$\ell=t+(\log h)'(x)$,
+\[
+ e^{K(t)}\ge h(x)e^{tx}\int_{-1/\sqrt t}^{1/\sqrt t}
+       e^{\ell u-Ctu^2}\dd u
+ \ge c\,t^{-1/2}h(x)e^{tx}.
+\]
+The last inequality pairs opposite arguments and uses
+$\cosh(\ell u)\ge1$. Combining with the preceding bound for $K(t)$
+gives $h(x)\le C t\exp(\Lambda(t)-tx)=C t e^{-I(x)}$.
+Now use \eqref{ratios}.
+\end{proof}
+
+Even if $P$ is constant,
+\eqref{periodic} controls $-\log L(x)$ only up to $o(I(x))$.
+The conjectured multiplicative equivalents \eqref{ks-mgf}--\eqref{ks-tail}
+require finer estimates. In particular their absolute prefactors
+remain unproved.
+
+\paragraph{AI assistance.}
+OpenAI Codex contributed proof arguments and manuscript text, and
+assisted with literature searches and internal checks.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{FH}
+J.~A. Fill and W.-C. Hung.
+On the tails of the limiting QuickSort density.
+\emph{Electronic Communications in Probability} \textbf{24} (2019), 1--11.
+\doi{10.1214/19-ECP213}. Numbering follows \arxiv{1808.00643v1}.
+
+\bibitem{FH2}
+J.~A. Fill and W.-C. Hung.
+QuickSort: Improved right-tail asymptotics for the limiting distribution,
+and large deviations. Full version, \arxiv{1903.07775v1} (2019).
+Extended abstract in \emph{Proceedings of ANALCO 2019}, SIAM,
+87--93. \doi{10.1137/1.9781611975505.9}.
+
+\bibitem{FJ}
+J.~A. Fill and S.~Janson.
+Smoothness and decay properties of the limiting Quicksort density function.
+In \emph{Mathematics and Computer Science: Algorithms, Trees,
+Combinatorics and Probabilities}, 53--64. Birkh\"auser, 2000.
+\doi{10.1007/978-3-0348-8405-1_5}. See also \arxiv{math/0005235v1}.
+
+\bibitem{Hoare}
+C.~A.~R. Hoare.
+Quicksort.
+\emph{The Computer Journal} \textbf{5} (1962), no.~1, 10--16.
+\doi{10.1093/comjnl/5.1.10}.
+
+\bibitem{J}
+S.~Janson.
+On the tails of the limiting Quicksort distribution.
+\emph{Electronic Communications in Probability} \textbf{20} (2015),
+no.~81, 1--7. \doi{10.1214/ECP.v20-4525}. See also \arxiv{1508.07230v2}.
+
+\bibitem{KS}
+C.~Knessl and W.~Szpankowski.
+Quicksort algorithm again revisited.
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+\textbf{3}(2), 43--64 (1999). \doi{10.46298/dmtcs.252}.
+
+\bibitem{Reg}
+M.~R\'egnier.
+A limiting distribution for quicksort.
+\emph{RAIRO -- Theoretical Informatics and Applications}
+\textbf{23}(3), 335--343 (1989). \doi{10.1051/ita/1989230303351}.
+
+\bibitem{Ros}
+U.~R\"osler.
+A limit theorem for \textquotedblleft quicksort\textquotedblright.
+\emph{RAIRO -- Theoretical Informatics and Applications}
+\textbf{25}(1), 85--100 (1991). \doi{10.1051/ita/1991250100851}.
+\end{thebibliography}
+\end{document}
