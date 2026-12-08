@@ -1,11 +1,12 @@
 # Quicksort manuscripts
 
-**8 December 2026 · Submitted to Hexagon for moderation.** Each paper stands on its own. The [proof and citation audit](../audit/manuscripts.md) identifies the results used from each source and the limits of the proposed theorems.
+**8 December 2026 · Submitted to Hexagon for moderation.** Each paper stands on its own. The audits for [Papers 1 and 2](../audit/manuscripts.md) and [Paper 3](../audit/convergence-rates.md) identify the results used from each source and the limits of the proposed theorems.
 
 | Paper | Read | Submitted source | Edit |
 |---|---|---|---|
 | 1. Sharp Left-Tail Bounds for the Limiting Quicksort Distribution | [PDF](../output/pdf/quicksort-left-tail.pdf) | [Source ZIP](../output/hexagon/quicksort-left-tail.zip) | [main.tex](left-tail/main.tex) |
 | 2. Convolution Roots and Excess Sign Changes of the Quicksort Density | [PDF](../output/pdf/quicksort-sign-changes.pdf) | [Source ZIP](../output/hexagon/quicksort-sign-changes.zip) | [main.tex](sign-changes/main.tex) |
+| 3. Sharp Kolmogorov and Wasserstein Rates for Quicksort | [PDF](../output/pdf/quicksort-convergence-rates.pdf) | [Source ZIP](../output/hexagon/quicksort-convergence-rates.zip) | [main.tex](convergence-rates/main.tex) |
 
 ## Paper 1
 
@@ -23,18 +24,29 @@ The elementary result ends on page 3. The longer argument proves the pointwise r
 
 The argument uses Janson's published bound, so it can be read independently of paper 1. All six witness polynomials and the arithmetic are printed in Section 5. The [certificate verifier](../scripts/check_paper2.py) reads the tables directly. See the [cross-checks](../scripts/check_paper2_cross.py), [saved results](../results/paper2.txt) and [earlier sign-change note](../notes/sign-changes.md).
 
+## Paper 3
+
+**Abstract for submission.** For the centered Quicksort comparison count divided by the input size $`n`$, we prove that the Kolmogorov distance and every Wasserstein distance of fixed finite order to the limiting law are asymptotic to positive constants times $`(\log n)/n`$. This establishes the rates proposed by Fill and Janson. We identify the constants in terms of the limiting density and obtain uniform first corrections for both the distribution function and the lattice probabilities. A martingale coupling determines the Fourier correction. To control optimal transport in the tails, we extract a smooth component at a random scale with a bounded inverse moment.
+
+**Keywords** — Quicksort, Wasserstein distance, Kolmogorov distance, local limit theorem, optimal transport.
+
+Theorem 1 is on page 2. Sections 2–4 derive the signed corrections and Kolmogorov constant. Sections 5–7 prove the optimal transport bound and identify its constant. Section 8 distinguishes the next lattice correction from the question of relative tail error. See the [development note](../notes/rates.md), [final proof and citation audit](../audit/convergence-rates.md) and [finite-law checks](../results/transport.txt).
+
 ## Hexagon submissions
 
-Both submissions compiled successfully. Publication and mathematical peer review are separate from [Hexagon moderation](https://hexagonmath.org/about).
+All three submissions compiled successfully. Publication and mathematical peer review are separate from [Hexagon moderation](https://hexagonmath.org/about).
 
 | Paper | Hexagon ID | Received (UTC) | Subject / cross-list | Status on 8 Dec 2026 |
 |---|---|---|---|---|
 | 1. Left-tail bounds | `2612.00776` | 8 Dec 2026, 06:34 | math.PR / cs.DS | Awaiting moderator review |
 | 2. Convolution roots and sign changes | `2612.00777` | 8 Dec 2026, 06:39 | math.PR / cs.DS | Awaiting moderator review |
+| 3. Convergence rates | `2612.00784` | 8 Dec 2026, 07:11 | math.PR / cs.DS | Awaiting moderator review |
 
-Both submissions list **Christopher D. Long** as sole contributor, name OpenAI Codex, and use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The declarations report primarily AI-generated text and no human verification at submission.
+All three submissions list **Christopher D. Long** as sole contributor, name OpenAI Codex, and use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The declarations report primarily AI-generated text and no human verification at submission.
 
-Each [submitted archive](https://github.com/long-mathematics/quicksort-conjectures/tree/f630caef5fcb7b899e22815881bcd58aca46f13e/output/hexagon) contains a single pdfLaTeX file with an embedded bibliography. The source hash prefixes shown in both Hexagon file inventories matched the reviewed files. The two private compile previews matched the local PDFs in extracted text and rendered pixels across all 20 pages at 104 dpi. The verification code remains in this repository.
+Each archive contains a single pdfLaTeX file with an embedded bibliography. The submitted sources are pinned for [Papers 1 and 2](https://github.com/long-mathematics/quicksort-conjectures/tree/f630caef5fcb7b899e22815881bcd58aca46f13e/output/hexagon) and [Paper 3](https://github.com/long-mathematics/quicksort-conjectures/blob/ad40503192298e310741d7998282770a2f4a136e/output/hexagon/quicksort-convergence-rates.zip). The source hash prefixes in all three Hexagon inventories matched the reviewed files. The three private compile previews matched the local PDFs in extracted text and rendered pixels across all 32 pages at 104 dpi.
+
+For Paper 3, the submitted reading copy differed from the preview only by the stamp `hexagon:2612.00784v1` in the left margin of page 1. We verified both the extracted words and the location of all changed pixels at 104 dpi. The inventory showed matching SHA-256 prefixes for both `main.tex` (`ea71f517b3db7ecf`) and the ZIP (`670a0127fe8084eb`).
 
 ## Reproduction
 
@@ -46,4 +58,4 @@ python3 scripts/check_paper2.py --tex papers/sign-changes/main.tex --compare
 python3 scripts/check_paper2_cross.py
 ```
 
-The [build script](build.py) extracts each new ZIP in an empty directory, runs pdfLaTeX three times with shell escape disabled and checks references, warnings, embedded fonts and external link targets. It writes the two PDFs and two ZIPs listed above. Fixed timestamps make repeat builds comparable on a given toolchain. The [repository test suite](../REPRODUCE.md) includes both arithmetic checks.
+The [build script](build.py) extracts each new ZIP in an empty directory, runs pdfLaTeX three times with shell escape disabled and checks references, warnings, embedded fonts and external link targets. It writes the three PDFs and three ZIPs listed above. Fixed timestamps make repeat builds comparable on a given toolchain. The [repository test suite](../REPRODUCE.md) includes both arithmetic checks.

@@ -1,5 +1,7 @@
 # A first correction to the Quicksort law and the minimal transport rates
 
+**Paper 3 · 8 December 2026.** See the [standalone manuscript](../output/pdf/quicksort-convergence-rates.pdf) and [final audit](../audit/convergence-rates.md). The manuscript uses uniform jitter for Fourier inversion and an inductive coupling for the random scale.
+
 **Proof draft, 7 December 2026.** The [second audit](../audit/transport.md) checks the assumptions and records corrections. Independent refereeing is still needed. The last two sections are important for the transport claim. Uniform convergence of distribution functions alone would not justify it.
 
 ## Question and proposed answer

@@ -12,13 +12,15 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 |---|---|---|---|
 | [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) | `2612.00776` | 8 Dec 2026, 06:34 | Awaiting moderator review |
 | [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) | `2612.00777` | 8 Dec 2026, 06:39 | Awaiting moderator review |
+| [Sharp Kolmogorov and Wasserstein Rates for Quicksort](output/pdf/quicksort-convergence-rates.pdf) | `2612.00784` | 8 Dec 2026, 07:11 | Awaiting moderator review |
 
 <!-- After each confirmed Hexagon submission, update this table and papers/README.md from the receipt. Link the identifier to the public record once available. Keep private receipt URLs out of the repository. -->
 
-Both papers compiled successfully. Both list Christopher D. Long as sole contributor, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are filed under math.PR (Probability) with a cross-list in cs.DS (Data Structures and Algorithms). [Submission details and source archives](papers/README.md#hexagon-submissions) · [Proof and citation audit](audit/manuscripts.md) · [Exact arithmetic checks](results/paper2.txt)
+All three papers compiled successfully. They list Christopher D. Long as sole contributor, use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are filed under math.PR (Probability) with a cross-list in cs.DS (Data Structures and Algorithms). [Submission details and source archives](papers/README.md#hexagon-submissions) · [Audit of Papers 1 and 2](audit/manuscripts.md) · [Audit of Paper 3](audit/convergence-rates.md) · [Exact arithmetic checks](results/paper2.txt)
 
 - **Left-tail bounds.** The paper answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The proposed constant and exact prefactors remain open.
 - **Convolution roots and sign changes.** The paper excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
+- **Convergence rates.** The paper addresses both Fill–Janson rate conjectures, identifies the leading constants for Kolmogorov distance and every fixed finite Wasserstein order, and gives uniform corrections for the distribution function and lattice probabilities.
 
 ## Major conjectures and explicit open questions
 
