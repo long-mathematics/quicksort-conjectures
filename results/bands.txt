@@ -1,0 +1,10 @@
+L=1, s=1..512, final minima 131328 10928 8217
+L=2, s=1..512, final minima 66048 8217 6447
+L=3, s=1..512, final minima 44458 7125 5757
+L=7, s=1..512, final minima 20001 5524 4781
+L=16, s=1..512, final minima 10005 4669 4300
+L=31, s=1..512, final minima 6510 4320 4179
+L=64, s=1..512, final minima 4815 4171 4107
+L=127, s=1..512, final minima 4242 4108 4107
+L=256, s=1..512, final minima 4107 4107 4107
+L=512, s=1..512, final minima 4107 4107 4107

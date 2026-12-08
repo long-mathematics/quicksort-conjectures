@@ -1,0 +1,3 @@
+Pruned conditional-mean identities through n=7: 20564
+First-pivot comparison witnesses: 34436
+Protected median-path witnesses: 15313
