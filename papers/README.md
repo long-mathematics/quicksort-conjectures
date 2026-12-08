@@ -1,8 +1,8 @@
 # Quicksort manuscripts
 
-**8 December 2026 · Drafts for contributor review.** Each paper stands on its own. The [proof and citation audit](../audit/manuscripts.md) identifies the results used from each source and the limits of the proposed theorems.
+**8 December 2026 · Submitted to Hexagon for moderation.** Each paper stands on its own. The [proof and citation audit](../audit/manuscripts.md) identifies the results used from each source and the limits of the proposed theorems.
 
-| Paper | Read | Upload source | Edit |
+| Paper | Read | Submitted source | Edit |
 |---|---|---|---|
 | 1. Sharp Left-Tail Bounds for the Limiting Quicksort Distribution | [PDF](../output/pdf/quicksort-left-tail.pdf) | [Source ZIP](../output/hexagon/quicksort-left-tail.zip) | [main.tex](left-tail/main.tex) |
 | 2. Convolution Roots and Excess Sign Changes of the Quicksort Density | [PDF](../output/pdf/quicksort-sign-changes.pdf) | [Source ZIP](../output/hexagon/quicksort-sign-changes.zip) | [main.tex](sign-changes/main.tex) |
@@ -23,11 +23,18 @@ The elementary result ends on page 3. The longer argument proves the pointwise r
 
 The argument uses Janson's published bound, so it can be read independently of paper 1. All six witness polynomials and the arithmetic are printed in Section 5. The [certificate verifier](../scripts/check_paper2.py) reads the tables directly. See the [cross-checks](../scripts/check_paper2_cross.py), [saved results](../results/paper2.txt) and [earlier sign-change note](../notes/sign-changes.md).
 
-## Hexagon preparation
+## Hexagon submissions
 
-The draft byline is **Christopher D. Long**. Each manuscript discloses AI assistance in proof development, writing and checking. Before deposit, the contributor should review the proofs, confirm authorship and attribution, and choose a distribution license. No ORCID or license is assumed. These are internal reviews and no deposit is recorded here.
+Hexagon received both papers on 8 December 2026. Both compiled successfully and were awaiting moderator review when the receipts were checked. Publication and mathematical peer review are separate from [Hexagon moderation](https://hexagonmath.org/about).
 
-Use one ZIP per work at [Hexagon](https://hexagonmath.org/submit). Each contains just one pdfLaTeX file with an embedded bibliography. The PDFs are previews. The verification code stays in this repository. [Hexagon's requirements](https://hexagonmath.org/about) describe contributor identification through ORCID, permitted uploads, licensing and account limits.
+| Paper | Hexagon ID | Received (UTC) | Primary subject | Cross-list |
+|---|---|---|---|---|
+| 1. Left-tail bounds | `2612.00776` | 06:34 | math.PR | cs.DS |
+| 2. Convolution roots and sign changes | `2612.00777` | 06:39 | math.PR | cs.DS |
+
+Both submissions list **Christopher D. Long** as sole contributor, name OpenAI Codex, and use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The declarations report primarily AI-generated text and no human verification at submission.
+
+Each [submitted archive](https://github.com/long-mathematics/quicksort-conjectures/tree/f630caef5fcb7b899e22815881bcd58aca46f13e/output/hexagon) contains a single pdfLaTeX file with an embedded bibliography. The source hash prefixes shown in both Hexagon file inventories matched the reviewed files. The two private compile previews matched the local PDFs in extracted text and rendered pixels across all 20 pages at 104 dpi. The verification code remains in this repository.
 
 ## Reproduction
 

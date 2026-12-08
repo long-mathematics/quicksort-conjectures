@@ -11,7 +11,7 @@ This repository tracks open questions about Quicksort, from the shape of its lim
 1. [Sharp Left-Tail Bounds for the Limiting Quicksort Distribution](output/pdf/quicksort-left-tail.pdf) answers Fill and Hung’s bounded-error question and proves their consecutive-order limit. The proposed constant and exact prefactors remain open.
 2. [Convolution Roots and Excess Sign Changes of the Quicksort Density](output/pdf/quicksort-sign-changes.pdf) excludes all integer convolution roots of order at least two, certifies at least thirteen sign changes at order eleven, and characterizes bounded excess under explicit hypotheses.
 
-Both drafts include complete proofs, references and an AI disclosure. The [source archives](papers/README.md), [source-by-source audit](audit/manuscripts.md) and [exact arithmetic checks](results/paper2.txt) accompany them.
+Hexagon received both papers on 8 December 2026 under [IDs 2612.00776 and 2612.00777](papers/README.md#hexagon-submissions). Both compiled successfully and entered moderation. The [source archives](papers/README.md), [source-by-source audit](audit/manuscripts.md) and [exact arithmetic checks](results/paper2.txt) accompany them.
 
 ## Major conjectures and explicit open questions
 
