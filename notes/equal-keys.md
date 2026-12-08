@@ -1,12 +1,12 @@
 # Equal keys without a minimum frequency
 
-**Research draft, 7 December 2026.** This is a proposed proof for the model below. Its correctness and priority have not been externally reviewed.
+**Research draft, 7 December 2026.** This is a proposed proof for the model below. This revision gives an explicit error bound. The [second audit](../audit/equal-keys.md) gives a counterexample to a separate comparison of input models. No external review or priority is claimed.
 
 ## Which conjecture?
 
-[Sebastian Wild, ANALCO 2018](https://www.wild-inter.net/publications/wild-2018) gives the background on Sedgewick and Bentley's sampling conjecture. Read the [full text, Algorithm 1, Theorem 5.1 and §12](https://www.wild-inter.net/publications/wild-2018.pdf) for the precise distinctions. The theorem assumes a discrete i.i.d. source with every expected count at least of polynomial order in $n$. In §12 Wild separately conjectures a leading term for **any fixed multiset profile**, asks for an entropy for rare i.i.d. keys and proposes a multiway extension. The first two follow from one estimate below. A restricted multiway extension is given at the end.
+[Sebastian Wild, ANALCO 2018](https://www.wild-inter.net/publications/wild-2018) gives the background on Sedgewick and Bentley's sampling conjecture. Read the [full text, Algorithm 1, Theorem 5.1 and §12](https://www.wild-inter.net/publications/wild-2018.pdf) for the precise distinctions. The theorem assumes a discrete i.i.d. source with every expected count at least of polynomial order in $n$. In §12 Wild separately conjectures a leading term for **any fixed multiset profile**, asks for an entropy for rare i.i.d. keys and proposes a multiway extension. We prove a uniform additive version and derive an effective entropy. The stronger ratio interpretation fails for some profiles. A restricted multiway extension is given at the end.
 
-Let $x=(x_1,\dots,x_u)$ be positive multiplicities of the ordered values, $n=\sum_i x_i$, and $p=x/n$. Use natural entropy $H(p)=-\sum_i p_i\ln p_i$ with $0\ln0=0$. Write $H_j=\sum_{r=1}^j 1/r$ for harmonic numbers. Fix odd $k=2t+1$. On a uniformly random ordering, use the median of the first $k$ records, compare each record with the pivot once using a three-way comparator, discard the entire equal block and recurse on the two strict sides in their original order. Sort lists of length less than $k$ by insertion sort. This is Wild's Algorithm 1. The same argument works with fresh uniform samples without replacement at every node.
+Let $x=(x_1,\dots,x_u)$ be positive multiplicities of the ordered values, $n=\sum_i x_i$, and $p=x/n$. Use natural entropy $H(p)=-\sum_i p_i\ln p_i$ with $0\ln0=0$ and $n\ge1$. Write $H_j=\sum_{r=1}^j 1/r$ for harmonic numbers. Fix odd $k=2t+1$. On a uniformly random ordering, use the median of the first $k$ records, compare each record with the pivot once using a three-way comparator, discard the entire equal block and recurse on the two strict sides in their original order. Sort lists of length less than $k$ by insertion sort. This is Wild's Algorithm 1. The same argument works with fresh uniform samples without replacement at every node.
 
 **Proposed theorem.** Uniformly over all profiles of all sizes, the expected comparison count satisfies
 
@@ -15,7 +15,9 @@ $$
 \qquad b_k=H_{k+1}-H_{t+1}.
 $$
 
-In bits the coefficient is $\alpha_k=\ln(2)/b_k$, tending to one as $k$ increases. The order of limits matters. This gives a ratio asymptotic along profiles with $H(p)\to\infty$ for each fixed $k$. No ratio to zero is possible on all-equal inputs, where a partition scans $n$ records. Even the two equally frequent values at $k=1$ give $3n/2$ comparisons for even $n$, whereas $nH(p)/b_1=2n\ln 2$. The uniform additive interpretation is essential. The statement concerns the expected cost, without a separate claim of a sharp lower bound for every low-entropy profile.
+In bits the coefficient is $\alpha_k=\ln(2)/b_k$, tending to one as $k$ increases. The order of limits matters. This gives a ratio asymptotic along profiles with $H(p)\to\infty$ for each fixed $k$. No ratio to zero is possible on all-equal inputs, where a partition scans $n$ records. Even the two equally frequent values at $k=1$ give $3n/2$ comparisons for even $n$, whereas $nH(p)/b_1=2n\ln 2$. The uniform additive interpretation is essential. For instance, if $k=1$ we take the sample record as pivot without a selection comparison. The statement concerns expected cost. It does not assert a sharp lower bound for every low-entropy profile or a guarantee uniform in growing $k$.
+
+**A distinction between the input models.** The informal comparison in [Wild §3.3](https://arxiv.org/pdf/1608.04906v4#page=11) would bound the fixed-profile expectation above by the corresponding i.i.d. expectation. With $k=1$ and profile $(1,1)$ these are $3$ and $5/2$ respectively. In fact the strict reverse inequality holds for every profile with at least two distinct key values at $k=1$, as proved in the [audit](../audit/equal-keys.md). No step here uses that comparison. The i.i.d. theorem in Wild §5 has a separate statement.
 
 ## Proof
 
@@ -35,9 +37,9 @@ $$
 \mathbb E h(U) = -2\mathbb E[U\ln U]=H_{2t+2}-H_{t+1}=b_k
 $$
 
-by differentiating the beta integral with parameters $t+2,t+1$. Since $0\le h\le\ln 2$ and $\Pr(A^c)\le\binom{k}{2}/m$, we have $|m\mathbb E[h(U)\mid A]-mb_k|\le\binom{k}{2}\ln 2$.
+by differentiating the beta integral with parameters $t+2,t+1$. Use $\mathbb E[h(U)\mid A]-\mathbb E h(U)=\Pr(A^c)(\mathbb E[h(U)\mid A]-\mathbb E[h(U)\mid A^c])$ when $\Pr(A^c)>0$, with zero difference otherwise. Since $0\le h\le\ln 2$ and $\Pr(A^c)\le\binom{k}{2}/m$, we have $|m\mathbb E[h(U)\mid A]-mb_k|\le\binom{k}{2}\ln 2$.
 
-Under this coupling $a\le U\le a+s$. Classify an independent uniform point by the three intervals of lengths $a,s,c$, and also by which side of $U$ it occupies. Given the ternary class, the binary class has conditional entropy at most $s\ln 2$. Given the binary class one extra bit indicating membership in the equal block suffices to recover the ternary class. Its entropy is $h(s)$. The chain rule gives
+Under this coupling $a\le U\le a+s$. Classify an independent uniform point by the three intervals of lengths $a,s,c$, and also by which side of $U$ it occupies. Given the ternary class, the binary class has conditional entropy at most $s\ln 2$. Given the binary class one extra bit indicating membership in the equal block suffices to recover the ternary class. The indicator has unconditional entropy $h(s)$ for the given split, so its entropy conditional on the binary class is at most $h(s)$. The chain rule gives
 
 $$
 |H(a,s,c)-h(U)|\le h(s)+s\ln 2\le s\ln(2e/s).
@@ -45,15 +47,32 @@ $$
 
 Thus it suffices to bound the expected sum of $x_i\ln(2em/x_i)$ charged when a value $i$ is chosen as pivot at size $m$.
 
-**A bound on visits to each size range.** Follow one value of multiplicity $x$ until it is removed or reaches a terminal list. Throughout, all $x$ copies stay together. The expected number of partition visits to each band $2^jx\le m<2^{j+1}x$, $j\ge0$, is bounded by a constant depending only on $k$. Indeed, when $m\ge8k$, at least $m/2-1$ record ranks are in $[m/4,3m/4]$. The probability that all $k$ sampled ranks lie there is at least $4^{-k}$ by sequential drawing. In that event either the path stops or its size decreases by a factor at most $3/4$. Three such successes force exit from the band. The expected number of visits with $m\ge8k$ is at most $3\cdot4^k$ since each waiting time is bounded in expectation by the reciprocal success probability, even conditional on past pivot values. The smaller sizes add at most $8k$ visits by strict decrease. The path cannot return to a band after leaving it.
+**A bound on visits to each size range.** Follow one value of multiplicity $x$ until it is removed or reaches a terminal list. Throughout, all $x$ copies stay together. For a band $2^j x\le m<2^{j+1}x$, let $V_j$ count its partition visits. We show $\mathbb E V_j\le6$.
+
+The median's labeled rank $R$ at a partition has probability mass
+
+$$
+\Pr(R=r)=\frac{\binom{r-1}{t}\binom{m-r}{t}}{\binom{m}{k}}.
+$$
+
+This is symmetric and nondecreasing up to the middle. On adjacent positive masses the ratio of the next to the current mass is $r(m-r-t)/[(r-t)(m-r)]$, at least one for $r\le m/2$. The symmetric interval $m/4\le R\le 1+3m/4$ contains at least half the ranks, hence at least half the mass. On that event both strict children have size at most $3m/4$, including when the labeled rank lies inside a tie block. Alternatively, one can define the success event directly as the pivot **value** leaving both strict sides that small. This has conditional probability at least $1/2$ given the exposed pivot values before the visit.
+
+Three successes force exit because $2(3/4)^3<1$, and sizes never increase. Sum the success indicators over the at most $n$ possible visits, setting each to zero when that visit does not occur. The expected sum is at least $\mathbb E V_j/2$ by conditioning before each split and is at most three pathwise. This avoids conditioning on the final number of visits.
 
 At any such visit the chance of selecting this value is at most the chance of sampling it, which is at most $kx/m\le k2^{-j}$. Hence the expected charge for this one value is bounded by
 
 $$
-x(3\cdot4^k+8k)k\sum_{j\ge0}2^{-j}\big(\ln(2e)+(j+1)\ln 2\big)=O_k(x).
+6kx\sum_{j\ge0}2^{-j}\big(\ln(2e)+(j+1)\ln 2\big)=O_k(x).
 $$
 
-Summing over values gives $O_k(n)$. Taking expectations of the one-split estimates at each existing node (there are at most $n$), the entropy identity now yields $b_k\mathbb E\sum_v m_v=nH(p)+O_k(n)$. This proves the claim.
+Summing over values gives $O_k(n)$. Taking expectations of the one-split estimates at each existing node (there are at most $n$), the entropy identity now yields $b_k\mathbb E\sum_v m_v=nH(p)+O_k(n)$. More explicitly, writing $W=\sum_v m_v$ for partition scans alone, we obtain
+
+$$
+\left|b_k\mathbb E W-nH(p)\right|
+\le n\left[\ln k+\binom{k}{2}\ln 2+6k\big(2\ln(2e)+4\ln 2\big)\right].
+$$
+
+Selection and cutoff sorting add at most $n$ times a constant depending only on $k$ and the chosen implementations. This proves the claim.
 
 ## Rare keys in a discrete i.i.d. source
 
@@ -73,10 +92,10 @@ For $r=nq_i>0$, Jensen gives $\mathbb E\ln(1+B_i)\le\ln(1+r)$. In the opposite d
 
 ## A bounded family of multiway schemes
 
-Here is one extension toward Wild's final question. Fix $d$ distinct sample ranks among $k$ draws without replacement. At each partition take the values at these ranks as pivots and remove every record equal to a pivot. Use fresh uniform samples and a fixed binary search tree on the $d$ pivots for classification when their values are distinct. If pivot values coincide, use any $O_k(m)$ partition that removes all distinct sampled pivot values and recurses on the intervening strict intervals. Let $D$ be the $d+1$ continuous spacings cut by the chosen order statistics of $k$ independent uniforms. Write $L(D)=\sum_r \ell_r D_r$ where $\ell_r$ is the classification depth of external gap $r$. Then
+Here is one extension toward Wild's final question. Fix $1\le d\le k$ distinct sample ranks among $k$ draws without replacement, and retain the same cutoff for sizes below $k$. At each partition take the values at these ranks as pivots and remove every record equal to a pivot. Use fresh uniform samples and a fixed binary search tree on the $d$ pivots for classification when their values are distinct. If pivot values coincide, use any $O_k(m)$ partition that removes all distinct sampled pivot values and recurses on the intervening strict intervals. Let $D$ be the $d+1$ continuous spacings cut by the chosen order statistics of $k$ independent uniforms. Write $L(D)=\sum_r \ell_r D_r$ where $\ell_r$ is the classification depth of external gap $r$. Then
 
 $$
 \mathbb E C_x=\frac{\mathbb E L(D)}{\mathbb E H(D)} nH(p)+O_k(n).
 $$
 
-To check this, use the same cell coupling, whose conditioning changes either bounded expectation by $O_k(1/m)$. Off the union of pivot blocks, continuous gap labels and discrete gap labels agree, retaining empty gaps. If the union has mass $s$, either label can be recovered from the other, an indicator of membership in the union and at most $\ln(2d+1)$ nats of additional information on that event. Thus the entropy discrepancy is at most $h(s)+s\ln(2d+1)$, bounded by the sum of $p_i\ln(e(2d+1)/p_i)$ over selected values with local masses $p_i=x_i/m$. The previous visit argument still applies because the same central-sample event shrinks every strict child. For distinct pivots the discrepancy in classification cost from $m L(D)$ is $O_k(ms+1)$, also covered by the charge. For coincident pivots the extra $O_k(m)$ is needed only if two sample records have the same value. Its conditional expectation is at most $O_k(m\sum_i p_i^2)$ by a union bound on sample pairs. Each value contributes $O_k(x_i 2^{-j})$ per visit in band $j$, again summable. The potential identity uses the strict gaps and the distinct equal blocks as its classes. These estimates give the displayed formula. They do not cover all adaptive partition policies or every implementation of Java's dual-pivot sort.
+To check this, use the same cell coupling, whose conditioning changes either bounded expectation by $O_k(1/m)$. Off the union of pivot blocks, continuous gap labels and discrete gap labels agree, retaining empty gaps. If the union has mass $s$, either label can be recovered from the other, an indicator of membership in the union and at most $\ln(2d+1)$ nats of additional information on that event. Thus the entropy discrepancy is at most $h(s)+s\ln(2d+1)$, bounded by the sum of $p_i\ln(e(2d+1)/p_i)$ over selected values with local masses $p_i=x_i/m$. The median argument needs a modification for arbitrary pivot ranks. For $m\ge8k$ require **all** sampled ranks in $[m/4,3m/4]$. At each draw at least $m/2-1-(k-1)\ge m/4$ eligible ranks remain, so this has probability at least $4^{-k}$ and shrinks every strict child by a factor at most $3/4$. Three successes again force exit, and sizes below $8k$ add at most $8k$ visits. The bound here is $3\cdot4^k+8k$. For distinct pivots the discrepancy in classification cost from $m L(D)$ is $O_k(ms+1)$, also covered by the charge. For coincident pivots the extra $O_k(m)$ is needed only if two sample records have the same value. Its conditional expectation is at most $O_k(m\sum_i p_i^2)$ by a union bound on sample pairs. Each value contributes $O_k(x_i 2^{-j})$ per visit in band $j$, again summable. The potential identity uses the strict gaps and the distinct equal blocks as its classes. These estimates give the displayed formula. They do not cover all adaptive partition policies or every implementation of Java's dual-pivot sort.

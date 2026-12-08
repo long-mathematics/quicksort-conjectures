@@ -1,0 +1,6 @@
+w=26, log-mesh=1/8, largest scaled discrepancy=6.0825E-5
+w=26, log-mesh=1/10, largest scaled discrepancy=6.0825E-5
+w=36, log-mesh=1/8, largest scaled discrepancy=1.4044E-8
+w=36, log-mesh=1/10, largest scaled discrepancy=1.4044E-8
+w=46, log-mesh=1/8, largest scaled discrepancy=1.3318E-11
+w=46, log-mesh=1/10, largest scaled discrepancy=2.1711E-12

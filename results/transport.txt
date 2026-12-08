@@ -1,0 +1,5 @@
+Count, mean, variance and applicable span checks passed at sizes 0 through 64.
+n   W_p(Y_n,Y_2n) / (r_n-r_2n) for p=1,2,4 (rounded)
+ 8  0.982700  1.318245  2.308309
+16  0.856718  1.140866  1.697937
+32  0.861962  1.124048  1.582959

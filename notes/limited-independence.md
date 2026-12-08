@@ -4,16 +4,22 @@
 
 ## Status by model
 
-[Knudsen and Stöckel, ESA 2015, Table 2, §6 and Appendix A.1](https://arxiv.org/pdf/1502.05729) analyze two fixed priority schedules on $n$ distinct keys. In Setting 1, precompute $n$ uniform key indices with replacement, process the pivots in this order, then clean up any remaining keys. In Setting 2, assign continuous uniform priorities to the keys and process them in increasing order. The independence assumption applies to the individual indices or priorities. Complexity below is the worst expected comparison count over admissible laws and inputs.
+[Knudsen and Stöckel, ESA 2015, Table 2, §6 and Appendix A.1](https://arxiv.org/pdf/1502.05729) analyze two fixed priority schedules on $n$ distinct keys. In Setting 1, precompute $n$ uniform key indices with replacement, process the pivots in this order, then clean up any remaining keys. In Setting 2, assign continuous uniform priorities to the keys and process them in increasing order. The independence assumption applies to the individual indices or priorities. Complexity below is the supremum of expected key comparisons over admissible laws and inputs fixed before the randomness. [Kesselheim and Mehlhorn, Lecture 13, §7.1](https://www.mpi-inf.mpg.de/fileadmin/inf/d1/teaching/summer16/random/LimitedRandomness.pdf#page=7) explicitly ask whether two or three independent coordinates suffice.
 
 | Independence | Expected comparisons in either setting | Evidence |
 |---|---|---|
 | One-wise | $\Theta(n^2)$ | A random cyclic shift of sorted pivots, or the same shift realized by continuous priorities, leaves a sorted run of length at least $n/2$. |
-| Pairwise | $\Theta(n\log^2 n)$ | Their upper bound and the affine example below. |
+| Pairwise | $\Theta(n\log^2 n)$ | Their upper bound, rederived below, and the affine example. |
 | Three-wise | $\Theta(n\log n)$, proposed | The monotone-chain argument below would close the gap in Table 2. |
 | Four-wise or higher | $\Theta(n\log n)$ | Their four-wise upper bound and the usual comparison lower bound. |
 
 I found no earlier resolution of the three-wise gap in targeted searches on limited independence, min-wise hashing and treaps. A separate question in their §6 concerns directly generating a pivot in the current recursive subarray, whose size depends on earlier choices. The implications above require a precomputed global schedule. The pairwise example does not transfer automatically to that adaptive model. For a later use of the four-wise analysis see [Lin, Luo and Woodruff, ICML 2022, Theorem 3.15](https://proceedings.mlr.press/v162/lin22f/lin22f.pdf).
+
+### The exact schedule convention
+
+Relabeling the fixed input by sorted rank preserves the required independence. The first draw of a key makes it a pivot in its current unresolved rank interval. A repeat is a no-op. Append any ordering of the missed keys, possibly determined by the entire schedule, to implement ordinary Quicksort cleanup in the remaining intervals. Count a singleton as a zero-comparison pivot when its turn comes. This convention has no effect on comparisons. In Setting 2 ties have probability zero under pairwise independence. The one-wise example also has no ties, using priorities $\{B+i/n\}$ with a common continuous uniform $B$. For the one-wise row we restrict to almost-surely executable pivot orders.
+
+For ranks $i<j$, the first pivot in $[i,j]$ decides the comparison. Earlier outside pivots keep all of $[i,j]$ together. An interior pivot then separates the endpoints forever, whereas an endpoint pivot compares them immediately. Equivalently, assign first-hit times to all keys including cleanup. The pair compares exactly when the minimum time on $[i,j]$ occurs at an endpoint. In particular repetitions never create another comparison. Every completed schedule gives a binary search tree whose total depth is the comparison count. Since fewer than $2^d$ vertices can occur at depths below $d$, every such tree has total depth $\Omega(n\log n)$.
 
 ## A min-wise example gives many comparisons simultaneously
 
@@ -93,6 +99,16 @@ $$
 by three-wise independence of the draws. The identical summation proves $O(\log n)$ expected comparisons per target in the precomputed phase.
 
 In cleanup a candidate in $A$ can still compare with the target only if no draw hit $B$ during the entire first phase. Its probability is $O(1/m)$ by pairwise independence. Even charging all $m$ candidates on this event costs $O(1)$ in expectation per block for ordinary Quicksort cleanup. This completes the argument. It bounds **key comparisons** and assumes the global pivot implementations of the cited paper, without charging unrelated costs of generating random variables.
+
+### Cross-check using only pairwise independence
+
+One can also recover the earlier $O(n\log^2 n)$ upper bound for both models from the same windows, with no triples. Write $H$ for the full number of candidate points in a window, including repeated draws in Setting 1. It is a sum of pairwise independent indicators with mean $\mu\le L$ and variance at most $L$. The number of actual comparisons is bounded by $H\mathbf 1_E$. Without assuming any independence between $E$ and $H$, Cauchy–Schwarz gives
+
+$$
+\mathbb E[H\mathbf 1_E]\le \mu\Pr(E)+\sqrt{\operatorname{Var}(H)\Pr(E)}=O(1).
+$$
+
+There are $O(\log n)$ windows per block and $O(\log n)$ blocks per target. The initial window and cleanup charges above already use at most pairwise independence. The [adversarial audit](../audit/limited-independence.md) records the model checks and finite tests.
 
 ## Partial bound for adaptive pivot indices
 

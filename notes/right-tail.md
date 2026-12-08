@@ -1,6 +1,6 @@
 # A comparison and smoothing argument for the right tail
 
-**Status: draft proof for review.** These notes attempt the full right-tail predictions. No claim of peer review or priority is made. The expansion in §2 and the passage from local to global convergence in §4 are especially useful places to check the argument.
+**Proof draft for review.** These notes attempt the full right-tail predictions. No claim of peer review or priority is made. See the [second proof audit](../audit/right-tail.md) for the challenged steps, checks and remaining scope limits.
 
 ## 1. Target and prior work
 
@@ -36,7 +36,7 @@ $$
 \qquad z=\frac{x-g(u)-uY}{1-u},\quad Y\sim F.
 $$
 
-Only $q$ varies. The law of $Y$ remains fixed. For $\lambda=0,\pm1$ put $H_\lambda=H+\lambda/w$ for sufficiently large $x$, extending each by its constant boundary value to the left of a common cutoff. Write $q_\lambda=e^{H_\lambda}$ and $v=z-x$. Use $r=xwu=2e^wu$. The central region is $0<r\le 8w$, $|Y|\le w$.
+For clarity, the two halves of the integral for $f$ agree because the two *density* inputs coincide and convolution commutes. After making this reduction we define the linear operator $T$ by the displayed half-integral. Only $q$ varies. The law of $Y$ remains fixed. No symmetry of the half-integrals is assumed for a comparison function $q$. For $\lambda=0,\pm1$ put $H_\lambda=H+\lambda/w$ for sufficiently large $x$, extending each by its constant boundary value to the left of a common cutoff. Write $q_\lambda=e^{H_\lambda}$ and $v=z-x$. Use $r=xwu=2e^wu$. The central region is $0<r\le 8w$, $|Y|\le w$.
 
 **Kernel estimate.** For $x\to\infty$,
 
@@ -47,7 +47,7 @@ $$
 \tag{1}
 $$
 
-The same estimate holds with the integral restricted to the central region. On that region the normalized measure on $(r,Y)$ is
+The same estimate holds with the integral restricted to the central region. On that region the measure on $(r,Y)$ obtained by dividing the integral by $q_\lambda(x)$ is
 
 $$
 e^{-r}\left[1+O(w^2/x)\right]\,dr\,dF(Y),
@@ -59,11 +59,11 @@ $$
 
 $$
 \mathbb E e^{-pv}
-\le \exp\{p/(1-u)-pdx+d\log\psi(p)\}
+\le \exp\{p/(1-u)-p x\,d+d\log\psi(p)\}
 \le \exp\{w+O(1)-r/2\}
 $$
 
-for large $x$, uniformly also for those tilted slopes. Indeed, $\log\psi(p)=O(x)$ by the same published MGF bound at $p\le w+O(w/x)$. Absorb $pd$ from $p/(1-u)=p+pd$ into the $dx$ term. Including $2\,du=e^{-w}dr$ and $1/(1-u)\le2$, the contribution from $r>8w$ is $O(e^{-4w})$. For $r\le8w$ one has $pd\le1$ for large $x$. The contribution from $|Y|>w$ is $O(w e^{-5w})$ by $\mathbb E e^{6|Y|}<\infty$ and the same tangent bound before taking expectation. Thus both discarded terms are $O(x^{-3})$.
+for large $x$, uniformly also for those tilted slopes. Indeed, $\log\psi(p)=O(x)$ by the same published MGF bound at $p\le w+O(w/x)$. In detail, $p= w+O(1)$ and $\log\psi(p)\le Cx$ uniformly over the slopes in question, so $px-p-\log\psi(p)\ge xw/2$ eventually and $d\ge u$. For the tilted comparison function the tangent at $x$, evaluated at the cutoff, still dominates all values to its left, since the extended log function there is nondecreasing and the tangent has negative slope. Including $2\,du=e^{-w}dr$ and $1/(1-u)\le2$, the contribution from $r>8w$ is $O(e^{-4w})$. For $r\le8w$ one has $pd\le1$ for large $x$. The contribution from $|Y|>w$ is $O(w e^{-5w})$ by $\mathbb E e^{6|Y|}<\infty$ and the same tangent bound before taking expectation. Thus both discarded terms are $O(x^{-3})$.
 
 **Central expansion.** Write $D=1-1/w$, $B=2w+\beta+1/(2w)+\lambda/w^2$ and $v_0=-1+r/w$. Direct differentiation using $w'=1/(xD)$ gives
 
@@ -96,7 +96,7 @@ $$
 =\frac{\lambda-1/(2D)}{w^2}.
 $$
 
-This proves (1). The residual is summable on an integer mesh. The signs for $\lambda=\pm1$ are opposite.
+This proves (1). The residual is summable on an integer mesh. The signs for $\lambda=\pm1$ are opposite since $w^4/x^2=o(1/(xw^2))$ and $D\to1$.
 
 ## 3. Comparison on an unbounded interval
 
@@ -122,7 +122,7 @@ $$
 
 Indeed the derivative of the central mass with respect to a signed tilt $s$ is the integral of $ve^{sv}$ against (2). This tends uniformly to $-e^{-s}$ for $|s|\le1/4$ by bounded convergence, since $v\to-1$ at fixed $(r,Y)$ and $|v|\le8$ on the central region. The full upper integral still has mass strictly below one by the uniform discarded-tail estimate.
 
-For fixed $\epsilon$, $f/q^{\rm up}\to0$ at $+\infty$ by the published density upper bound, and $f/q^{\rm lo}\to\infty$ there by the preliminary lower bound. The former ratio is bounded at $-\infty$ by boundedness of $f$. If its supremum exceeded the one on $(-\infty,X_0]$, it would attain a positive maximum to the right, contradicting $f=Tf$ and the full upper integral bound. Likewise the infimum of $f/q^{\rm lo}$ on $[X_0-2,\infty)$ cannot lie below that on $[X_0-2,X_0]$, by the restricted lower inequality and $v\ge-2$ there. The boundary constants can be chosen uniformly in $\epsilon$. Sending $\epsilon$ down to zero yields
+For fixed $\epsilon$, $f/q^{\rm up}\to0$ at $+\infty$ by the published density upper bound, and $f/q^{\rm lo}\to\infty$ there by the preliminary lower bound. The former ratio is bounded at $-\infty$ by boundedness of $f$. If its supremum exceeded the one on $(-\infty,X_0]$, it would attain a positive maximum to the right, contradicting $f=Tf$ and the full upper integral bound. Likewise the infimum of $f/q^{\rm lo}$ on $[X_0-2,\infty)$ cannot lie below that on $[X_0-2,X_0]$, by the restricted lower inequality and $v\ge-2$ there. In the upper comparison the boundary ratio is at most $\sup_{y\le X_0}f(y)/q_{-1}(y)$, and in the lower comparison it is bounded below by $\min_{[X_0-2,X_0]}f/q_{+1}>0$. Thus the constants are uniform in $\epsilon$. Sending $\epsilon$ down to zero yields
 
 $$
 0<c_2\le h(x):=f(x)/q_0(x)\le C_2<\infty\qquad(x\ge X_0).
@@ -155,7 +155,7 @@ $$
 
 since $g'(u)=2\log(u/(1-u))$ and $r\ge1/s$. The image interval endpoints differ from $1/s$ and $8w$ by $O(w^2/s)$. The density in the new variable differs relatively from $e^{-\rho}$ by $O(w^2/s)$ on that interval. These estimates, (4), and the discarded masses prove (5) in the supremum norm sense required.
 
-Freeze $w=w(x)$ and take $n=\lceil w^4\rceil$. For $|s-x|\le 3n+2$, $|w(s)-w|=O(n/x)$. Exponential densities of rates $w(s)$ and $w$ have $L^1$ distance $O(n/(xw))$ by differentiation in the rate. Thus replacing the operator in (5) by $P_w$ there gives uniform error $O((w^2+n)/x)$. To iterate, restrict each exponential draw to $r\le 3w$, losing at most $C_2 e^{-3w}$ per step for the bounded $h$. Each retained increment lies in $[-1,2]$, so all intermediate states stay in the indicated interval when starting at $x+b$, $|b|\le2$. Telescoping and then restoring the discarded draws gives
+Freeze $w=w(x)$ and take $n=\lceil w^4\rceil$. For $|s-x|\le 3n+2$, $|w(s)-w|=O(n/x)$. Exponential densities of rates $w(s)$ and $w$ have $L^1$ distance $O(n/(xw))$ by differentiation in the rate. Thus replacing the operator in (5) by $P_w$ there gives uniform error $O((w^2+n)/x)$. To iterate, restrict each exponential draw to $r\le 3w$, losing at most $C_2 e^{-3w}$ per step for the bounded $h$. Each retained increment lies in $[-1,2]$, so all intermediate states stay in the indicated interval when starting at $x+b$, $|b|\le2$. More explicitly, let $L$ be the subprobability operator $P_w$ with $r\le3w$ imposed. In the identity $h-L^nh=\sum_{j=0}^{n-1} L^j(h-Lh)$, each term only tests the one-step defect in the indicated interval. Its absolute value is at most $O((w^2+n)/x+e^{-3w})$. Also $\|(P_w^n-L^n)h\|_\infty\le n e^{-3w}\|h\|_\infty$. Telescoping and restoring the discarded draws gives
 
 $$
 h(x+b)=(P_w^n h)(x+b)+o(1)
@@ -174,9 +174,9 @@ $$
 But $M\ge f(s)/q^{\rm up}(s)\ge c_2 e^{-\epsilon s}$, which contradicts this inequality for sufficiently large $X$ independently of the tilt. Thus, sending $\epsilon$ to zero,
 
 $$
-\inf_{I_X}\frac{f}{q_{+1}}\ \le\ \frac{f(x)}{q_{+1}},
+\inf_{y\in I_X}\frac{f(y)}{q_{+1}(y)}\ \le\ \frac{f(x)}{q_{+1}(x)},
 \qquad
-\frac{f(x)}{q_{-1}}\ \le\ \sup_{I_X}\frac{f}{q_{-1}} \qquad (x\ge X).
+\frac{f(x)}{q_{-1}(x)}\ \le\ \sup_{y\in I_X}\frac{f(y)}{q_{-1}(y)} \qquad (x\ge X).
 $$
 
 Since $q_{\pm1}/q_0\to1$ and the oscillation of $h$ on $I_X$ tends to zero, the entire tail oscillation tends to zero. This proves $h\to A$ with $0<A<\infty$.
@@ -219,9 +219,9 @@ $$
 =1+\frac{k}{xw}\left(r+\frac{-1+r/w}{D}\right)+O_k(w^2/x^2).
 $$
 
-The extra first-order term integrates to zero against $e^{-r}dr$ on $(0,\infty)$ since $D=1-1/w$. On the discarded region the earlier tangent bound works with $H_\lambda+k\log w$, still eventually concave with slope $-w+O_k(w/x)$ and with the same constant extension convention. The extra Jacobian factor is bounded by $2^k$.
+The extra first-order term integrates to zero against $e^{-r}dr$ on $(0,\infty)$ since $D=1-1/w$. On the discarded region the earlier tangent bound works with $H_\lambda+k\log w$, still eventually concave with slope $-w+O_k(w/x)$ and with the same constant extension convention. The extra Jacobian factor is bounded by $2^k$. These arguments are for each fixed $k$, with the comparison threshold allowed to increase with $k$.
 
-Apply the upper comparison in §3 to $|f^{(k)}|\le T_k |f^{(k)}|$ with the tilted $q_{-1,k}$. For decay of this tilted ratio at infinity, use [Fill and Hung (2019), Theorem 1.3(b)](https://arxiv.org/pdf/1903.07775#page=3) at order $k+1$. We obtain a globally bounded signed function $h_k=f^{(k)}/q_{0,k}$. The local smoothing proof in §4 uses only boundedness, the exact integral equation and (2) with the discarded-tail estimate. Thus $\sup_{|b|\le2}|h_k(x+b)-h_k(x)|\to0$.
+Apply the upper comparison in §3 to $|f^{(k)}|\le T_k |f^{(k)}|$ with the tilted $q_{-1,k}$. For decay of this tilted ratio at infinity, use [Fill and Hung (2019), Theorem 1.3(b)](https://arxiv.org/pdf/1903.07775#page=3) at order $k+1$. We obtain a globally bounded signed function $h_k=f^{(k)}/q_{0,k}$. The upper bound applies to its absolute value even at zeros. From this point we use the equation for the **signed** derivative, without replacing it by an equality for its absolute value. The local smoothing proof in §4 uses only boundedness, the exact integral equation and (2) with the discarded-tail estimate. Thus $\sup_{|b|\le2}|h_k(x+b)-h_k(x)|\to0$.
 
 Finally, $h_0(x)\to A$. If $h_{k-1}(x)\to a_{k-1}$, integrate $f^{(k)}$ over $[x,x+1/w(x)]$ and divide by $w(x)^{k-1}q_0(x)$. The normalized difference of the endpoint values of $f^{(k-1)}$ tends to $a_{k-1}(e^{-1}-1)$. The normalized integral equals
 

@@ -1,0 +1,8 @@
+n=1: 1 profiles, 1 words, 1 sample sizes
+n=2: 2 profiles, 3 words, 1 sample sizes
+n=3: 4 profiles, 13 words, 2 sample sizes
+n=4: 8 profiles, 75 words, 2 sample sizes
+n=5: 16 profiles, 541 words, 3 sample sizes
+n=6: 32 profiles, 4683 words, 3 sample sizes
+n=7: 64 profiles, 47293 words, 4 sample sizes
+All stable child-pair laws, exact mean scans and k=1 model differences passed.

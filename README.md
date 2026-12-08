@@ -1,9 +1,9 @@
 # Quicksort conjectures
 
 **Research register · 7 December 2026**
-[Literature search](literature/README.md) · [arXiv search snapshot](literature/arxiv-index.txt) · [Reproduce the checks](REPRODUCE.md)
+[Second proof audit](audit/README.md) · [Literature search](literature/README.md) · [arXiv search snapshot](literature/arxiv-index.txt) · [Reproduce the checks](REPRODUCE.md)
 
-This repository tracks mathematical questions about Quicksort and records an initial attempt at each. It contains **AI-assisted research drafts**. The proposed proofs and counterexamples need independent mathematical review. No priority claim is made. A computational check covers only the stated calculation.
+This repository tracks mathematical questions about Quicksort and records proof attempts and their audits. It contains **AI-assisted research drafts**. The proposed proofs and counterexamples need independent mathematical review. No priority claim is made. A computational check covers only the stated calculation.
 
 Three distinctions matter. The classical model uses distinct keys and a uniform pivot at each call. A prescribed stream of dependent priorities is a different model. For repeated keys the partition rule matters as much as the pivot rule. Even for ordinary Quicksort the error under a particular coupling can be much larger than the minimum over all couplings.
 
@@ -11,7 +11,7 @@ Three distinctions matter. The classical model uses distinct keys and a uniform 
 
 The first column identifies the source of each question. The last column describes this repository's assessment, separately from the published record.
 
-| Source | Question | Result of the first pass |
+| Source | Question | Current assessment |
 |---|---|---|
 | [Fill–Janson, revised p. 3](https://www.ams.jhu.edu/~fill/papers/quick_asy.pdf#page=4) | Are the Kolmogorov and minimal $L^p$ distances of order $(\log n)/n$? | [Proposed proof](notes/rates.md) with limiting constants for each fixed finite $p\ge1$ and a first lattice correction. |
 | [Fill–Hung, p. 5](https://arxiv.org/pdf/1903.07775#page=5) | Can the extra $\log\log x$ in the left-tail lower bounds be removed? | [Short proposed proof](notes/limit-law.md) using summable losses in balanced splits. Covers the density and derivative suprema. |
@@ -35,6 +35,10 @@ The first column identifies the source of each question. The last column describ
 | What is the limiting variance of fair-bit comparisons? | [Bindjeme–Fill](https://arxiv.org/pdf/1201.6444) prove positivity. Our [covariance series](notes/symbols.md) gives $2.191382478966\le V\le 2.191382485028$ conditional on the derivation. A sharp residual law and more general almost-sure criteria remain to be found. |
 | How far into the tails does a finite array follow the limit? | The [relative-error note](notes/deviations.md) treats all fixed polynomial probability levels. It distinguishes the part following from known transport bounds from the proposed improvement. Much rarer events require different control. |
 | Which implementation details change the conclusions? | See the [multi-pivot oscillation](notes/variants.md), [equal-key partition models](notes/equal-keys.md), [noise shapes](notes/smoothed.md) and [adaptive stopping rules](notes/adaptive.md). A result for an entire class need not give the sharp answer for a specific program. |
+
+## Second adversarial audit
+
+The [four reports](audit/README.md) cover convergence rates, the right tail, equal keys and limited independence. No fatal gap was found in the four main claims within their stated models. Two overbroad statements did fail. The smoothing lemma needs a fixed bump exponent. The comparison of multiset and i.i.d. expectations in Wild §3.3 reverses for a one-record pivot sample under Algorithm 1. The [direct entropy argument](notes/equal-keys.md) does not depend on that comparison.
 
 ## Where to start checking
 
