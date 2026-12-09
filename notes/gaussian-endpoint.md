@@ -28,7 +28,7 @@ For the second equation differentiate the first and subtract $`r(y)`$ times the 
 
 It suffices to prove
 ```math
- g_u'(y)/g_u(y)<-T,\qquad 0<u<1/2.
+ g_u'(y)/g_u(y)<-T,\qquad 0 < u<1/2.
  \tag{1}
 ```
 Symmetry covers the other half, and the single balanced split has zero measure.
@@ -37,7 +37,7 @@ Symmetry covers the other half, and the single balanced split has zero measure.
 
 For two densities $`p,q`$ say that $`p\preceq q`$ if
 ```math
- p(x)q(y)\ge p(y)q(x)\qquad(x<y).
+ p(x)q(y)\ge p(y)q(x)\qquad(x < y).
 ```
 This is likelihood-ratio order and allows the upper density to have a left cutoff. It is preserved by common positive scaling, translation, and multiplication of both densities by the same positive function followed by normalization. Where both densities are positive and differentiable it implies $`(\log p)'\le(\log q)'`$.
 
@@ -50,7 +50,7 @@ Both brackets are nonnegative, the second by log-concavity since the first pair 
 
 At $`r(y)=-T<0`$ log-concavity gives
 ```math
- \mathcal L(A-y)\preceq\operatorname{Exp}(T)
+ \mathcal L(A-y)\preceq\mathrm{Exp}(T)
 ```
 in density notation, where the rate is $`T`$. In fact the ratio of the exponential density to $`h(y+x)`$ is zero on $`x<0`$ and nondecreasing for $`x>0`$.
 
@@ -101,8 +101,7 @@ Define
 ```math
  P(t)=
  \begin{cases}
- e^{-t^2/2}\cosh t,&t<0,\\
- 1,&t\ge0.
+ e^{-t^2/2}\cosh t,&t<0,\\  1,&t\ge0.
  \end{cases}
 ```
 This is log-concave, with continuous logarithmic derivative satisfying
@@ -115,7 +114,7 @@ by $`x-\tanh x=\int_0^x\tanh^2 v\,dv\le x^3/3`$ for $`x\ge0`$. Now
 ```
 For negative $`t`$ use $`M'/M\le\tanh t`$, and for positive $`t`$ use log-concavity of $`h`$. Together they show that $`(B-y)/\sqrt s`$ is below the density proportional to $`e^{-Rt}P(t)`$ in likelihood-ratio order.
 
-Take $`0<u<R^2/10`$. Use the ordinary exponential comparison for $`(A-y)/\sqrt s`$ and this sharper comparison for $`(B-y)/\sqrt s`$. Work in units of $`\sqrt s`$ and tilt the sum by $`e^{Rx}`$. Independent tilting leaves the small child with law $`E\sim\operatorname{Exp}(vR)`$, the large child with density proportional to $`q(z)=e^{-uRz}P(z)`$, and a Gaussian of mean $`2uvR`$ and variance $`2uv`$. Thus we need a strictly negative derivative of
+Take $`0<u<R^2/10`$. Use the ordinary exponential comparison for $`(A-y)/\sqrt s`$ and this sharper comparison for $`(B-y)/\sqrt s`$. Work in units of $`\sqrt s`$ and tilt the sum by $`e^{Rx}`$. Independent tilting leaves the small child with law $`E\sim\mathrm{Exp}(vR)`$, the large child with density proportional to $`q(z)=e^{-uRz}P(z)`$, and a Gaussian of mean $`2uvR`$ and variance $`2uv`$. Thus we need a strictly negative derivative of
 ```math
  D(z)=\mathbb E q(z-W),\qquad
  W=\frac uv E+\sqrt{\frac{2u}{v}}G
@@ -195,7 +194,7 @@ To see the effect of the distance from the certified interval, suppose $`c\le y`
 
 ```math
  T(y-c+H(u))>B(u),\qquad
- B(u)=\frac{2uv\log(v/u)}{v-u},\qquad 0<u<1/2.
+ B(u)=\frac{2uv\log(v/u)}{v-u},\qquad 0 < u<1/2.
 ```
 
 Here $`B<2H`$ as proved above, and $`B\le1`$. More precisely, writing $`w=v-u`$ and using the power series for $`\mathrm{arctanh}w`$ gives
@@ -220,3 +219,14 @@ If the right-hand strict curvature bound fails, the preceding alternative gives 
 In the first row, $`5+11/64+\log2>35/6`$, using $`\log2>2/3`$. In the other three rows $`T(5-c+1/2)\ge1`$. The comparison therefore gives $`r_0'(y)<0`$ in every case, contradicting interior maximality.
 
 In particular, for every sufficiently small $`a\ge0`$, global log-concavity is **equivalent to nonpositive log curvature wherever $`r_a>-6/35`$**. Under this condition the curvature is strictly negative at every point with $`r_a\le-6/35`$. Indeed a failure on the right would force the score to rise through two levels strictly above $`-6/35`$. Between the last visit to the lower level and the first subsequent visit to the higher one, the mean value theorem gives positive curvature at a score above the threshold. To the left of $`-21/8`$, a score at or below the threshold would likewise have to rise to $`r_a(-21/8)>14.35`$. The intervening certified interval has strict negative curvature throughout. Whether a right-hand excursion of the required size actually occurs remains open.
+
+## Unequal splits at a possible left contact
+
+The shift by the split entropy also explains a limitation of the right-hand argument. At the endpoint suppose $`r_0'(y)=0`$ and $`r=r_0(y)>0`$. Then a sufficiently unequal split gives a strictly positive summand in the differentiated stationary equation. More precisely,
+```math
+  g_u'(y)-r g_u(y)=u r f_0(y)+O_y\big(u^2(1+\log^2 u)\big)
+  \qquad(u\downarrow0).
+```
+Indeed write $`v=1-u`$, let $`Y`$ have the endpoint law, and put $`d=(H(u)+u(y-Y))/v`$. The left side is $`v^{-2}\mathbb E[f_0'(y+d)-vr f_0(y+d)]`$. The function $`f_0'-r f_0`$ and its first derivative vanish at $`y`$ by the two score identities. Its bounded second derivative and $`\mathbb E d^2=O_y(u^2(1+\log^2u))`$ control that part of the expectation. The remaining term is $`u r f_0(y)+O_y(u^2(1+|\log u|))`$ after the factor $`v^{-2}`$. Since the folded integral is zero at such a contact, continuity forces the summand to be strictly negative on some interval of interior splits. Excluding left contacts therefore requires a comparison of the contributions across split sizes.
+
+For a positive parameter at which the unsmoothed density is globally log-concave, the sign change in the conditional score has an even simpler explanation. As $`u\downarrow0`$ the [conditional density and its first derivative](split-contact.md#conditional-regularity-and-the-split-flux) tend to those of $`f_a(y-\mu_a)`$. Since $`\mu_a>0`$ and the analytic log density has strictly decreasing score, the limiting difference $`f_a(y-\mu_a)(r_a(y-\mu_a)-r_a(y))`$ is positive for every $`y`$. Its beta-weighted average over all splits is zero by differentiation of the density recursion. Again some interior splits contribute strictly negatively.
