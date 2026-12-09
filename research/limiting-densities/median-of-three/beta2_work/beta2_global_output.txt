@@ -1,0 +1,452 @@
+RUN run_beta2_left.py
+RUN negative_bound.py
+PASS: log E exp(-s X) <= .3 s log(1+s) for all s>=0. 69 [1.0 +/- 2.50e-3]
+RUN positive_bound.py
+positive K bound 1.0 [0.073239543251693248748779296875 +/- 2.78e-31]
+positive K bound 2.0 [0.31556525152176618576049804687 +/- 5.20e-30]
+positive K bound 3.0 [0.82463878184556961059570312500 +/- 5.74e-31]
+positive K bound 4.0 [1.7972551023215055465698242187 +/- 5.02e-29]
+positive K bound 5.0 [3.6448976320773363113403320312 +/- 5.18e-29]
+positive K bound 6.0 [7.1741104878112673759460449219 +/- 3.04e-29]
+positive K bound 7.0 [13.734147085584700107574462891 +/- 4.00e-28]
+positive K bound 8.0 [25.363943157494068145751953125 +/- 2.43e-29]
+positive K bound 9.0 [45.139211733601987361907958984 +/- 3.84e-28]
+positive K bound 10.0 [77.760756285637617111206054687 +/- 5.09e-28]
+elapsed 2.202786684036255
+Reusing generated moments1000.pickle
+Reusing generated moments2500.pickle
+disk bits 3343
+RUN negative_sharp.py
+PASS: K(-s) <= .28 s log(s)-.3 s for s>=8
+Real disk bound with R=8,L=512,d=1.375,M=37:
+disk bits 2354
+RUN negative_sharper.py
+PASS: K(-s) <= .273 s log(s)-.36 s for s>=16
+Real disk bound with R=8,L=512,d=1.28,M=36:
+PASS extra low-tilt disk R=8,L=2048,d=1.72,M=40
+PASS extra far-left disk R=8,L=1024,d=1.5,M=38
+RUN left_grid.py
+grid row 0 -127.5 833 22
+grid row 8 -118.0 201 41
+grid row 16 -86.0 153 155
+grid row 24 -59.0 217 300
+grid row 32 -43.0 217 318
+grid row 40 -29.5 425 303
+grid row 48 -21.5 425 255
+grid row 56 -14.75 841 259
+grid row 64 -10.75 841 211
+grid row 72 -6.75 841 154
+grid row 80 -3.375 1673 101
+grid row 88 -1.375 1673 67
+PASS transform grid 94 elapsed 42.33392071723938
+RUN left_ratio.py
+PASS high-frequency envelope convolution: 13
+RUN left_constants.py
+PASS Brascamp-Lieb continuation and stopped-tree constants
+Gaussian main: [8.458723323535781781195113686 +/- 4.43e-28]
+Phase loss: [6.113801002974322669908933527 +/- 9.86e-29]
+Bad-leaf loss: [5.928182904240486074e-9 +/- 6.36e-28]
+High-frequency cost: [0.8556017893336087929059534570 +/- 8.20e-29]
+Positive inversion margin: [1.489320525299667414139740627 +/- 8.65e-28]
+RUN left_cert.py
+4 ok
+1 ok
+7 ok
+5 ok
+6 ok
+3 ok
+8 ok
+0 ok
+2 ok
+9 ok
+11 ok
+10 ok
+16 ok
+13 ok
+14 ok
+12 ok
+15 ok
+17 ok
+18 ok
+21 ok
+22 ok
+24 ok
+23 ok
+20 ok
+19 ok
+25 ok
+27 ok
+29 ok
+26 ok
+31 ok
+28 ok
+30 ok
+32 ok
+38 ok
+39 ok
+40 ok
+41 ok
+42 ok
+43 ok
+44 ok
+45 ok
+46 ok
+47 ok
+33 ok
+48 ok
+51 ok
+49 ok
+50 ok
+52 ok
+53 ok
+54 ok
+57 ok
+55 ok
+56 ok
+34 ok
+58 ok
+35 ok
+59 ok
+61 ok
+60 ok
+62 ok
+63 ok
+36 ok
+64 ok
+66 ok
+67 ok
+65 ok
+68 ok
+69 ok
+70 ok
+73 ok
+71 ok
+75 ok
+72 ok
+74 ok
+76 ok
+77 ok
+78 ok
+79 ok
+37 ok
+82 ok
+80 ok
+81 ok
+83 ok
+84 ok
+85 ok
+86 ok
+90 ok
+87 ok
+88 ok
+89 ok
+91 ok
+93 ok
+92 ok
+PASS all 94 left-tail seed rectangles; elapsed 5.327236890792847
+RUN left_overlap.py
+PASS strict overlap: Kprime(-128) > -5/4
+Kprime(-128) = [-1.1236489248784597663829491313367181066219915231626160633 +/- 4.58e-56]
+128 Ksecond(-128) = [0.26773310548171017921565789291245590898536688217250596 +/- 6.22e-54]
+ALL BETA2 LEFT-TAIL ASSERTIONS PASSED
+Elapsed seconds: 52.427143573760986
+RUN check_beta2_compact.py
+Certified all 217 polynomials with uniform error below 1e-37.
+Scaled inversion error below 3.6e-27. Global derivative bound 27.
+Probability outside the curvature interval [4.012809e-25 +/- 3.40e-32]
+Verified log curvature < 0 on [-5/4,87/8] and third log derivative > 0 on [-5/4,79/8].
+Final subintervals 338
+Global maximizer in (-0.1525920397372382794,-0.1525920397372382792).
+RUN run_beta2_positive.py
+RUN positive_bounds16.py
+positive K bound 1.0 [0.073239543251693248748779296875 +/- 2.78e-31]
+positive K bound 2.0 [0.31556525152176618576049804687 +/- 5.20e-30]
+positive K bound 3.0 [0.82463878184556961059570312500 +/- 5.74e-31]
+positive K bound 4.0 [1.7972551023215055465698242187 +/- 5.02e-29]
+positive K bound 5.0 [3.6448976320773363113403320312 +/- 5.18e-29]
+positive K bound 6.0 [7.1741104878112673759460449219 +/- 3.04e-29]
+positive K bound 7.0 [13.734147085584700107574462891 +/- 4.00e-28]
+positive K bound 8.0 [25.363943157494068145751953125 +/- 2.43e-29]
+positive K bound 9.0 [45.139211733601987361907958984 +/- 3.84e-28]
+positive K bound 10.0 [77.760756285637617111206054687 +/- 5.09e-28]
+positive K bound 11.0 [130.46749620024114847183227539 +/- 6.34e-28]
+positive K bound 12.0 [214.46672961372882127761840820 +/- 3.14e-27]
+positive K bound 13.0 [347.18035573955625295639038086 +/- 1.26e-27]
+positive K bound 14.0 [555.76290024515241384506225586 +/- 2.47e-27]
+positive K bound 15.0 [882.58642808791249990463256836 +/- 2.47e-27]
+positive K bound 16.0 [1393.8248289271816611289978027 +/- 3.58e-26]
+PASS positive comparison bounds needed for the right transform disks
+RUN right_disk_bounds.py
+PASS positive disks R9,L8192,d2.1,M64.05 and R14,L512,d.25,M560
+Reusing generated positive_grid.pickle
+RUN positive_cert.py
+0 ok
+4 ok
+7 ok
+1 ok
+3 ok
+2 ok
+6 ok
+5 ok
+8 ok
+9 ok
+10 ok
+11 ok
+15 ok
+13 ok
+14 ok
+16 ok
+17 ok
+12 ok
+19 ok
+21 ok
+20 ok
+23 ok
+24 ok
+22 ok
+18 ok
+25 ok
+26 ok
+27 ok
+29 ok
+31 ok
+30 ok
+32 ok
+33 ok
+34 ok
+35 ok
+37 ok
+28 ok
+36 ok
+39 ok
+42 ok
+41 ok
+40 ok
+44 ok
+43 ok
+45 ok
+46 ok
+47 ok
+48 ok
+49 ok
+50 ok
+51 ok
+52 ok
+53 ok
+54 ok
+38 ok
+55 ok
+56 ok
+57 ok
+58 ok
+59 ok
+60 ok
+61 ok
+62 ok
+63 ok
+64 ok
+65 ok
+66 ok
+67 ok
+68 ok
+69 ok
+71 ok
+70 ok
+72 ok
+73 ok
+74 ok
+76 ok
+77 ok
+75 ok
+78 ok
+80 ok
+79 ok
+81 ok
+82 ok
+83 ok
+84 ok
+85 ok
+86 ok
+87 ok
+88 ok
+89 ok
+90 ok
+91 ok
+92 ok
+93 ok
+94 ok
+95 ok
+96 ok
+97 ok
+99 ok
+98 ok
+103 ok
+100 ok
+102 ok
+104 ok
+101 ok
+105 ok
+106 ok
+107 ok
+109 ok
+108 ok
+110 ok
+113 ok
+111 ok
+112 ok
+114 ok
+115 ok
+116 ok
+117 ok
+118 ok
+119 ok
+120 ok
+121 ok
+122 ok
+123 ok
+127 ok
+124 ok
+125 ok
+129 ok
+126 ok
+128 ok
+130 ok
+132 ok
+131 ok
+135 ok
+133 ok
+134 ok
+136 ok
+137 ok
+139 ok
+141 ok
+138 ok
+140 ok
+142 ok
+146 ok
+147 ok
+143 ok
+144 ok
+145 ok
+148 ok
+152 ok
+151 ok
+149 ok
+150 ok
+153 ok
+157 ok
+154 ok
+158 ok
+155 ok
+156 ok
+162 ok
+159 ok
+164 ok
+160 ok
+161 ok
+163 ok
+167 ok
+166 ok
+169 ok
+165 ok
+168 ok
+170 ok
+171 ok
+173 ok
+175 ok
+172 ok
+176 ok
+177 ok
+174 ok
+180 ok
+178 ok
+179 ok
+181 ok
+186 ok
+182 ok
+189 ok
+183 ok
+184 ok
+187 ok
+185 ok
+188 ok
+190 ok
+191 ok
+192 ok
+193 ok
+194 ok
+196 ok
+195 ok
+197 ok
+198 ok
+202 ok
+200 ok
+199 ok
+201 ok
+203 ok
+PASS all positive base, high-frequency, real, and right-bootstrap finite seeds; 204 rows; elapsed 1.443114995956421
+RUN positive_D_seed.py
+2 ok
+5 ok
+0 ok
+6 ok
+4 ok
+1 ok
+3 ok
+7 ok
+8 ok
+9 ok
+12 ok
+11 ok
+13 ok
+10 ok
+14 ok
+15 ok
+PASS Dh seed 7<=t<=8, 3.5<=y<=25; elapsed 0.7076239585876465
+RUN positive_inversion.py
+PASS 144 positive fixed-tilt inversion inequalities, conditional on global high-frequency bound
+Smallest displayed margin 0.001744519686225127
+Elapsed 0.8405308723449707
+RUN positive_overlap.py
+Kprime(7) = [8.6733617284443566285879042813783572239848302642907 +/- 4.41e-50]
+Ksecond(7) = [4.9828995309944386895100232814578440787577482518679 +/- 1.71e-50]
+Kprime(13) = [164.40527231236190658922881657283773953872305864628 +/- 3.57e-48]
+Ksecond(13) = [74.138265803284390392791791759838335347394342769207 +/- 4.07e-49]
+PASS positive finite inversion range overlaps original compact certificate
+ALL FINITE BETA2 RIGHT ASSERTIONS PASSED; ANALYTIC CONTINUATIONS ARE SEPARATE
+Elapsed seconds: 9.981838941574097
+RUN check_right_wronskian_constants.py
+PASS: Beta2 right-Wronskian scalar inequalities
+lambda13 [177.23986194802596384502828921674598605684666733563380 +/- 1.86e-51]
+forcing [8.4113987685222519980802835507886760024720549761813781 +/- 7.39e-53] allowed [10.751079551219188987315731300064854346679016040940788 +/- 5.58e-52]
+inversion margin [1.6247509834520546312266495126901596408538588774417228 +/- 8.91e-53]
+boundary ratio [0.8155042734245974611174735037608345959068551267308160 +/- 6.94e-53]
+RUN /workspace/scratch/154bf960a744/beta2_right_work/high_kernel_constants.py
+universal vertical kernel [4.4567354320743616263112048402049888 +/- 1.96e-35]
+strip 0 3 Y 52 kernel [0.40515100699472451474089555528633993 +/- 4.65e-36] contraction [0.42663472171028381865093991890895687 +/- 4.60e-36]
+strip 3 4 Y 40 kernel [1.0104129266075157234751985584402278 +/- 3.45e-35] contraction [0.37740099009900990099009900990099010 +/- 2.89e-36]
+strip 4 5 Y 20 kernel [3.8825755369701614319071744956730888 +/- 4.64e-35] contraction [0.64682352941176470588235294117647059 +/- 1.86e-36]
+strip 5 6 Y 10 kernel [5.7517053130181005880956291475930625 +/- 2.93e-35] contraction [0.44170588235294117647058823529411765 +/- 3.72e-36]
+strip 6 7 Y 5 kernel [13.601597234246716228292733510650596 +/- 8.13e-35] contraction [0.68036216216216216216216216216216216 +/- 3.32e-36]
+strip 7 13 Y 4 kernel [52.396034515814047434565328581111929 +/- 3.45e-34] contraction [0.91370251351351351351351351351351351 +/- 4.36e-36]
+PASS: all six scalar high-frequency base contractions
+RUN /workspace/scratch/154bf960a744/beta2_right_work/high_frequency.py
+PASS tail-factor input 3 [0.349220424571776799793150932242130313040009637 +/- 5.02e-46]
+PASS tail-factor input 4 [0.1467416943858370778356242437128023565700859365 +/- 7.91e-47]
+PASS tail-factor input 5 [0.02928893031760844316972514592943727877617304247 +/- 8.30e-48]
+PASS tail-factor input 6 [0.001289011790341398960874437461376341684741064572 +/- 6.64e-49]
+PASS tail-factor input 7 [3.43441148406564377182768583606516554793937587e-6 +/- 3.07e-51]
+iteration 1 worst B/D on [7,8] [536.90546788431223903597599040721490945706870991 +/- 3.25e-45]
+iteration 2 worst B/D on [7,8] [52.012176617732104431777319145533597446312641569 +/- 1.71e-46]
+iteration 3 worst B/D on [7,8] [4.9393465292048488181711105581713166679750986612 +/- 1.99e-47]
+iteration 4 worst B/D on [7,8] [0.45952757513836757445024436892997526714573542569 +/- 1.83e-48]
+PASS: global high envelope on 7<=t<=8, y>=25
+iterations needed 4
+PASS: global D continuation on [8,13], y>=3.5
+worst continuation ratio [0.94792837311545067430489040639978637609420934288 +/- 4.38e-48] block 415
+PASS: infinite high-frequency continuation constants
+gap times t^2 at 13 [0.5729903861482855472707049338279122190475339283 +/- 6.35e-47]
+lambda^2-scaled remainder bound [6.8923594620567274097073210652791241599499546e-38 +/- 2.12e-82]
+elapsed 2.3748881816864014
+ALL FINITE INPUTS FOR GLOBAL STRICT BETA2 LOG-CONCAVITY PASSED
+Elapsed seconds: 219.85021710395813

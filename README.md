@@ -90,3 +90,5 @@ The [eight reports](audit/README.md) cover twelve original notes and an auxiliar
 For a short proof, read the [balanced-split recursion](notes/limit-law.md#1-the-left-tail-at-bounded-logarithmic-error). For an exact calculation, compare the [sign-change proof](notes/sign-changes.md) with its [integer verifier](scripts/check_signs.py) and [saved interval](results/signs.txt).
 
 Run `./check.sh` for the offline checks, including the manuscript certificates. [Reproduction instructions](REPRODUCE.md) also cover the numerical experiments and live GitHub rendering check. The [literature record](literature/README.md) describes the arXiv and Hexagon searches, including what the [147-record snapshot](literature/arxiv-index.txt) covers.
+
+[Further limiting-density research](research/limiting-densities/README.md) contains the Quickselect Dickman factor, median-of-three global certificate, dual-pivot tails and ordinary first-pivot mixture.

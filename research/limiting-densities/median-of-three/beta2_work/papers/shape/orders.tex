@@ -1,0 +1,100 @@
+\section{The first excess zeros}\label{sec:orders}
+\begin{theorem}\label{th:zeros}
+For $1\le k\le8$ every real zero of $f^{(k)}$ is simple. In increasing order of $k$, the numbers of zeros are
+\[
+ 1,\quad 2,\quad 3,\quad 4,\quad 5,\quad 6,\quad 7,\quad 10.
+\]
+In particular order eight is the first failure of the bell-shape condition. For every $k\ge8$ there are at least $k+2$ sign changes. The mode $x_*$ and its height satisfy
+\begin{align*}
+ -.27163555740051390186430735086 &<x_*<-.27163555740051390186430735085,\\
+  .67923686313032849360165976733 &<f(x_*)<.67923686313032849360165976734 .
+\end{align*}
+\end{theorem}
+The propagation of excess sign changes follows by taking successive differences of values of alternating sign, adding points near either infinity with values close to zero, and applying the mean value theorem. All derivatives vanish at infinity \cite{fj}. This sharpens the order-eleven witness in \cite{roots}. The proof of the exact counts has three parts.
+
+\subsection{Derivative signs to the left}
+For $s\ge64$ and $1\le k\le8$ take $x=\mu(-s)-k/s$. These choices cover $x\le-2.5$ by continuity, since $\mu(-64)-8/64>-2.5$ by the first mean enclosure. Put $b=q/\sqrt{s}$ and $y=sb$. In the centered inversion of Section~\ref{sec:left}, the additional multiplier for
+$\pi e^{-sx-K(-s)}f^{(k)}(x)/(s^k\sqrt s)$ is
+$e^{\ii kb}(1-\ii b)^k$. Its modulus lies between one and $R(q)=(1+q^2/64)^4$ and its argument, taken continuously, is between zero and $8q^3/(3\cdot512)$.
+
+On $0\le q\le .84\sqrt s$ the main integral is therefore at least
+$\int_0^{6.72} e^{-.282q^2}\dd q>1.6$. The two losses from the argument and the small leaves are bounded as in Section~\ref{sec:left} by
+\begin{align*}
+ &\tfrac12\int_0^\infty R(q)e^{-.231 q^2}
+ \left(\sqrt{.062}\,q+(.1/8+8/(3\cdot512))q^3\right)^2\dd q<.53,\\
+ &2\int_0^\infty R(q)(e^{-.230995q^2}-e^{-.231q^2})\dd q<.001 .
+\end{align*}
+For $d=19+42/64$ and $z=6.72$ the remaining absolute integral is bounded by
+\[
+ \int_z^\infty R(q)(1+q^2/d)^{-5}\dd q
+ \le \left(\frac{1+z^2/64}{1+z^2/d}\right)^4\frac d z<.22 .
+\]
+The Gaussian moment recurrence and these inequalities are checked by \file{leftsigns.py}. At $s=64$ the unsplit leaf suffices. Thus all eight derivatives are positive throughout the stated half-line.
+
+\input{positive}
+
+\subsection{Uniform approximation on the frequency axis}
+For the compact interval of $x$ we use a second inversion, independent of the tilted rectangle integration. Let
+\[
+ U(y)=e^{2\ii y\log y}\psi(\ii y),\quad U(0)=1,\qquad
+ y e^{-\ii y}U(y)=(U*U)(y),\qquad |U(y)|\le h(y).
+\]
+This is the convolution identity of Zacharovas \cite[Section~2, display before (1)]{Zacharovas}, obtained by changing variables in the fixed point. Keep $U$ exact on $[0,1]$. On $n\le y\le n+1$, $1\le n<120$, \file{panels.py} constructs a polynomial $P_n(y-n)$ of degree below $N=80$. Write $P$ for the resulting piecewise approximation. At common endpoints either adjacent bound applies to its own polynomial.
+
+Use nodes $x_i=(1+\cos((2i+1)\pi/(2N)))/2$, $0\le i<N$. For exact data the interpolation error is at most
+\[
+ \frac{2R}{R-1/2}\frac{\exp(M+2R(1+\log d))}{\rho^N-\rho^{-N}},
+ \qquad \rho=2R+\sqrt{4R^2-1}.
+\]
+Indeed use the Cauchy interpolation remainder on the circle about $n+1/2$ of radius $R$. On it $|T_N(2z-2n-1)|\ge(\rho^N-\rho^{-N})/2$ by the Joukowski formula for the Chebyshev polynomial. Here $|z|\le d$, $\re z>0$, $|\psi(\ii z)|\le e^M$, and $|\re z\,\arg z|\le|\Im z|$. If $|z|<1$ use $|\Im z\log|z||\le1/e$. For $n=1,2,\ge3$ use respectively
+$(R,d,M)=(1.48,3,2),(2.45,5,6),(3,123,6)$ by Section~\ref{sec:finite}, including $K(3)<6$ from \file{rup.py}. The resulting error bounds $e_n$ are $10^{-51},10^{-65},10^{-62}$.
+
+Errors in nodal values are amplified by at most 6. In angle coordinates the cardinal functions are
+$[D_{N-1}(\theta-\theta_i)+D_{N-1}(\theta+\theta_i)]/(2N)$
+by cosine orthogonality, with $D_{N-1}$ the Dirichlet kernel. The reflected nodes are a uniform circle grid. On either side of $\theta$ the distances in a half circle are at least $j\pi/N$, $0\le j<N$ (use half-open arcs). Use $|D_{N-1}|\le2N$ at the first point and $1/\sin(r/2)\le2/r+.4$ at distance $0<r\le\pi$ elsewhere. The latter follows from monotonicity of $1/\sin v-1/v$ on $(0,\pi/2]$, since $\sin^2v\ge v^2\cos v$ by the Taylor bounds of degrees three and four. The sum is at most $2+(2/\pi)\sum_{j=1}^{79}1/j+.4<6$.
+
+For $n\le13$ bound the maximum nodal discrepancy $\epsilon_n$ directly with the first disk of Section~\ref{sec:finite}. For $n\ge14$ use as $\epsilon_n$ an upper bound on the maximum absolute residual of
+$y e^{-\ii y}P(y)-(P*P)(y)$ at the nodes, divided by $n$. The linear solve merely proposes coefficients. The residual is evaluated anew with ball arithmetic. For $y=n+x$ the terms with cell indices summing to $n$ integrate on $[0,x]$ using
+\[
+ \int_0^x v^i(x-v)^j\dd v=\frac{i!j!}{(i+j+1)!}x^{i+j+1}.
+\]
+For indices summing to $n-1$ reflect both polynomials about $1/2$ and replace $x$ by $1-x$. Terms with one index zero use the integrals of $U(v)(x-v)^j$ on $[0,x]$ and $U(v)(1+x-v)^j$ on $[x,1]$.
+
+For these terms expand $\psi(\ii v)$ through degree 259 with error at most $(4/3)e^{17}4^{-260}<10^{-140}$ by the radius-four disk. In the moments of the other factor, truncate $\exp(2\ii v\log v)$ before term 120 with error at most $(2/e)^{120}/120!<10^{-180}$ by the imaginary exponential remainder. Integration by parts gives
+\[
+ \int_0^z v^{r+l}\frac{\log^l v}{l!}\dd v
+ =\frac{z^D}{D}S_l(D),\quad D=r+l+1,\quad
+ S_0(D)=1,\quad S_l(D)=\frac{\log^l z}{l!}-\frac{S_{l-1}(D)}D.
+\]
+The program includes the first truncation error after summing the moments with the Taylor coefficients, and the second in each individual moment.
+
+Put $E_0=0$, $b_j=h(j)$, and $E_n=e_n+6\epsilon_n$ for $1\le n\le13$. Subsequently set
+\[
+ E_n=\frac{e_n+6\epsilon_n+
+  (6/n)\sum_{j=0}^{n-1}(2b_j+E_j)
+  \max(E_{n-1-j},\mathbf1_{\{j>0\}}E_{n-j})}{1-12/n},
+\]
+where the second entry for $j=0$ is defined to be zero. These are uniform errors. Indeed use $(U+P)*(U-P)$ for the convolution difference. On the $j$th cell of the first factor the second argument belongs to one of the two indicated cells. For $j=0$ additionally allow the as yet unknown error on cell $n$, at a cost of $12/n$ times that error after interpolation. The final partial cell of the first factor has exact second factor difference zero. Absorbing proves the recurrence. All $E_n$ are below $10^{-41}$.
+
+\subsection{Quadrature and counting}
+On $[0,L]$, $L=120$, the program \file{roots.py} verifies $|U(y)|\le80e^{-.8y}$ by summing absolute coefficients of $P_n((1+z)/2)$ and adding $10^{-41}$ (on the first cell use one). For $T>L$ integrate $y^8|U*U|$ from $L$ to $T$ to bound $J_T=\int_L^T y^9|U(y)|\dd y$, in fact with equality before taking the convolution majorant. When both arguments are at most $L$ the cross section has length at most $L$, giving at most
+$80^2 L^9e^{-.8L}/(.8-8/L)$ by the tangent bound for $\log y$. Otherwise designate one argument $u>L$ and use $(u+v)^8\le u^9(1+v/L)^8/L$. The resulting cost is at most
+\[
+ J_T\frac2L\int_0^\infty h(v)(1+v/L)^8\dd v
+ \le J_T\frac2L(1+42/L^2)^4\frac{\pi\sqrt{42}}2<.18J_T .
+\]
+Thus $J_\infty<10^{-18}$ by monotone convergence.
+
+Compute $\pi f^{(k)}(x)$, $0\le k\le9$, by the real part of the integral of
+$(-\ii y)^k\psi(\ii y)e^{-\ii xy}$ on the positive half-axis. Use 64-point Gauss--Legendre quadrature in each unit interval, using positivity and exactness through degree 127 \cite{dlmf}. After multiplication by $L^{9-k}$ the sum of all absolute errors is below $10^{-16}$, using the following bounds.
+\begin{itemize}
+\item The tail costs at most $J_\infty$. For the true integrand on the circle of radius two about each midpoint the modulus is at most $122^k e^{20}$ for $|x|\le9$. Taylor truncation after degree 127, exactness and positivity of the quadrature give a total scaled error at most $4Le^{20}122^9/4^{128}$.
+\item Recover $\psi(\ii y)$ at the nodes by removing the phase from $P$. On the first interval use its Taylor series through degree 149 with error at most $(4/3)e^{17}4^{-150}$. The total scaled substitution error is below $2L^{10}10^{-41}$.
+\item On $j/8\le x\le(j+1)/8$, $-20\le j<72$, expand the spatial phase about the midpoint through degree 72. Since $|y\Delta x|\le7.5$, the scaled remainder costs at most $2L^{10}7.5^{73}/73!$.
+\end{itemize}
+For each order through eight, enclose the corresponding polynomial on each interval, padding by the stated error. A strict sign excludes roots. Otherwise a certified strict sign at the next order and strict endpoint signs determine whether there are zero or one simple roots. Bisect if neither test decides. Every branch terminates. For example the ten disjoint open intervals for order eight have endpoints, in units of $1/16$,
+\[
+ \begin{gathered}(-29,-28),\quad(-25,-24),\quad(-20,-18),\quad(-16,-14),\quad(-8,-6),\\
+ (-2,0),\quad(6,8),\quad(10,12),\quad(18,20),\quad(46,48).\end{gathered}
+\]
+The same enclosures give opposite derivative signs at the two mode bounds. At their midpoint add an error of $17/(8\pi)$ times the square of their separation for the height, using $\|f''\|_\infty\le17/\pi$ and $f'(x_*)=0$. This proves the theorem. \hfill$\square$

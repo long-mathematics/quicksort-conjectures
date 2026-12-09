@@ -1,0 +1,8 @@
+# Limiting densities
+
+* [Quickselect](quickselect/) gives an independent Dickman factor and the sharp uniform density bound exp(−γ).
+* [Median-of-three Quicksort](median-of-three/beta2-global-proof.pdf) extends the [earlier compact result](../../notes/beta2.md) to global strict log-concavity in the Beta(2,2) case. The [replay instructions](median-of-three/beta2_work/README.md) cover all finite inputs and generation of fresh moments.
+* [Dual-pivot Quicksort](dual-pivot/) gives probability-tail estimates for Yaroslavskiy’s algorithm. The global density shape remains open.
+* [First-pivot mixtures](first-pivot-mixture.md) treats ordinary Quicksort under conditioning at its first split.
+
+These are December 2026 research drafts. Analytic arguments and computer-assisted steps require independent review.

@@ -1,0 +1,35 @@
+{
+  "description": "Certified Arb enclosures for the Taylor coefficients E[X^n]/n! of the centered Beta(2,2) entropy fixed-point MGF",
+  "generated_date": "2026-12-08",
+  "baseline_repository": "https://github.com/long-mathematics/quicksort-conjectures",
+  "baseline_commit": "2353e8a6e41417c44eef77fc1f7422348e9d5c78",
+  "generator": "scripts/check_beta2.py: moments(N, prec)",
+  "generator_sha256": "57cbd39296e768e09480385d193727209d1c781f37d3fa8f852a3163c98a2c6e",
+  "serialization": "Python pickle of exact dyadic Arb midpoint/radius pairs, (mid.man_exp(),rad.man_exp())",
+  "environment": {
+    "python": "3.12.16",
+    "python_flint": "0.9.0",
+    "FLINT": "3.6.0",
+    "platform": "Linux"
+  },
+  "files": {
+    "moments1000.pickle": {
+      "sha256": "adbb79aeba082366496b7aaf50cb984cd8ab45e4eb31f4fea8c310ea97350b29",
+      "bytes": 891830,
+      "degree": 1000,
+      "coefficient_count": 1001,
+      "working_precision_bits": 10000,
+      "minimum_relative_accuracy_bits_degrees_2_through_N": 3143
+    },
+    "moments2500.pickle": {
+      "sha256": "b3e0586368831e19553ea2eee3880673d61a931cdaf9edb7ccf48427eeb96b6b",
+      "bytes": 4246500,
+      "degree": 2500,
+      "coefficient_count": 2501,
+      "working_precision_bits": 22000,
+      "minimum_relative_accuracy_bits_degrees_2_through_N": 3693
+    }
+  },
+  "regeneration": "python3 -u run_beta2_global.py --fresh",
+  "notes": "SHA-256 verifies cache identity. The fresh mode independently reconstructs the interval enclosures using the included recurrence."
+}
