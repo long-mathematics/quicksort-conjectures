@@ -36,12 +36,15 @@ The inflection count uses Paper 4, Section 6. The [new checks](../scripts/check_
 Write $`\ell=\log f`$, $`K(t)=\log\mathbb E e^{tZ}`$, $`\mu=K'`$ and $`k(s)=K(-s)`$. We use the following bounds from [Paper 4](../papers/shape/main.tex), Sections 1–6.
 
 ```math
-\begin{aligned}
- &\ell''<0,\qquad -0.272<m<-0.27,\qquad f(m)>0.6,\\
- &s k''(s)<0.583\quad(s>0),\qquad
- k(s)\le s(0.56\log s-0.22)\quad(s\ge16),\\
- &K(2)<1.7,\qquad \mu(r)>2e^r/r-2r-4\quad(r\ge6.5).
-\end{aligned}
+\ell''<0,\qquad -0.272 < m < -0.27,\qquad f(m)>0.6,
+```
+
+```math
+s k''(s)<0.583\quad(s>0),\qquad k(s)\le s(0.56\log s-0.22)\quad(s\ge16),
+```
+
+```math
+K(2)<1.7,\qquad \mu(r)>2e^r/r-2r-4\quad(r\ge6.5).
 ```
 
 The only new interval inequality needed for the qualitative result is
@@ -138,6 +141,21 @@ The positive tail also satisfies $`\ell'''(x)\sim x^{-2}`$. To see this, use [Pa
 ```
 with three derivatives near zero, where $`\phi_a`$ is the centered Gaussian density of variance $`a`$. Since $`\phi_a'''/\phi_a=3v/a^2-v^3/a^3`$, taking logs gives $`(\log g_t)'''(0)=B/(a^3\sqrt M)+O(t/M)`$. Rescaling multiplies this by $`M^{-3/2}`$ and the linear tilt has no effect. This asymptotic gives no explicit threshold. The gaps beyond the certified interval remain open here.
 
+### A left-tail bound on intervals of decreasing log curvature
+
+For every fixed $`h_0>0.583\log(0.583/0.521)=0.06555085\ldots`$ there is an $`X_0`$ such that
+```math
+  \int_{-X-h}^{-X}\ell'''(z)\,dz>0 \qquad(X\ge X_0,\ h\ge h_0).
+```
+Thus every sufficiently far-left interval of length $`0.066`$ contains a point with $`\ell'''>0`$.
+
+Indeed set $`r=-\ell''`$. [Paper 4's dual saddle](../papers/shape/dual.tex) gives $`r(-X)\sim s(X)/v(s(X))`$, with $`s=I'(X)`$, $`s'=s/v(s)`$ and $`0.521\le v\le 0.583`$. Integration gives $`s(X+h)/s(X)\ge e^{h/0.583}`$. Taking the ratio of the two curvature equivalents yields
+```math
+  \frac{r(-X-h)}{r(-X)}
+  \ge (1-o(1))\frac{0.521}{0.583}e^{h/0.583}.
+```
+The error tends to zero uniformly for $`h\ge0`$, since both arguments of the equivalents have absolute value at least $`X`$. For $`h\ge h_0`$ the right-hand side eventually exceeds one. The integral in the assertion is exactly $`r(-X-h)-r(-X)`$.
+
 ## Verification
 
 Use the [Paper 4 dependencies](../papers/shape/REPRODUCE.txt) and run from the repository root.
@@ -158,7 +176,7 @@ This follows by differentiating $`g'=g\ell'`$. Strict signs on the resulting clo
 For the distribution function use
 ```math
  F(x)=\tfrac12-\frac1\pi\int_0^\infty
- \frac{\operatorname{Im}(e^{-ixy}\psi(iy))}{y}\,dy,\qquad
+ \frac{\Im(e^{-ixy}\psi(iy))}{y}\,dy,\qquad
  \psi(z)=\mathbb E e^{zZ}.
 ```
 This follows by integrating the damped sine kernel with factor $`e^{-\epsilon y}`$ to obtain $`\arctan((Z-x)/\epsilon)`$, then passing to the limit. The finite first moment controls the integrand at zero and the certified Fourier bound controls infinity.

@@ -358,3 +358,5 @@ f'_{t,+}(x_0)-f'_{t,-}(x_0)
 The corresponding jump of the logarithmic derivative equals (A3) divided by \(f_t(x_0)>0\). A concave function has nonincreasing one-sided derivatives, so \(\log f_t\) cannot be concave. Finally \(J(t)\stackrel d=J(1-t)\) gives the reflected range. \(\square\)
 
 For example, the density at target \(t=2/5\) has this upward corner at \(x=3/5\) in the \(J\) normalization, or at \(x=8/5\) for the total normalized cost \(Z=1+J\). Both slopes at the corner are positive, so the corner does not obstruct unimodality.
+
+The [initial-run decomposition](nonmedian-corner.md) extends the interior derivative jump to every nonmedian interior quantile, including the boundary cases of the interval treated here.

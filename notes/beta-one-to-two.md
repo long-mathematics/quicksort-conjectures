@@ -2,6 +2,8 @@
 
 **Conjecture.** For every real $`1\le a\le2`$, the centered path-length limit with homogeneous $`\mathrm{Beta}(a,a)`$ splits has a globally log-concave density. A stronger version asks for strictly negative log curvature at every position. The [endpoint proofs and stability theorem](beta-right-curvature.md) give the stronger conclusion on open intervals around both 1 and 2. Whether these intervals connect remains open.
 
+The [pointwise split-recursion certificate](beta-interior-window.md) proves strict negative log curvature on $`[-67/32,33/8]`$ for every real parameter in this interval, with the same normalization as below. It also proves that each density has a unique global maximum and that this interval contains over 97.45% of its mass.
+
 Here is a uniform necessary test for the conjecture. Let $`Z=4\mu_a X_a`$, where $`X_a`$ is the centered path-length limit and $`\mu_a=\mathbb EH(U)`$ is the mean split entropy. Write $`f`$ for the density of $`Z`$ and $`r=(\log f)'`$ for its score. For any nonzero real polynomial $`P`$, let $`\mathrm{Cov}_P`$ denote covariance under the probability density proportional to $`P^2 f`$. The quantity below is unchanged by positive affine changes of coordinates when the polynomial is composed with the inverse coordinate change.
 
 **Computer-assisted theorem.** Throughout the entire real interval $`1\le a\le2`$, every nonzero polynomial $`P`$ of degree at most 12 satisfies
@@ -44,7 +46,7 @@ Retain the interpolation coefficients through degree 56, adding the sum of absol
 
 ## Numerical curvature on a central interval
 
-A separate Fourier calculation estimates the actual log curvature on 201 equally spaced positions from $`{-1.5}`$ to $`3.5`$ in the $`Z=4\mu_a X_a`$ units, at 17 equally spaced parameters from 1 to 2. The maximum over all 3,417 sampled pairs is approximately $`-0.0965`$. At the midpoint parameter $`a=3/2`$, the maximum over the 201 positions is approximately $`-0.1212`$. The two resolutions agree to within $`0.00004`$ on the maximum for each parameter. These are numerical estimates on a grid. Pointwise curvature on the entire parameter-position rectangle would require a uniform error bound.
+A separate Fourier calculation estimates the actual log curvature on 201 equally spaced positions from $`{-1.5}`$ to $`3.5`$ in the $`Z=4\mu_a X_a`$ units, at 17 equally spaced parameters from 1 to 2. The maximum over all 3,417 sampled pairs is approximately $`-0.0965`$. At the midpoint parameter $`a=3/2`$, the maximum over the 201 positions is approximately $`-0.1212`$. The two resolutions agree to within $`0.00004`$ on the maximum for each parameter. These are numerical estimates on a grid. The later [interval proof](beta-interior-window.md) covers this entire rectangle and extends its spatial range.
 
 The calculation iterates the characteristic-function split equation on a real frequency grid with Gauss–Jacobi split quadrature, six-point polynomial interpolation at the child frequencies and recentering at zero. It then inverts for the density and its first two derivatives. The two runs use 96 and 160 split nodes, frequency spacings 0.08 and 0.05, and cutoffs 45 and 55. Run the probe with NumPy and SciPy. [Numerical probe](../scripts/probe_beta_one_to_two.py)
 
@@ -54,4 +56,4 @@ Let $`L(a,x)=(\log f_a)''(x)`$. The uniform left and right tail results give one
 ```math
  1 < a < 2,\qquad L(a,x)>0,\qquad \partial_a L(a,x)=\partial_x L(a,x)=0 .
 ```
-Conversely any such point is a failure. For the stronger conjecture one must also exclude a stationary maximum of height zero. The uniform degree-12 certificate leaves these possibilities open. [Uniform tail bounds](beta-right-curvature.md) · [Parameter regularity](parameter-count.md)
+Conversely any such point is a failure. For the stronger conjecture one must also exclude a stationary maximum of height zero. The pointwise theorem puts any such maximum outside $`[-67/32,33/8]`$. The sign on the intervening regions between that interval and the uniform tails remains open. [Uniform tail bounds](beta-right-curvature.md) · [Parameter regularity](parameter-count.md)
