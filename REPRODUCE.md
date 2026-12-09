@@ -48,6 +48,7 @@ The script creates a temporary directory, runs the original eighteen programs be
 | [Cumulant](scripts/check_cumulant.py) | Rational beta-integral recursion and a strict interval for the 12th cumulant using a bound on the zeta tail. [Output](results/cumulant.txt) |
 | [Right-tail kernel](scripts/check_kernel.py) | Exact polynomial identity after clearing denominators. The 180 rational grid evaluations check the averaged first-order coefficient, leaving the analytic remainder estimates to the proof. [Output](results/kernel.txt) |
 | [Multi-pivot root](code/certify_multipivot.py) | Gaussian integer coefficient comparisons for Rouché's theorem at 64 pivots. [Output](results/multipivot.txt) |
+| [Terminal-list thresholds](code/check_leaf_thresholds.py) | Integer modulus and argument tests for the first pivot counts 7, 13, 26 and 57. [Output](results/leaf-thresholds.txt) |
 | [Symbol variance](code/symbol_variance.py) | Rational enclosure of the proposed series, including the omitted terms estimated in the note. [Output](results/symbol-variance.txt) |
 | [Adaptive sort](code/adaptive_check.py) | Exhaustive counting inequalities and comparison of two traversal traces for every permutation of sizes 1 through 8 and four pivot policies. The stable partition is simulated. [Output](results/adaptive-check.txt) |
 | [Equal keys](code/equal_keys_check.py) | Exact enumeration of all ordered multiset words through size seven. Checks both children jointly, mean scans and the sign and size of the input-model difference for $`k=1`$. [Output](results/equal-keys.txt) |
@@ -63,6 +64,16 @@ The script creates a temporary directory, runs the original eighteen programs be
 | [Pivot rules](code/pivot_progress_check.py) | Exhaustive small path and marginal checks, root bounds, coefficient estimates and beta identities for the specified sorter. [Output](results/pivot-progress.txt) |
 | [Noise comparison](code/noise_domination.py) | Sorting and selection inequalities for all permutations and target ranks through size eight, including the one-sided greedy bound, its failure when the side can switch, and the [maximum-selection lower bound](notes/noise-find.md#9-a-fixed-target-already-attains-the-worst-order) for every feasible pair of equal-length arms. [Output](results/noise-domination.txt) |
 | [Symbol residual](code/symbol_residual_check.py) | Frozen-tree identities, record distributions and independence of two restricted depths on seven points. [Output](results/symbol-residual.txt) |
+
+## Pointwise log curvature for symmetric beta splits
+
+With Python and `python-flint==0.9.0` on a system supporting `fork`, run the following from the repository root. Use an ordinary Python invocation with assertions enabled. The worker count can be reduced to limit memory usage.
+
+```sh
+python3 scripts/check_beta_interior_window.py --jobs 8
+```
+
+The command reconstructs the dyadic trial, checks the split residual and its initial band, verifies the Fourier tails, and bounds curvature, endpoint derivatives and mass over all real parameters from 1 to 2. [Proof](notes/beta-interior-window.md) · [Expected output](results/beta-interior-window.txt)
 
 ## Optional comparison of cumulant recurrences
 

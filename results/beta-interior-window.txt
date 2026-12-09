@@ -1,0 +1,7 @@
+Weighted norm of trial coefficients < 8
+Split and anchor grid error ceilings in units of 1e-24: 25562 3193
+Fourier tail integral bounds for orders 0, 1, 2: 1.93e-7 5e-6 1.31e-4
+Global upper bound on absolute second density derivative: 4
+Passed all 31 spatial intervals and all 32 shape panels; curvature < -1/40.
+Derivative strictly positive at -67/32 and strictly negative at 33/8.
+Lower bound on probability inside: 9745/ 10000
