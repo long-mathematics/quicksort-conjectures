@@ -6,3 +6,5 @@
 * [First-pivot mixtures](first-pivot-mixture.md) treats ordinary Quicksort under conditioning at its first split.
 
 These are December 2026 research drafts. Analytic arguments and computer-assisted steps require independent review.
+
+The [earlier left-tail package](median-of-three/beta2-left-tail-certificate/README.md) preserves its original driver and recorded output. The [dual-pivot manuscript](dual-pivot/dual-pivot-tail-results.md) accompanies the PDF and executable checks.

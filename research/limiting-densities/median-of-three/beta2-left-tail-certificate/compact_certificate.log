@@ -1,0 +1,6 @@
+Certified all 217 polynomials with uniform error below 1e-37.
+Scaled inversion error below 3.6e-27. Global derivative bound 27.
+Probability outside the curvature interval [4.012809e-25 +/- 3.40e-32]
+Verified log curvature < 0 on [-5/4,87/8] and third log derivative > 0 on [-5/4,79/8].
+Final subintervals 338
+Global maximizer in (-0.1525920397372382794,-0.1525920397372382792).

@@ -1,0 +1,149 @@
+RUN negative_bound.py
+PASS: log E exp(-s X) <= .3 s log(1+s) for all s>=0. 69 [1.0 +/- 2.50e-3]
+RUN positive_bound.py
+positive K bound 1.0 [0.073239543251693248748779296875 +/- 2.78e-31]
+positive K bound 2.0 [0.31556525152176618576049804687 +/- 5.20e-30]
+positive K bound 3.0 [0.82463878184556961059570312500 +/- 5.74e-31]
+positive K bound 4.0 [1.7972551023215055465698242187 +/- 5.02e-29]
+positive K bound 5.0 [3.6448976320773363113403320312 +/- 5.18e-29]
+positive K bound 6.0 [7.1741104878112673759460449219 +/- 3.04e-29]
+positive K bound 7.0 [13.734147085584700107574462891 +/- 4.00e-28]
+positive K bound 8.0 [25.363943157494068145751953125 +/- 2.43e-29]
+positive K bound 9.0 [45.139211733601987361907958984 +/- 3.84e-28]
+positive K bound 10.0 [77.760756285637617111206054687 +/- 5.09e-28]
+elapsed 1.9967904090881348
+Reusing generated moments1000.pickle
+Reusing generated moments2500.pickle
+RUN negative_sharp.py
+PASS: K(-s) <= .28 s log(s)-.3 s for s>=8
+Real disk bound with R=8,L=512,d=1.375,M=37:
+RUN negative_sharper.py
+PASS: K(-s) <= .273 s log(s)-.36 s for s>=16
+Real disk bound with R=8,L=512,d=1.28,M=36:
+PASS extra low-tilt disk R=8,L=2048,d=1.72,M=40
+PASS extra far-left disk R=8,L=1024,d=1.5,M=38
+RUN left_grid.py
+grid row 0 -127.5 833 22
+grid row 8 -118.0 201 41
+grid row 16 -86.0 153 155
+grid row 24 -59.0 217 300
+grid row 32 -43.0 217 318
+grid row 40 -29.5 425 303
+grid row 48 -21.5 425 255
+grid row 56 -14.75 841 259
+grid row 64 -10.75 841 211
+grid row 72 -6.75 841 154
+grid row 80 -3.375 1673 101
+grid row 88 -1.375 1673 67
+PASS transform grid 94 elapsed 42.21244192123413
+RUN left_ratio.py
+PASS high-frequency envelope convolution: 13
+RUN left_constants.py
+PASS Brascamp-Lieb continuation and stopped-tree constants
+Gaussian main: [8.458723323535781781195113686 +/- 4.43e-28]
+Phase loss: [6.113801002974322669908933527 +/- 9.86e-29]
+Bad-leaf loss: [5.928182904240486074e-9 +/- 6.36e-28]
+High-frequency cost: [0.8556017893336087929059534570 +/- 8.20e-29]
+Positive inversion margin: [1.489320525299667414139740627 +/- 8.65e-28]
+RUN left_cert.py
+5 ok
+4 ok
+7 ok
+6 ok
+1 ok
+0 ok
+3 ok
+2 ok
+11 ok
+10 ok
+8 ok
+9 ok
+12 ok
+13 ok
+14 ok
+15 ok
+16 ok
+17 ok
+18 ok
+19 ok
+21 ok
+20 ok
+22 ok
+23 ok
+25 ok
+30 ok
+29 ok
+24 ok
+31 ok
+26 ok
+28 ok
+27 ok
+38 ok
+39 ok
+40 ok
+41 ok
+42 ok
+43 ok
+44 ok
+45 ok
+32 ok
+48 ok
+46 ok
+47 ok
+49 ok
+50 ok
+52 ok
+51 ok
+54 ok
+53 ok
+55 ok
+56 ok
+35 ok
+59 ok
+57 ok
+60 ok
+58 ok
+61 ok
+34 ok
+37 ok
+63 ok
+62 ok
+65 ok
+66 ok
+68 ok
+67 ok
+64 ok
+70 ok
+71 ok
+73 ok
+72 ok
+69 ok
+75 ok
+76 ok
+74 ok
+77 ok
+80 ok
+78 ok
+79 ok
+81 ok
+83 ok
+36 ok
+84 ok
+82 ok
+85 ok
+86 ok
+33 ok
+87 ok
+88 ok
+89 ok
+91 ok
+92 ok
+93 ok
+90 ok
+PASS all 94 left-tail seed rectangles; elapsed 5.942637920379639
+RUN left_overlap.py
+PASS strict overlap: Kprime(-128) > -5/4
+Kprime(-128) = [-1.1236489248784597663829491313367181066219915231626160633 +/- 4.58e-56]
+128 Ksecond(-128) = [0.26773310548171017921565789291245590898536688217250596 +/- 6.22e-54]
+ALL BETA2 LEFT-TAIL ASSERTIONS PASSED
+Elapsed seconds: 52.758222579956055
