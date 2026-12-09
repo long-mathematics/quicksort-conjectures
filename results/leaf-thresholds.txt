@@ -1,0 +1,4 @@
+Re(s) > 0: first pivot count 7; test height 16/5
+Re(s) > 1: first pivot count 13; test height 11/4
+Re(s) > 3/2: first pivot count 26; test height 441/200
+Re(s) > 7/4: first pivot count 57; test height 1741/1000

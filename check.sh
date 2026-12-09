@@ -15,6 +15,7 @@ check () {
 check scripts/check_cumulant.py cumulant
 check scripts/check_kernel.py kernel
 check code/certify_multipivot.py multipivot
+check code/check_leaf_thresholds.py leaf-thresholds
 check code/symbol_variance.py symbol-variance
 check code/adaptive_check.py adaptive-check
 check code/equal_keys_check.py equal-keys

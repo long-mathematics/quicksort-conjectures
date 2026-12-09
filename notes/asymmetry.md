@@ -138,6 +138,21 @@ The positive tail also satisfies $`\ell'''(x)\sim x^{-2}`$. To see this, use [Pa
 ```
 with three derivatives near zero, where $`\phi_a`$ is the centered Gaussian density of variance $`a`$. Since $`\phi_a'''/\phi_a=3v/a^2-v^3/a^3`$, taking logs gives $`(\log g_t)'''(0)=B/(a^3\sqrt M)+O(t/M)`$. Rescaling multiplies this by $`M^{-3/2}`$ and the linear tilt has no effect. This asymptotic gives no explicit threshold. The gaps beyond the certified interval remain open here.
 
+### A left-tail bound on intervals of decreasing log curvature
+
+For every fixed $`h_0>0.583\log(0.583/0.521)=0.06555085\ldots`$ there is an $`X_0`$ such that
+```math
+  \int_{-X-h}^{-X}\ell'''(z)\,dz>0 \qquad(X\ge X_0,\ h\ge h_0).
+```
+Thus every sufficiently far-left interval of length $`0.066`$ contains a point with $`\ell'''>0`$.
+
+Indeed set $`r=-\ell''`$. [Paper 4's dual saddle](../papers/shape/dual.tex) gives $`r(-X)\sim s(X)/v(s(X))`$, with $`s=I'(X)`$, $`s'=s/v(s)`$ and $`0.521\le v\le 0.583`$. Integration gives $`s(X+h)/s(X)\ge e^{h/0.583}`$. Taking the ratio of the two curvature equivalents yields
+```math
+  \frac{r(-X-h)}{r(-X)}
+  \ge (1-o(1))\frac{0.521}{0.583}e^{h/0.583}.
+```
+The error tends to zero uniformly for $`h\ge0`$, since both arguments of the equivalents have absolute value at least $`X`$. For $`h\ge h_0`$ the right-hand side eventually exceeds one. The integral in the assertion is exactly $`r(-X-h)-r(-X)`$.
+
 ## Verification
 
 Use the [Paper 4 dependencies](../papers/shape/REPRODUCE.txt) and run from the repository root.
