@@ -1,0 +1,6 @@
+Symmetric beta parameters [1, 2], closed panels: 32
+Polynomial degree in each variable: 12
+Symmetric basis dimension: 91
+Positive definite Bernstein control matrices: 1824
+Smallest pivot lower bound, in thousandths: 304
+Uniform normalized score-test margin: > 1/40

@@ -28,6 +28,7 @@ The following checks use the same Python dependency. The two beta windows, trans
 | `python3 scripts/check_beta_continuum.py --jobs 20` | [All real beta parameters from 12.75 through 35](notes/beta-continuum.md) | [Polynomial tests](results/beta-continuum.txt) |
 | `python3 scripts/check_beta2.py` | [Highest point and compact curvature at 2](notes/beta2.md) | [Inversion check](results/beta2.txt) |
 | [Integrated median-of-three replay command](research/limiting-densities/median-of-three/beta2_work/README.md) | [Strict log curvature on the entire line at 2](research/limiting-densities/median-of-three/beta2-global-proof.pdf) | [Integrated replay](research/limiting-densities/median-of-three/beta2_work/beta2_global_output.txt) |
+| `python3 scripts/check_beta_one_to_two.py` | [Uniform degree-12 score test from 1 to 2](notes/beta-one-to-two.md) | [Positive definite matrices on all 32 parameter panels](results/beta-one-to-two.txt) |
 | `python3 scripts/check_beta_matrix.py` | [Integer beta parameters 13 through 35](notes/beta-matrix.md) | [23 witnesses](results/beta-matrix.txt) |
 | `python3 scripts/check_beta_range.py` | [All real beta parameters at least 35](notes/beta-range.md) | [Subdivision check](results/beta-range.txt) |
 | `python3 scripts/check_picard_seed.py` | [Independent transform enclosure on the disk of radius 1/4](notes/picard-seed.md) | [Error budget](results/picard-seed.txt) |
