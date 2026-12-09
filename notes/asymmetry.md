@@ -36,12 +36,15 @@ The inflection count uses Paper 4, Section 6. The [new checks](../scripts/check_
 Write $`\ell=\log f`$, $`K(t)=\log\mathbb E e^{tZ}`$, $`\mu=K'`$ and $`k(s)=K(-s)`$. We use the following bounds from [Paper 4](../papers/shape/main.tex), Sections 1–6.
 
 ```math
-\begin{aligned}
- &\ell''<0,\qquad -0.272<m<-0.27,\qquad f(m)>0.6,\\
- &s k''(s)<0.583\quad(s>0),\qquad
- k(s)\le s(0.56\log s-0.22)\quad(s\ge16),\\
- &K(2)<1.7,\qquad \mu(r)>2e^r/r-2r-4\quad(r\ge6.5).
-\end{aligned}
+\ell''<0,\qquad -0.272 < m < -0.27,\qquad f(m)>0.6,
+```
+
+```math
+s k''(s)<0.583\quad(s>0),\qquad k(s)\le s(0.56\log s-0.22)\quad(s\ge16),
+```
+
+```math
+K(2)<1.7,\qquad \mu(r)>2e^r/r-2r-4\quad(r\ge6.5).
 ```
 
 The only new interval inequality needed for the qualitative result is
@@ -173,7 +176,7 @@ This follows by differentiating $`g'=g\ell'`$. Strict signs on the resulting clo
 For the distribution function use
 ```math
  F(x)=\tfrac12-\frac1\pi\int_0^\infty
- \frac{\operatorname{Im}(e^{-ixy}\psi(iy))}{y}\,dy,\qquad
+ \frac{\Im(e^{-ixy}\psi(iy))}{y}\,dy,\qquad
  \psi(z)=\mathbb E e^{zZ}.
 ```
 This follows by integrating the damped sine kernel with factor $`e^{-\epsilon y}`$ to obtain $`\arctan((Z-x)/\epsilon)`$, then passing to the limit. The finite first moment controls the integrand at zero and the certified Fourier bound controls infinity.
