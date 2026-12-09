@@ -91,4 +91,9 @@ For the density $`g_u(x)`$ conditional on the split, put $`s_u=\partial_x\log g_
  L=(\log f_a)''=\mathbb E k_u+\mathrm{Var}(s_u),\qquad
  L_x=\mathbb E\partial_x k_u+3\mathrm{Cov}(s_u,k_u)+\mathbb E(s_u-\mathbb E s_u)^3.
 ```
-At a stationary maximum the latter expression vanishes. Its three terms have no prescribed individual signs, and the variance in the first identity can be positive. The interval proof controls $`L`$ itself. The [uniform tail theorems](beta-right-curvature.md) place all possible positive maxima for this family in a compact region. Connecting each end of the certified interval to its corresponding tail cutoff for every intermediate parameter remains open.
+At an interior maximum in both variables, the parameter equation also holds. Let $`p_a(u)`$ denote the beta density and set $`\eta_u=\partial_a\log(p_a(u)g_u(x))`$, including the dependence of the child densities and the toll on $`a`$. Then
+```math
+ 0=L_a=\mathbb E(\partial_a k_u)+2\,\mathrm{Cov}(s_u,\partial_a s_u)
+          +\mathrm{Cov}\big(\eta_u,k_u+(s_u-\mathbb E s_u)^2\big).
+```
+This follows by differentiating a posterior expectation, which adds the covariance with $`\eta_u`$ to the expectation of the differentiated integrand. On compact parameter and position sets the conditional density stays positive up to the degenerate split endpoints, where it tends to a translated child density. For differentiation, use the characteristic function of the child with weight at least $`1/2`$ for exponential Fourier decay. The [uniform parameter derivative bounds](parameter-count.md) permit the derivatives in the integral, and differentiating the beta weight adds integrable endpoint logarithms. Both stationarity equations can involve terms of either sign, and the variance in the formula for $`L`$ can be positive. The interval proof controls $`L`$ itself. The [uniform tail theorems](beta-right-curvature.md) place all possible positive maxima for this family in a compact region. Connecting each end of the certified interval to its corresponding tail cutoff for every intermediate parameter remains open.
