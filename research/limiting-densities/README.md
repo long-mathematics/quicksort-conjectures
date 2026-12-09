@@ -8,3 +8,5 @@
 These are December 2026 research drafts. Analytic arguments and computer-assisted steps require independent review.
 
 The [earlier left-tail package](median-of-three/beta2-left-tail-certificate/README.md) preserves its original driver and recorded output. The [dual-pivot manuscript](dual-pivot/dual-pivot-tail-results.md) accompanies the PDF and executable checks.
+
+The [Quickselect checker](quickselect/verify_marking.py) tests the two change-of-variable Jacobians and the finite XOR marking bijection used to isolate the independent Dickman process. The passage to every quantile and the sharp density bound use the manuscript’s analytic proof.
