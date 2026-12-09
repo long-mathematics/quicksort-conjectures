@@ -10,6 +10,8 @@ Together with the [uniform Dirichlet left-tail theorem](beta-left-curvature.md),
 
 There are open neighborhoods of $`(1,1),(2,2),(1,2),(2,1),(2,3),(3,2)`$ with everywhere negative curvature. For each $`a>a_*`$ there are open neighborhoods of $`(a,a),(a,a+1),(a+1,a)`$ with a point of positive curvature. Here $`a_*`$ is the [certified local transition](beta-transition.md). The exact identities giving the off-diagonal points are proved next. The size and connectivity of these open neighborhoods are unresolved.
 
+On the [line with one parameter fixed at one](beta-one-line.md), the limit as the other parameter tends to zero agrees in entropy units with the symmetric critical beta-splitting law. As the other parameter increases to infinity, the centered path length divided by the square root of half that parameter converges to a standard Gaussian. Global log-concavity along the whole line remains open.
+
 There is also an exact test at an arbitrary positive pair $`(a,b)`$. Write $`Q=P^2`$ for the square of a real polynomial. The density is log-concave if and only if, for every such polynomial,
 ```math
  \mathbb E[Q(X)]\,\mathbb E[Q(X)+XQ'(X)]
