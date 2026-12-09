@@ -8,7 +8,7 @@
  (\log(f*\varphi_s))''(y)<0
  \quad(-6.625\le y\le72,\ s>0).
 ```
-Here $`\varphi_s`$ is the centered Gaussian of variance $`s`$. The probability estimate measures the remaining mass. It cannot decide the sign of a log derivative there.
+Here $`\varphi_s`$ is the centered Gaussian of variance $`s`$. The probability estimate measures the remaining mass. It cannot decide the sign of a log derivative there. The subsequent [left inversion](critical-left-inversion.md), [finite positive-tilt check](critical-right-finite.md) and [far-right continuation](early-right.md) extend the region of known curvature.
 
 ## Parameter and frequency errors
 

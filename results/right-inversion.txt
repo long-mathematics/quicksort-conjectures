@@ -1,0 +1,5 @@
+Contour and envelope bounds passed.
+Second and eighth moment upper bounds [0.48842567 +/- 3.83e-9] [2.6399436 +/- 8.58e-9]
+Perturbation cost through 20 [31.803733 +/- 2.32e-7]
+Total loss [70.114928 +/- 1.16e-7]
+Inversion and right cutoff passed.

@@ -278,6 +278,7 @@ def prove(data):
     assert -2 < point(84)[1] < 0
     print("Extended window verified.")
     certify(lambda x: point(x, verbose=False))
+    return pol, bounds
 
 
 if __name__ == "__main__":

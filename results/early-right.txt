@@ -1,0 +1,5 @@
+Low-frequency uncertainty through 20 [25.8085520 +/- 1.68e-8]
+Full interval uncertainty [28.3449402 +/- 5.98e-9]
+Cumulative margin at the final frequency [51.8362667 +/- 1.66e-8]
+Absolute error plus exterior tail [68.3949402 +/- 5.99e-9]
+Finite right continuation and inversion passed.

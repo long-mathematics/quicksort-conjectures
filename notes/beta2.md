@@ -8,6 +8,8 @@ Let $`U\sim\operatorname{Beta}(2,2)`$, $`H(u)=-u\log u-(1-u)\log(1-u)`$, $`\mu=\
 ```
 with independent copies independent of the split, in the normalization of [Broutin and Holmgren, Theorem 2.1](https://arxiv.org/pdf/1102.2541#page=6). Write $`f`$ for its density and $`\ell=\log f`$.
 
+For three uniformly sampled distinct keys, the median has rank $`j`$ among $`n`$ keys with probability $`(j-1)(n-j)/\binom{n}{3}`$. Its limiting rank fraction therefore has density $`6u(1-u)`$ on $`(0,1)`$. Using this pivot rule at each recursive call gives the Beta(2,2) split. See [Rösler (1991), §5](https://www.numdam.org/item/ITA_1991__25_1_85_0.pdf#page=15) for the median pivot version.
+
 **Theorem.** The density has a unique global maximum, at
 ```math
  -0.1525920397372382794 < m < -0.1525920397372382792.
@@ -16,7 +18,7 @@ Moreover $`\ell''<0`$ on $`[-5/4,87/8]`$ and $`\ell'''>0`$ on $`[-5/4,79/8]`$. T
 ```math
  4.0128\cdot10^{-25}<\Pr(X\notin[-5/4,87/8])<4.013\cdot10^{-25}.
 ```
-There the density is below $`4.66\cdot10^{-12}`$. This leaves open whether the far tails contain any smaller local maxima. The [Dirichlet left-tail theorem](beta-left-curvature.md) gives eventual strict log-concavity on the left without an explicit cutoff.
+There the density is below $`4.66\cdot10^{-12}`$. The subsequent [global median-of-three proof](../research/limiting-densities/median-of-three/beta2-global-proof.pdf) extends $`\ell''<0`$ to every real position. Its [verification package](../research/limiting-densities/median-of-three/beta2_work/README.md) covers the two tails and the intervening finite intervals.
 
 The [verifier](../scripts/check_beta2.py) uses Python with `python-flint==0.9.0` and a Linux fork process pool. Run `python3 scripts/check_beta2.py` from the repository root. It regenerates all data in memory. See the [recorded output](../results/beta2.txt).
 

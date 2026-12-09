@@ -1,0 +1,9 @@
+Gamma residual on [1,144] upper bound [-0.7713321088 +/- 2.87e-11]
+Scaled gamma and smaller-child tails [2.979196675e-8 +/- 2.92e-19] [6.012055492e-9 +/- 3.71e-19]
+Scaled normalization residual upper bound [-0.7713320730 +/- 3.27e-11]
+Right saddle mean envelope passed.
+Positive-contact coordinate upper below tilt 71 [665863.3099 +/- 1.66e-5]
+Positive-contact coordinate upper on tilts 71 170 [5573680.851 +/- 4.36e-4]
+Positive-contact coordinate upper on tilts 170 210 [9499652.418 +/- 4.94e-4]
+Positive-contact coordinate upper on tilts 210 225 [17665387.87 +/- 3.52e-3]
+Positive-contact coordinate upper on tilts 225 235 [29531830.34 +/- 3.89e-3]

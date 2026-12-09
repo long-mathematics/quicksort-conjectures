@@ -31,7 +31,7 @@ The curves use the midpoints of the Fourier enclosures. The horizontal axis show
 
 **What remains.** The set of globally log-concave parameters has a largest element in $`[1,a_*]`$. Indeed, [Paper 4](../papers/shape/main.tex) gives membership at 1. The [moment criterion](peak-criteria.md) expresses membership by an intersection of closed conditions on finitely many moments, continuous in $`a>0`$ by the recurrence. This proves the assertion by compactness on $`[1,a_*]`$.
 
-We conjecture that the entire set is $`(0,a_*]`$. Proving this would require controlling the rest of the line and the smaller parameters. Even equality of the largest parameter with $`a_*`$ has not been proved. The [separate check at 2](beta2.md) and the [left-tail theorem](beta-left-curvature.md) illustrate the distinction between compact and global assertions.
+We conjecture that the entire set is $`(0,a_*]`$. Even equality of the largest log-concave parameter with $`a_*`$ remains open. The [global result at 2](../research/limiting-densities/median-of-three/beta2-global-proof.pdf) and [openness of everywhere negative curvature](beta-right-curvature.md) put the largest log-concave parameter strictly above 2.
 
 The [wide-window check](beta-window.md) extends the spatial interval for the parameters from 12 through $`a_*`$. The [Gaussian criterion](gaussian-criterion.md#what-the-gaussian-test-detects-at-the-local-threshold) describes how rapidly the local failure disappears under smoothing. The [tail argument](beta-right-curvature.md) now proves strict negativity on the whole line for parameters in some neighborhood of 1.
 

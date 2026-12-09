@@ -1,6 +1,6 @@
 # The right tail and stability of global log-concavity
 
-**Research note · 8 December 2026.** Proposed proof awaiting independent review. The global conclusion in this note concerns an open interval containing 1. Its endpoints are not quantified.
+**Research note · 8 December 2026.** Proposed proof awaiting independent review. The openness theorem applies at ordinary Quicksort and at median-of-three Quicksort. The widths of these parameter neighborhoods remain unknown.
 
 Let $`U\sim\operatorname{Beta}(a,a)`$, $`H=-U\log U-(1-U)\log(1-U)`$, $`\mu=\mathbb EH`$ and let $`X_a`$ be the [centered path-length limit](https://arxiv.org/pdf/1102.2541#page=6). Use $`Y_a=\mu X_a`$ with density $`g_a`$. Then
 ```math
@@ -16,7 +16,7 @@ uniformly for $`0<a\le A`$, also at the limiting law $`a=0`$. In the original no
 
 **Global consequence.** There is an $`\epsilon>0`$ such that for every $`|a-1|<\epsilon`$ the log density has strictly negative curvature on the **entire real line**. More generally, the parameters with strictly negative curvature everywhere form an open subset of $`(0,\infty)`$.
 
-Indeed, on any compact positive parameter interval, both the right-tail theorem and the [left-tail theorem](beta-left-curvature.md) give strict signs outside a single compact spatial interval. The latter applies after reflection and a scale change. On the remaining rectangle, the density and its first two derivatives are jointly continuous in parameter and position by the uniform bounds in [the Fourier argument](split-shape.md#analyticity-and-strict-positivity) and weak continuity. The density is positive. Thus strict negativity at one parameter holds in a neighborhood of it by compactness. For $`a=1`$ invoke [Paper 4, Theorem 1](../papers/shape/main.tex), the computer-assisted proof for ordinary Quicksort.
+Indeed, on any compact positive parameter interval, both the right-tail theorem and the [left-tail theorem](beta-left-curvature.md) give strict signs outside a single compact spatial interval. The latter applies after reflection and a scale change. On the remaining rectangle, the density and its first two derivatives are jointly continuous in parameter and position by the uniform bounds in [the Fourier argument](split-shape.md#analyticity-and-strict-positivity) and weak continuity. The density is positive. Thus strict negativity at one parameter holds in a neighborhood of it by compactness. For $`a=1`$ invoke [Paper 4, Theorem 1](../papers/shape/main.tex), the computer-assisted proof for ordinary Quicksort. For $`a=2`$ apply the same argument to the [global median-of-three theorem](../research/limiting-densities/median-of-three/beta2-global-proof.pdf).
 
 Let $`a_c`$ be the right endpoint of the component of this open set containing 1. Then $`1<a_c\le a_*`$, where $`a_*`$ is the [certified local transition](beta-transition.md). At $`a_c`$ global log-concavity holds by continuity and there is a finite point $`x_c`$ with
 ```math

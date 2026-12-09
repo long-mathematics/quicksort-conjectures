@@ -17,7 +17,7 @@ For $`s>0`$ this is the parameter derivative when the **total variance** $`V(a)+
 
 **Theorem.** If the [total rank decrease](transition-singularities.md) has any singularity in $`(0,a_*)`$, at least one of the following occurs.
 
-1. At $`a_*`$ there is a positive last smoothing variance. Every contact at that variance lies outside $`[-6.625,72]`$ in the scale $`c=48`$.
+1. At $`a_*`$ there is a positive last smoothing variance. Every contact at that variance has position above 72 in the scale $`c=48`$.
 2. For **every** $`\gamma>0`$ there exist $`0<a<a_*`$ and $`s>0`$ such that $`h_{a,s}`$ is log-concave, has a curvature zero, and at **all** its curvature zeros simultaneously
 ```math
  \boxed{\quad
@@ -28,7 +28,7 @@ At a quadratic contact the residual must oppose and strictly exceed the positive
 
 **Proof.** By the [first singularity theorem](transition-singularities.md), some parameter below $`a_*`$ fails. Let $`S(a)`$ be the least smoothing variance giving log-concavity. It is continuous and bounded on $`[0,a_*]`$ by the [Gaussian criterion](gaussian-criterion.md#why-a-zero-third-moment-can-be-required) and the uniform estimates through zero in [the endpoint](beta-zero.md), [left-tail](beta-left-zero.md) and [right-tail](beta-right-curvature.md) arguments. In detail, these estimates confine all zeros at positive smoothing variance to a common bounded set of positions and variances. A positive subsequential limit of last variances thus gives a zero at that variance for the limiting parameter. Conversely a strict violation at any smaller positive variance persists locally. This proves continuity, also at zero.
 
-If $`S(a_*)>0`$ use the [extended Gaussian window](critical-window.md) to get the first alternative. Otherwise maximize $`a^\gamma S(a)`$ on $`[0,a_*]`$. It vanishes at both ends and has a positive interior maximum $`M`$. For a failure below 1 use $`[0,1]`$ instead, since $`S(1)=0`$. At a maximizer $`a`$, set $`s=S(a)`$. For $`b`$ nearby, the variance $`M b^{-\gamma}`$ is at least $`S(b)`$. Thus for each contact $`y`$ the function $`b\mapsto L(b,M b^{-\gamma},y)`$ attains a maximum of zero at $`a`$. Differentiation gives $`\partial_a L=(\gamma s/a)L_{yy}/2`$. This proves (2), including at multiple or degenerate contacts. No derivative of $`S`$ is required. This is a signed version of the [weighted maximum argument](gaussian-criterion.md#three-equations-for-a-whole-parameter-interval).
+If $`S(a_*)>0`$ use the [left inversion and Gaussian comparison](critical-left-inversion.md) to get the first alternative. Otherwise maximize $`a^\gamma S(a)`$ on $`[0,a_*]`$. It vanishes at both ends and has a positive interior maximum $`M`$. For a failure below 1 use $`[0,1]`$ instead, since $`S(1)=0`$. At a maximizer $`a`$, set $`s=S(a)`$. For $`b`$ nearby, the variance $`M b^{-\gamma}`$ is at least $`S(b)`$. Thus for each contact $`y`$ the function $`b\mapsto L(b,M b^{-\gamma},y)`$ attains a maximum of zero at $`a`$. Differentiation gives $`\partial_a L=(\gamma s/a)L_{yy}/2`$. This proves (2), including at multiple or degenerate contacts. No derivative of $`S`$ is required. This is a signed version of the [weighted maximum argument](gaussian-criterion.md#three-equations-for-a-whole-parameter-interval).
 
 In either alternative the leftmost contact must also satisfy the [split posterior inequalities](split-contact.md). For $`a\ge1`$ and positive spatial score the [tilted variance bounds](tilt-convolution.md#consequences-for-possible-contacts) apply after rescaling to entropy units. Either alternative alone witnesses failure by strict log curvature after positive Gaussian smoothing of a log-concave law.
 
@@ -175,9 +175,9 @@ Here is the current reduction for the **whole** conjectured interval. Both condi
 
 1. At $`a_*`$ there is no positive unsmoothed log curvature on
 ```math
- (-380,-7.125)\ \cup\ (84,10^{12})
+ (1449,\,2.1\cdot10^6)
 ```
-in the scale $`48Y_a`$. The [critical window](critical-window.md) and the two explicit cutoffs [on the left](beta-left-cutoff.md) and [on the right](beta-right-cutoff.md) handle its complement. Alternatively, a failure at $`a_*`$ requires a last Gaussian contact in $`(-380,-6.625)\cup(72,7\cdot10^{13})`$. On the left the [score restriction](left-contact.md) forces a score greater than $`125/3`$ and a smoothing variance below $`0.047`$ in this scale.
+in the scale $`48Y_a`$. The [left half-line](critical-left-inversion.md), [critical window](critical-window.md), [finite right interval](critical-right-finite.md) and [far-right inversion](early-right.md) cover its complement. Alternatively, a failure at $`a_*`$ forces a positive-variance Gaussian contact in $`(72,3\cdot10^7)`$ by the [Gaussian comparison on the left](critical-left-inversion.md) and the [tilted-mean bound on the right](right-mean.md).
 2. There is no open subinterval of $`(0,a_*)`$ with $`S>0`$ on which **every** last contact has
 ```math
  \frac{-\mathcal R_m}{V'(a)\partial_y^m L/2}>1 .
