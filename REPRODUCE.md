@@ -23,6 +23,8 @@ The following checks use the same Python dependency. The two beta windows, trans
 | `python3 scripts/check_early_right.py` | [Right inversion from tilt 235](notes/early-right.md) | [Integrated Fourier errors](results/early-right.txt) |
 | `python3 scripts/check_beta_right_cutoff.py` | [Explicit right cutoff](notes/beta-right-cutoff.md) | [Scalar checks for the analytic estimates](results/beta-right-cutoff.txt) |
 | `python3 scripts/check_root_response.py --jobs 32` | [Separate root and descendant parameters](notes/root-response.md) | [Root derivative, transition slope and variance decomposition](results/root-response.txt) for the [response of the full tree](notes/split-response.md) |
+| `python3 scripts/check_beta_split_order.py` | [Convolution comparisons across split parameters](notes/beta-split-order.md) | [Fourteenth-moment enclosures in both normalizations](results/beta-split-order.txt) |
+| `python3 scripts/check_beta_zero_window.py` | [Strict curvature near parameter zero](notes/beta-zero-window.md) | [Fourier bounds, curvature, mass and endpoint scores](results/beta-zero-window.txt) |
 | `python3 scripts/check_beta_continuum.py --jobs 20` | [All real beta parameters from 12.75 through 35](notes/beta-continuum.md) | [Polynomial tests](results/beta-continuum.txt) |
 | `python3 scripts/check_beta2.py` | [Highest point and compact curvature at 2](notes/beta2.md) | [Inversion check](results/beta2.txt) |
 | [Integrated median-of-three replay command](research/limiting-densities/median-of-three/beta2_work/README.md) | [Strict log curvature on the entire line at 2](research/limiting-densities/median-of-three/beta2-global-proof.pdf) | [Integrated replay](research/limiting-densities/median-of-three/beta2_work/beta2_global_output.txt) |

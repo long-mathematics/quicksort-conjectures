@@ -147,3 +147,76 @@ There exists $`a_0>0`$ such that the following holds for $`0\le a\le a_0`$ in th
 For $`s=0`$ alone one can replace 5.1 by 2.
 
 Indeed, if a sequence of counterexamples had parameters tending to zero, the contact positions would stay bounded. For positive variances this follows from the uniform compactness proof in the [Gaussian criterion](gaussian-criterion.md#why-a-zero-third-moment-can-be-required). For zero variance it follows from the uniform [left](beta-left-zero.md) and [right](beta-right-curvature.md) tail theorems. The variances are bounded by the displayed constraints. Take a subsequence along which positions and variances converge. By the [uniform derivative convergence at zero](beta-zero.md), the smoothed densities and their first two derivatives converge locally uniformly to their endpoint counterparts, also when the limiting variance is zero. Indeed convolution contracts the supremum norm, and the endpoint derivatives are bounded and uniformly continuous. Global log-concavity passes to the limit, as do the score bounds and equality of log curvature to zero by positivity. This contradicts the endpoint result. The same reasoning proves the assertion restricted to zero variance.
+
+## A right-hand score comparison without a global shape assumption
+
+At zero parameter and zero smoothing the score comparison can be made using only the density to the right of the tested position. Suppose
+```math
+ r_0(y)=-T\le-2,\qquad r_0(z)\le-T\quad(z\ge y).
+```
+Then $`r_0'(y)<0`$. Here $`r_0=(\log f_0)'`$. The density to the left of $`y`$ can have arbitrary shape.
+
+To prove this, fix $`0<u<1/2`$. The score of $`g_u`$ at $`y`$ is that of $`u(Y_1-y)+v(Y_2-y)`$ at the positive argument $`H(u)`$. Partition the convolution according to which centered children are positive. Two negative children give density zero near this argument. When the first child is negative the second must be positive. Differentiate on the second child's density, keeping the first integrated over its fixed negative half-line. Its logarithmic derivative is at most $`-T/v<-T`$ there by hypothesis. The reflected case gives the bound $`-T/u<-T`$.
+
+For a positive child, the function $`k(z)=e^{Tz}f_0(y+z)`$ is bounded and nonincreasing on $`[0,\infty)`$. Thus its unnormalized density on that half-line is a positive mixture of the functions $`e^{-Tz}\mathbf1_{[0,M]}(z)`$. Use the Stieltjes measure $`-dk`$ and an atom of mass $`k(\infty)`$ at $`M=\infty`$. Each truncated exponential is below a full exponential in likelihood-ratio order. For each pair of truncations the scaled convolution is below the scaled convolution of two full exponentials in the same order. To prove this replace one child at a time, using the log-concavity of the truncated exponentials and full exponentials in the [convolution comparison](#a-comparison-of-scores-under-convolution). A positive mixture preserves the inequality relative to a fixed comparison density, by linearity of its two-point definition. Hence the positive-positive contribution has score at most that of the full exponential convolution at $`H(u)`$. To differentiate the comparison one first integrates its two-point inequalities over the cutoff measures. That score is strictly below $`-T`$ by (2) with $`R=0`$ and $`T\ge2`$. The positive-positive density is differentiable on the open positive half-line by integration of the smooth positive child densities over a finite interval with moving endpoint.
+
+Summing the four contributions gives $`g_u'(y)<-Tg_u(y)`$. The [differentiated stationary equation](#the-differentiated-stationary-equation) now yields $`r_0'(y)<0`$.
+
+### Stability of the right-hand shape near zero
+
+Suppose $`r_0(d)<-2`$ at a fixed position $`d`$. Exactly one of the following alternatives holds in entropy units.
+
+* The endpoint and every sufficiently small positive parameter have strictly negative log curvature throughout $`[d,\infty)`$.
+* At the endpoint there exists $`z>d`$ with $`r_0(z)>-2`$. For every sufficiently small positive parameter the score rises from below $`-2`$ at $`d`$ to above $`-2`$ at the same $`z`$. In particular log curvature is positive somewhere between these two fixed positions.
+
+Indeed if $`r_0\le-2`$ on the ray, it cannot increase there. Otherwise take $`x_1<x_2`$ with $`r_0(x_2)>r_0(x_1)`$. The maximum of the score on $`[x_1,\infty)`$ is attained in the interior since $`r_0\to-\infty`$ by the right tail theorem and finite exponential moments of every order. At a maximizer its derivative vanishes, contradicting the comparison just proved. The score is therefore nonincreasing on the ray. Each point satisfies the comparison hypotheses, giving strictly negative log curvature everywhere on the ray. This strict sign persists at all sufficiently small parameters by the [common right-tail cutoff](beta-right-curvature.md) and [compact convergence of two derivatives](beta-zero.md). In the other case the two strict score inequalities persist by the same compact convergence. The proof gives a dichotomy without requiring that the density already be globally log-concave at any parameter near zero.
+
+The [verified endpoint window](beta-zero-window.md) supplies $`d=5`$, with score below $`-2.15`$ there. Thus right-hand log-concavity has constant status for all sufficiently small positive parameters. Which of the two alternatives holds for the entire ray has not been determined by this calculation.
+
+There is a second consequence for the full density. For every sufficiently small $`a\ge0`$, global log-concavity is equivalent to nonpositive log curvature on the set $`r_a>-2`$. Under that condition the curvature is strictly negative at every remaining point. At zero, a positive-curvature point with score at or below $`-2`$ would force a later excursion above $`-2`$. Indeed either the score rises through that level immediately, or the interior-maximum argument just given forces the excursion. Between two successively attained intermediate levels above $`-2`$ there is then a point of positive curvature with score above $`-2`$, by the mean value theorem applied after the last crossing of the lower level. This contradicts the restricted sign hypothesis. The endpoint law is therefore globally log-concave, and the record-score comparison gives strict curvature at the remaining points. For a sequence of positive parameters decreasing to zero, the restricted sign hypothesis passes to every point with $`r_0>-2`$ by continuity. A failure of strict negativity at scores at or below $`-2`$ stays in a fixed compact set by the two common tail cutoffs. Its subsequential limit contradicts the endpoint result. This proves the consequence.
+
+### Where a subcritical return near zero would have to occur
+
+There are constants $`a_0>0`$ and $`K>21/8`$ with the following property. At any globally log-concave parameter $`0<a<a_0`$, every zero of the original log curvature lies in
+```math
+   -K < y < -21/8,\qquad r_a(y)>14.35 .
+```
+This applies in particular at any return from an interval of failures. Indeed the [endpoint certificate](beta-zero-window.md) and continuity give strictly negative curvature throughout $`[-21/8,5]`$ and the stated strict score bounds at its ends. The [common left tail](beta-left-zero.md) gives the finite lower cutoff. On the ray to the right of 5, global log-concavity forces the score to stay below $`-2`$. The unsmoothed [score exclusion for small parameters](#consequence-for-small-positive-parameters) then gives strictly negative curvature there. The lower bound for the score on the remaining left interval follows from monotonicity. At a positive right endpoint of a failing component at least one zero exists, by the two common tail cutoffs, compactness and continuity.
+
+Every such contact lies below rank $`5.08\cdot10^{-7}`$. Indeed the [direct inversion of the distribution function](beta-zero-window.md#inverting-and-transferring-the-curvature-bound) proves $`F_0(-21/8)<5.08\cdot10^{-7}`$. Weak convergence preserves the strict bound at every sufficiently small positive parameter, independently of log-concavity.
+
+The [two equal-score witnesses](return-chords.md#two-positions-at-zero-smoothing) can also be localized. If $`b`$ is a return in this parameter range, there are arbitrarily close parameters below $`b`$ where the two consecutive roots in (3) of that note both have ranks below $`5.08\cdot10^{-7}`$ and common score above $`14.35`$. To see this, take a sequence of positive-curvature points on the failing side approaching $`b`$. The common tail cutoffs give a subsequence converging to a zero of the curvature at $`b`$. Choose an open spatial interval around that zero with closure strictly to the left of $`-21/8`$ and scores strictly above $`14.35`$ at $`b`$. By continuity, a smaller rank interval around its central rank stays within the chosen spatial interval for parameters close to $`b`$. For arbitrarily close failing parameters it contains an open set of rank pairs with reversed score ordering. Apply the crossing argument of (3) within this rank interval. All intermediate preimages used to select the consecutive pair stay between the two ranks.
+
+### A right-tail failure would force the score above −6/35
+
+In the second right-hand alternative at $`d=5`$, the endpoint score must rise from below $`-2.15`$ to **above $`-6/35`$** at a fixed point beyond 5. The same two strict bounds then hold for all sufficiently small positive parameters.
+
+To see the effect of the distance from the certified interval, suppose $`c\le y`$, $`r_0(y)=-T<0`$ and $`r_0(z)\le-T`$ for all $`z\ge c`$. Center each child at $`c`$ in the one-sided comparison above. The convolution is now evaluated at $`y-c+H(u)>0`$. The mixed contributions still have score strictly below $`-T`$, and the same truncated-exponential mixtures bound the positive-positive score. By (2) at zero smoothing, we obtain $`r_0'(y)<0`$ provided
+
+```math
+ T(y-c+H(u))>B(u),\qquad
+ B(u)=\frac{2uv\log(v/u)}{v-u},\qquad 0<u<1/2.
+```
+
+Here $`B<2H`$ as proved above, and $`B\le1`$. More precisely, writing $`w=v-u`$ and using the power series for $`\mathrm{arctanh}w`$ gives
+
+```math
+ B=(1-w^2)\mathrm{arctanh}(w)/w
+   =1-\sum_{k\ge1}\frac{2w^{2k}}{(2k-1)(2k+1)}
+   \le 1-2w^2/3.
+```
+
+Also $`\log2-H=u\log(2u)+v\log(2v)\le w^2`$ by $`\log x\le x-1`$. Consequently the displayed comparison holds whenever $`0<T\le2`$ and $`T(y-c+1/2)\ge1`$, since $`B-TH<(1-T/2)B\le1-T/2`$. For $`T\le2/3`$ it also holds if $`T(y-c+\log2)>1`$, since $`B-TH\le1-T\log2`$.
+
+If the right-hand strict curvature bound fails, the preceding alternative gives an interior maximizer $`y>5`$ of the score on $`[5,\infty)`$ with $`r_0(y)>-2`$. Suppose this maximum is $`-T\le-6/35`$. The [interior score certificates](beta-zero-window.md) and strict decrease of the score through 5 give $`r_0(z)\le-T`$ on $`[c,5]`$ with the following choices. The definition of the maximum gives the same bound beyond 5.
+
+| Range of $`T`$ | $`c`$ | Certified upper bound for $`r_0(c)`$ |
+| --- | ---: | ---: |
+| $`[6/35,19/100]`$ | $`-11/64`$ | $`-0.19`$ |
+| $`[19/100,2/5]`$ | $`0`$ | $`-0.4`$ |
+| $`[2/5,1]`$ | $`3`$ | $`-1`$ |
+| $`[1,2)`$ | $`9/2`$ | $`-2`$ |
+
+In the first row, $`5+11/64+\log2>35/6`$, using $`\log2>2/3`$. In the other three rows $`T(5-c+1/2)\ge1`$. The comparison therefore gives $`r_0'(y)<0`$ in every case, contradicting interior maximality.
+
+In particular, for every sufficiently small $`a\ge0`$, global log-concavity is **equivalent to nonpositive log curvature wherever $`r_a>-6/35`$**. Under this condition the curvature is strictly negative at every point with $`r_a\le-6/35`$. Indeed a failure on the right would force the score to rise through two levels strictly above $`-6/35`$. Between the last visit to the lower level and the first subsequent visit to the higher one, the mean value theorem gives positive curvature at a score above the threshold. To the left of $`-21/8`$, a score at or below the threshold would likewise have to rise to $`r_a(-21/8)>14.35`$. The intervening certified interval has strict negative curvature throughout. Whether a right-hand excursion of the required size actually occurs remains open.

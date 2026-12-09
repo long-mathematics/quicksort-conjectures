@@ -1,0 +1,6 @@
+a=1, b=1.001, Y comparison: [-8.219726791481e-5 +/- 4.13e-18]
+a=1, b=1.001, X comparison: [-0.0001239925632041 +/- 1.17e-17]
+a=12, b in the critical bracket, Y comparison, enclosed between
+[-4.162015324104e-15 +/- 3.47e-28] and [-4.160620469806e-15 +/- 2.80e-29]
+a=12, b in the critical bracket, X comparison, enclosed between
+[-4.284500115045e-15 +/- 3.34e-28] and [-4.283105260741e-15 +/- 2.47e-28]

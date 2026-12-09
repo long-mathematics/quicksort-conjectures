@@ -1,0 +1,17 @@
+Real transform comparison margin [0.054185533 +/- 2.20e-10]
+Transform degree and frequency cutoff 2400 16
+Disk evaluation radius at cutoff [9.91533e-11 +/- 4.69e-17]
+Exterior barrier coefficient [2.7276326e-5 +/- 3.18e-13]
+First contact integral upper bound [-0.36330402 +/- 4.74e-9]
+Integral tails for orders 0, 1, 2 [4.5253596e-8 +/- 1.48e-16] [8.2462108e-7 +/- 2.74e-17] [1.5249903e-5 +/- 1.16e-13]
+Certified entropy-coordinate interval -2.62500000 5.00000000
+Upper bound for log curvature [-0.034299409 +/- 2.47e-10]
+Lower bound for interval probability [0.9994574561 +/- 4.99e-11]
+Upper bound for left-tail probability [5.075759656e-7 +/- 4.59e-18]
+Density upper bound at left endpoint [8.0973032e-6 +/- 2.01e-14]
+Score upper bound at -0.171875000 [-0.19223850 +/- 1.76e-9]
+Score upper bound at 0 [-0.42373357 +/- 3.58e-9]
+Score upper bound at 3.00000000 [-1.8717253 +/- 3.58e-8]
+Score upper bound at 4.50000000 [-2.0964682 +/- 3.45e-8]
+Score lower bound at left endpoint [14.358759 +/- 3.14e-7]
+Score upper bound at right endpoint [-2.1536560 +/- 3.57e-8]
