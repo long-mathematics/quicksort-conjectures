@@ -23,7 +23,7 @@ Let $`a_c`$ be the right endpoint of the component of this open set containing 1
  (\log g_{a_c})''(x_c)=(\log g_{a_c})'''(x_c)=0,\qquad
  (\log g_{a_c})^{(4)}(x_c)\le0.
 ```
-Otherwise strict negativity would persist beyond the endpoint. On any compact positive parameter interval **all** such boundary contacts are confined to a bounded set of positions. We do not identify $`a_c`$ with $`a_*`$. Additional contacts, including ones at smaller parameters, must be excluded to prove the conjecture.
+Otherwise strict negativity would persist beyond the endpoint. On any compact positive parameter interval **all** such boundary contacts are confined to a bounded set of positions. The [global critical proof](critical-saddle.md) identifies $`a_*`$ as the largest log-concave parameter. Equality $`a_c=a_*`$ remains open because an earlier loss and return have yet to be excluded.
 
 Combining this with the [uniform left estimate at zero](beta-left-zero.md), the spatial compact interval in the $`Y_a`$ scale can be chosen for the **entire** range $`0\le a\le A`$. In particular, any earlier failure below $`a_*`$ must occur on a single compact rectangle, even allowing parameters decreasing to zero. The proofs do not give numerical endpoints for the spatial interval.
 

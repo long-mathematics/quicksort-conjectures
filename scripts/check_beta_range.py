@@ -24,17 +24,19 @@ tail = [(2 * A(2).log()) ** l - sum(c) for l, c in enumerate(coeff)]
 
 @lru_cache(None)
 def even_coefficients(i, j):
-    """Only even powers of 2U-1 survive conditional expectation given R."""
+    """Average the child terms indexed by (i, j) and (j, i)."""
     poly = P([1, 1]) ** i * P([1, -1]) ** j
     return [(d, c) for d, c in enumerate(poly.coeffs()[::2]) if not c.is_zero()]
 
 
-def shifted_moments(w):
-    """Enclose E[(4 alpha mu X + 2)^n]/n! throughout the interval w."""
+def shifted_moments(w, *, even_moments=None):
+    """Enclose shifted moments from the even split moments at w=1/(a+b)."""
     # q[j] = E[T^j], T = R/w. The recurrence is regular at w = 0.
-    q = [A(1)]
-    for k in range(TERMS + ORDER):
-        q.append(q[-1] * (2 * k + 1) / (1 + (2 * k + 1) * w))
+    q = even_moments
+    if q is None:
+        q = [A(1)]
+        for k in range(TERMS + ORDER):
+            q.append(q[-1] * (2 * k + 1) / (1 + (2 * k + 1) * w))
 
     # raw[l,d] = E[G^l R^d]. Use Horner on the finite sum. The omitted
     # coefficients are nonnegative, so a symmetric error ball suffices.

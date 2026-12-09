@@ -2,7 +2,7 @@
 
 **Research note · 8 December 2026.** Write $`Y=\mu_a X_a`$, $`M_a(z)=\mathbb E e^{zY}`$ and $`K_a(t)=\log M_a(t)`$. Throughout, $`a`$ belongs to the [certified bracket](beta-transition.md) $`|a-a_0|\le10^{-13}`$, where $`a_0=12.0094953987258`$. Positions in the reported intervals refer to $`48Y`$.
 
-**Theorem.** The log density has strictly negative second derivative on $`[81,1449]`$ throughout the parameter bracket. At the critical value the interval overlaps the [central window](critical-window.md). The remaining right interval has probability below $`10^{-1004}`$, using the real transform bound in Chernoff's inequality at the last endpoint. [Certified panels](../results/critical-right-finite.txt)
+**Theorem.** The log density has strictly negative second derivative on $`[81,1449]`$ throughout the parameter bracket. At the critical value the interval overlaps the [central window](critical-window.md). The region above 1449 has probability below $`10^{-1004}`$, using the real transform bound in Chernoff's inequality at the last endpoint. The [subsequent saddle inversion](critical-saddle.md) proves strict negativity throughout that region. [Certified panels](../results/critical-right-finite.txt)
 
 For a real tilt $`t`$ and a position $`x`$ in entropy units consider
 ```math

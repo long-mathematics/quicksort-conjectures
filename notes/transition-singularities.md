@@ -72,7 +72,7 @@ The [transition verifier](../scripts/check_beta_transition.py) evaluates all thr
 ```math
  0.0007979<d<0.0007981,\qquad 0.037193<K_*<0.037195 .
 ```
-The complementary integral is also continuously differentiable and locally semiconvex by the same argument as above. Hence its value at either displacement lies above its tangent line up to an error bounded by a constant times $`h^2`$. This proves both lower bounds and the remaining assertion $`a_*\in S`$. Other simultaneous contacts might increase the lower limit. We have not assumed that $`A(a_*)=0`$.
+The complementary integral is also continuously differentiable and locally semiconvex by the same argument as above. Hence its value at either displacement lies above its tangent line up to an error bounded by a constant times $`h^2`$. This proves both lower bounds and the remaining assertion $`a_*\in S`$. The [global critical proof](critical-saddle.md) now gives $`A(a_*)=A'(a_*)=0`$ and the unique contact. Uniform tail signs and compactness keep curvature strictly negative outside the contact neighborhood for all sufficiently small parameter displacements. Hence the complementary integral vanishes there. In particular $`A(a_*+h)\sim K_* h^{3/2}`$ and $`A(a_*-h)=0`$ for small $`h>0`$.
 
 ## A general formula for the symmetric difference
 

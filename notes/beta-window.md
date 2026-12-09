@@ -10,7 +10,7 @@
 ```math
  6\cdot10^{-14}<\Pr(Z\notin W)<8\cdot10^{-14}.
 ```
-In fact the sign outside the interior of $`J`$ in $`W`$, and the probability enclosure, hold all the way to $`a_+=12.0094953987259`$. The [local proof](beta-transition.md) supplies the sign on $`J`$ up to $`a_*`$. The [two](beta-left-curvature.md) [tail theorems](beta-right-curvature.md) control both sufficiently distant tails. At the threshold the [extended window](critical-window.md) and explicit [left](beta-left-cutoff.md) and [right](beta-right-cutoff.md) cutoffs leave two bounded gaps.
+In fact the sign outside the interior of $`J`$ in $`W`$, and the probability enclosure, hold all the way to $`a_+=12.0094953987259`$. The [local proof](beta-transition.md) supplies the sign on $`J`$ up to $`a_*`$. The [two](beta-left-curvature.md) [tail theorems](beta-right-curvature.md) control both sufficiently distant tails. At the threshold the [extended window](critical-window.md) and explicit [left](beta-left-cutoff.md) and [right](beta-right-cutoff.md) cutoffs leave two bounded gaps, now covered by [left inversion](critical-left-inversion.md) and the [positive-tilt proof](critical-saddle.md).
 
 ## Parameter interpolation and inversion
 

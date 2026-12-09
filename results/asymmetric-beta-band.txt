@@ -1,0 +1,2 @@
+Closed boxes covering N >= 4096 and |a-b| <= sqrt(N)/2: 80027
+Shifted moments of orders 5, 6 and 7 positive; m5*m7 > 1.0001*m6^2.

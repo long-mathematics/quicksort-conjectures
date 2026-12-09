@@ -1,0 +1,10 @@
+Seed residual for central-parameter model: [4.63726378e-9 +/- 4.60e-18]
+Seed residual relative to Mhat(t): [4.66726425e-9 +/- 1.55e-18]
+lambda E[v exp(.085v)] upper [14.5227545 +/- 4.12e-8]
+lambda(100) [49.270195 +/- 4.31e-7] vertical and escape cost [7.3817878e-147 +/- 5.25e-156]
+Normalized omitted integral at physical frequencies 8 and above is below 17.
+saddle curvatures / lambda and absolute third derivative [0.038813414 +/- 1.36e-10] [0.053368204 +/- 3.42e-10] [0.0028153920 +/- 2.96e-11]
+Positive integral, phase cost, endpoint phase cost [91.819709 +/- 3.04e-7] [1.8625641 +/- 3.79e-8] [0.87667025 +/- 2.58e-9]
+Max integrated defect at 4e-8, remaining margin [55.344992 +/- 2.62e-7] [17.612153 +/- 1.05e-7]
+Signed inversion verified for normalized transform error at most 4e-8.
+Log curvature in the 48Y scale on [1449,2100000] is below -7.3e-9.

@@ -174,7 +174,7 @@ Use $`Z=48Y_a`$ and the [local contact](beta-transition.md) $`(a_*,x_*)`$. Write
  s_{\rm loc}(a)=c(a-a_*)+o(a-a_*),\qquad
  0.5303<c<0.5305 .
 ```
-This is a local statement. A different part of the line might require more smoothing.
+This branch also gives the least variance $`S(a)`$ at which the entire density becomes log-concave, for $`a>a_*`$ sufficiently close. Indeed the [global theorem](critical-saddle.md) gives $`S(a_*)=0`$ and exactly one curvature zero there. The continuity of $`S`$ and the uniform compactness of last-contact positions, proved above, force any sequence of last contacts as $`a\downarrow a_*`$ to tend to $`(0,x_*)`$ in variance and position. Local uniqueness from the implicit function theorem below then gives $`S(a)=s_{\rm loc}(a)`$.
 
 In fact $`D=D_x=0`$ at the original contact and $`D_{xx}<0`$. At that point the heat equation $`\partial_s g_s=g_s''/2`$ gives
 ```math

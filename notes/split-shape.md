@@ -6,8 +6,8 @@
 |---|---|
 | Does it have a positive, analytic density? | Yes for every nondegenerate limit in the model below, even with discrete splits. The density and all derivatives decay exponentially. |
 | Is it unimodal? | Binary examples have arbitrarily many strict local maxima, even with a positive smooth split density. [Allowing unary splits](geometric-peaks.md) gives infinitely many in one fixed law. |
-| Is it log-concave for symmetric Dirichlet splits? | [No above a local transition near 12.009495398726](beta-transition.md) in the binary case. The global threshold is open. At [parameter 2](beta2.md) the highest point is unique and log-concavity holds on a large interval. |
-| Is there a neighborhood of the uniform binary split parameter with global log-concavity? | [Yes for symmetric beta splits around 1](beta-right-curvature.md). Its size remains unknown. |
+| Is it log-concave for symmetric Dirichlet splits? | In the binary case the [largest globally log-concave parameter](critical-saddle.md) is near 12.009495398726. Whether every smaller parameter is log-concave remains open. The [median-of-three proof](../research/limiting-densities/median-of-three/beta2-global-proof.pdf) gives strict negative curvature everywhere at parameter 2. |
+| Is there a neighborhood of the uniform binary split parameter with global log-concavity? | Yes in open neighborhoods of both the uniform and median-of-three parameters, including [asymmetric perturbations](asymmetric-beta.md). Their sizes remain unknown. |
 | Is the far left tail log-concave? | [Yes for all Dirichlet splits with positive parameters](beta-left-curvature.md), uniformly on compact parameter sets. |
 | Is skewness always positive? | A two-point mixture of binary split shapes gives negative third moment. |
 | Is the left tail doubly exponential? | [Yes, with a rate determined by the mean and maximum possible split entropy](split-tails.md). All Dirichlet splits with positive parameters admit a common periodic correction for the left tail and density. Constancy is a separate question for each law. |

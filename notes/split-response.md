@@ -1,6 +1,6 @@
 # How much must the split response cancel at an earlier singularity?
 
-**Research note · 8 December 2026.** Proposed proof awaiting independent review. We separate the change in variance from the remaining response of the entire tree. The latter is a series with an explicit geometric error bound. We derive a necessary cancellation for any earlier failure that disappears by the known threshold. A failure still present at the threshold is a separate possibility.
+**Research note · 8 December 2026.** Proposed proof awaiting independent review. We separate the change in variance from the remaining response of the entire tree. The latter is a series with an explicit geometric error bound. We derive a necessary cancellation for any earlier failure that disappears by the known threshold. The [global sign at the threshold](critical-saddle.md) now rules out the first alternative in the original dichotomy.
 
 ## A dichotomy with a signed test
 
@@ -169,21 +169,14 @@ At the known contact the bounds above imply
 ```math
  0.096<\frac{-\mathcal R}{V'L_{yy}/2}<0.099 .
 ```
-In particular the opposing residual is less than one tenth of the variance term throughout a neighborhood on the contact set, by continuity. There is a unique nearby contact curve for $`a>a_*`$ sufficiently close. Its variance has right derivative in $`(0.5303,0.5305)`$ at $`a_*`$, in the scale $`c=48`$. Indeed $`L_s=L_{yy}/2<0`$ and the Jacobian of $`(L,L_y)`$ in $`(s,y)`$ is invertible at the contact. The ordinary implicit function argument is valid up to $`s=0`$ by extending $`L`$ to negative $`s`$ by its first Taylor polynomial in $`s`$ at zero. The extension is continuously differentiable by the uniform spatial and parameter derivative bounds. The conclusion concerns this local curve even if the last contact occurs elsewhere.
+In particular the opposing residual is less than one tenth of the variance term throughout a neighborhood on the contact set, by continuity. There is a unique nearby contact curve for $`a>a_*`$ sufficiently close. Its variance has right derivative in $`(0.5303,0.5305)`$ at $`a_*`$, in the scale $`c=48`$. Indeed $`L_s=L_{yy}/2<0`$ and the Jacobian of $`(L,L_y)`$ in $`(s,y)`$ is invertible at the contact. The ordinary implicit function argument is valid up to $`s=0`$ by extending $`L`$ to negative $`s`$ by its first Taylor polynomial in $`s`$ at zero. The extension is continuously differentiable by the uniform spatial and parameter derivative bounds. The [global uniqueness of the critical contact](critical-saddle.md) and compactness of last-contact positions identify this curve with the [least global smoothing variance](gaussian-criterion.md#what-the-gaussian-test-detects-at-the-local-threshold) in a right neighborhood.
 
-Here is the current reduction for the **whole** conjectured interval. Both conditions below are necessary and together they are sufficient.
-
-1. At $`a_*`$ there is no positive unsmoothed log curvature on
-```math
- (1449,\,2.1\cdot10^6)
-```
-in the scale $`48Y_a`$. The [left half-line](critical-left-inversion.md), [critical window](critical-window.md), [finite right interval](critical-right-finite.md) and [far-right inversion](early-right.md) cover its complement. Alternatively, a failure at $`a_*`$ forces a positive-variance Gaussian contact in $`(72,3\cdot10^7)`$ by the [Gaussian comparison on the left](critical-left-inversion.md) and the [tilted-mean bound on the right](right-mean.md).
-2. There is no open subinterval of $`(0,a_*)`$ with $`S>0`$ on which **every** last contact has
+The [global inversion at $`a_*`$](critical-saddle.md) proves $`S(a_*)=0`$. Thus global log-concavity on $`(0,a_*]`$ is now equivalent to the following single condition. There is no open subinterval of $`(0,a_*)`$ with $`S>0`$ on which **every** last contact has
 ```math
  \frac{-\mathcal R_m}{V'(a)\partial_y^m L/2}>1 .
 ```
 Here $`m`$ is the spatial order at the particular contact. The ratio is invariant under a constant change of scale.
 
-Indeed global log-concavity through $`a_*`$ gives both conditions. Conversely, under the first, any earlier failing parameter lies in a failure component with a log-concave right endpoint $`b\le a_*`$. The [return asymptotic](return-pointwise.md) gives the prohibited strict inequality throughout a left neighborhood of $`b`$, with the excess asymptotic to a positive constant times $`(b-a)^{2\beta-1}`$. The exponent $`\beta`$ describes the width of the widest interval of positive curvature. This also deals with nontransverse and multiple contacts.
+Indeed global log-concavity gives $`S=0`$ throughout. Conversely, any earlier failing parameter lies in a failure component with a log-concave right endpoint $`b\le a_*`$. The [return asymptotic](return-pointwise.md) gives the prohibited strict inequality throughout a left neighborhood of $`b`$, with the excess asymptotic to a positive constant times $`(b-a)^{2\beta-1}`$. The exponent $`\beta`$ describes the width of the widest interval of positive curvature. This also deals with nontransverse and multiple contacts.
 
-The [large-parameter example](large-residual.md) shows why a restriction on the contacts matters. At genuine local quadratic contacts of the same split equation the ratio can be arbitrarily large. The example is above $`a_*`$ and does not establish that these contacts are globally last. Neither condition in this reduction has been established in full.
+The [large-parameter example](large-residual.md) shows why a restriction on the contacts matters. At genuine local quadratic contacts of the same split equation the ratio can be arbitrarily large. The example is above $`a_*`$ and does not establish that these contacts are globally last. Excluding this behavior at globally last contacts below $`a_*`$ remains open.

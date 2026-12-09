@@ -89,4 +89,4 @@ For the symmetric beta laws in the entropy scaling, $`(1+x^2)\kappa(x)\to+\infty
 | Log-concavity with a zero of log curvature | Positive at every degree and tending to zero |
 | Failure of log-concavity | Negative at every sufficiently large degree |
 
-In particular, proving that the middle case occurs at the [local beta transition](beta-transition.md) would require a sign argument valid at arbitrarily high degree. The test does not yet supply one.
+The [global critical proof](critical-saddle.md) establishes the middle case at the symmetric beta threshold. At this parameter all the weighted eigenvalues are positive and converge to zero. The same three-way classification applies to every positive asymmetric beta pair by the [asymmetric right-tail estimate](asymmetric-beta.md) and [Dirichlet left-tail estimate](beta-left-curvature.md).

@@ -1,6 +1,6 @@
 # A local log-concavity threshold for symmetric beta splits
 
-**Research note · 8 December 2026.** Computer-assisted proof awaiting independent review. The threshold below is exact for a specified spatial interval. The conjecture that it is the global threshold is open.
+**Research note · 8 December 2026.** Computer-assisted proof awaiting independent review. The local crossing below and the [global tilted inversion](critical-saddle.md) identify the largest globally log-concave symmetric beta parameter.
 
 For $`U\sim\operatorname{Beta}(a,a)`$, put $`V=1-U`$, $`H=-U\log U-V\log V`$ and $`\mu=\mathbb E H=\psi(2a+1)-\psi(a+1)`$. Use the [centered split-tree limit](beta-shape.md) $`X_a`$ from [Broutin and Holmgren, Theorem 2.1](https://arxiv.org/pdf/1102.2541#page=6) and set
 ```math
@@ -29,9 +29,7 @@ in the $`Z_a`$ scale. The log curvature is positive precisely between them withi
 
 The curves use the midpoints of the Fourier enclosures. The horizontal axis shows the offset from $`x_0`$. The [plotting script](../scripts/plot_beta_transition.py) is separate from the sign tests.
 
-**What remains.** The set of globally log-concave parameters has a largest element in $`[1,a_*]`$. Indeed, [Paper 4](../papers/shape/main.tex) gives membership at 1. The [moment criterion](peak-criteria.md) expresses membership by an intersection of closed conditions on finitely many moments, continuous in $`a>0`$ by the recurrence. This proves the assertion by compactness on $`[1,a_*]`$.
-
-We conjecture that the entire set is $`(0,a_*]`$. Even equality of the largest log-concave parameter with $`a_*`$ remains open. The [global result at 2](../research/limiting-densities/median-of-three/beta2-global-proof.pdf) and [openness of everywhere negative curvature](beta-right-curvature.md) put the largest log-concave parameter strictly above 2.
+**Global status.** The [tilted inversion](critical-saddle.md) proves global log-concavity at $`a_*`$ and strict negativity everywhere immediately below it. Combined with failure at every larger parameter, this identifies the largest log-concave parameter. The conjecture that the entire set equals $`(0,a_*]`$ remains open. The [global result at 2](../research/limiting-densities/median-of-three/beta2-global-proof.pdf) and [stability on open intervals](beta-right-curvature.md) give additional subsets on which the conjecture holds.
 
 The [wide-window check](beta-window.md) extends the spatial interval for the parameters from 12 through $`a_*`$. The [Gaussian criterion](gaussian-criterion.md#what-the-gaussian-test-detects-at-the-local-threshold) describes how rapidly the local failure disappears under smoothing. The [tail argument](beta-right-curvature.md) now proves strict negativity on the whole line for parameters in some neighborhood of 1.
 

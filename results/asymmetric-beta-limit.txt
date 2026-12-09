@@ -1,0 +1,3 @@
+Dyadic limit at x=23/2, 0 <= noncentrality <= 47/100
+Parameter boxes: 98
+Uniform positive lower bound for log curvature: [1.88302e-7 +/- 9.58e-14]
