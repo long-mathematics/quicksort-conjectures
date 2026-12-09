@@ -18,7 +18,7 @@ Indeed $`B'(t)=(d-1/t)\lambda(t)-d+(a-1)/t^2\le0.057\lambda(t)`$. In integrating
 
 Let $`w(t)=(a-1+t)\log t+K(t)`$, $`q=w'`$ and $`b(t)=\lambda(t)-\log\lambda(t)+c`$. Recall that $`w''>0`$ on $`[12,\infty)`$. For $`t\ge45`$ write $`n=\lambda(t)>4`$ and let $`X`$ have gamma density $`\phi(x)=x^{a-1}e^{-x}/\Gamma(a)`$. The exact smaller-child density is
 ```math
- p_t(v)=n^a v^{a-1}e^{v\log v+K(v)+w(t-v)-w(t)}/\Gamma(a),\qquad 0<v<t/2.
+ p_t(v)=n^a v^{a-1}e^{v\log v+K(v)+w(t-v)-w(t)}/\Gamma(a),\qquad 0 < v < t/2.
 ```
 Suppose $`q(t)\le b(t)-0.001`$. Use $`w(t-v)-w(t)\ge-v q(t)`$ and $`K(v)\ge0`$. On putting $`x=nv`$, the integral of this density is at least
 ```math

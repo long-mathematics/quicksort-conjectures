@@ -32,7 +32,7 @@ with independent copies $`X_i`$ independent of the split. A random permutation o
 
 ## Exponential moments
 
-In an independent split tree let $`L_v`$ denote the mass of vertex $`v`$, starting at one and multiplying by each edge weight. Put $`X^{[n]}=\sum_{|v|<n}L_v C_v`$. The level sums are orthogonal martingale differences with variance $`q^j\operatorname{Var}(C)`$ at level $`j`$. Their sum converges in mean square to the fixed point, with variance $`\operatorname{Var}(C)/(1-q)>0`$.
+In an independent split tree let $`L_v`$ denote the mass of vertex $`v`$, starting at one and multiplying by each edge weight. Put $`X^{[n]}=\sum_{|v|<n}L_v C_v`$. The level sums are orthogonal martingale differences with variance $`q^j\mathrm{Var}(C)`$ at level $`j`$. Their sum converges in mean square to the fixed point, with variance $`\mathrm{Var}(C)/(1-q)>0`$.
 
 For $`M(r)=\mathbb E e^{rX}`$ one has
 ```math
@@ -57,7 +57,7 @@ This multiplier has expectation one and is bounded below uniformly on $`J`$ by b
 
 Take $`0<\delta<1/b`$ such that two weights exceed $`\delta`$ with positive probability, uniformly at least $`p>0`$ under these tilts. The tilted variances have a positive minimum on $`J`$ and third absolute moments are uniformly bounded. Choose $`h>0`$ small so $`|\phi_r(t)|<1`$ on $`0<t\le h/\delta`$ uniformly in the sense of a strict gap on each compact subinterval away from zero. By compactness there exist $`0<A<1`$ and then $`c>0`$ so small that
 ```math
- e^{ct}|\phi_r(t)|<A\quad(h\le t\le h/\delta),\qquad
+ e^{ct}|\phi_r(t)| < A\quad(h\le t\le h/\delta),\qquad
  e^{bch}(1-p+pA)<1.
 ```
 Suppose there is a first later contact with $`A`$, taking the maximum over $`r\in J`$. Since $`\sum_i V_i=1`$, the exponential factor splits exactly. At least one child argument is at least $`h`$, hence its weighted modulus is at most $`A`$. This includes a child of weight one at the contact itself. With probability at least $`p`$ there is a second such child. Every smaller argument costs at most $`e^{ch}`$. The product bound gives at most $`A e^{bch}(1-p+pA)<A`$, a contradiction.
@@ -71,7 +71,7 @@ The nonzero analytic density is positive except possibly at isolated zeros. For 
 Use the balanced split with probability $`1-p`$ and a randomly ordered $`(0.4,0.6)`$ with probability $`p`$. Write $`B`$ for the indicator of the second choice. Multiplying $`X`$ by $`\mu/(\log 2-H(0.4,0.6))`$ gives
 ```math
  Y\ \stackrel d=\ B-p+\sum_i V_iY_i,\qquad
- \operatorname{Var}Y=\frac{p(1-p)}{1-q}\le p/0.48,\qquad q\le0.52 .
+ \mathrm{Var}Y=\frac{p(1-p)}{1-q}\le p/0.48,\qquad q\le0.52 .
 ```
 Fix any integer $`k\ge1`$. We will force $`k+1`$ peaks, one near each of $`1,1/2,\ldots,2^{-k}`$. Take bins of half-width $`h=2^{-k}/10`$ at these centers and at successive midpoints. Fix $`n>k`$ so large that $`0.52^n/(0.48h^2)<0.025`$. The remainder after the first $`n`$ levels has variance at most $`0.52^n p/0.48`$, so a remainder of absolute value at least $`h/2`$ costs less than $`0.1p`$ in probability.
 
@@ -91,9 +91,9 @@ These strict bin comparisons persist for smooth, everywhere positive binary spli
 Instead let $`B`$ mark a rare **balanced** split, with the other shape used ordinarily. With the same positive scaling the toll becomes $`T=p-B`$. Expanding the cube and conditioning on the split gives
 ```math
  (1-\mathbb E\textstyle\sum_i V_i^3)\mathbb E Y^3
- =p(1-p)\big[-(1-2p)+0.06\operatorname{Var}Y\big].
+ =p(1-p)\big[-(1-2p)+0.06\mathrm{Var}Y\big].
 ```
-Indeed $`\mathbb E[T\sum_i V_i^2]=0.02p(1-p)`$. Since $`\operatorname{Var}Y\le p/0.48`$, the third moment is negative, for instance at $`p=1/4`$. Thus the direction of skewness in the [ordinary Quicksort reflection result](asymmetry.md) is not universal.
+Indeed $`\mathbb E[T\sum_i V_i^2]=0.02p(1-p)`$. Since $`\mathrm{Var}Y\le p/0.48`$, the third moment is negative, for instance at $`p=1/4`$. Thus the direction of skewness in the [ordinary Quicksort reflection result](asymmetry.md) is not universal.
 
 ## Derivative sign changes
 

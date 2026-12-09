@@ -9,7 +9,7 @@ Let $`X,Y`$ be independent copies with a strictly positive $`C^2`$ density $`f`$
 For $`n\ge1`$ define
 ```math
  S=(X+Y)/2,\qquad D=X-Y,\qquad
- K_n(z)=\left[\frac{\operatorname{Im}\prod_{k=1}^n(1+icz/k)}{z}\right]^4 .
+ K_n(z)=\left[\frac{\mathrm{Im}\prod_{k=1}^n(1+icz/k)}{z}\right]^4 .
 ```
 The quotient is a real polynomial, with its value at zero defined by continuity. Form two matrices indexed by $`0\le i,j\le n`$,
 ```math
@@ -51,7 +51,7 @@ Indeed, writing $`A_n(z)=\prod_{k=1}^n(1+icz/k)`$, we have
  \log |A_n(z)|^2
  \le\int_0^\infty\log(1+c^2z^2/t^2)\,dt=\pi c|z|.
 ```
-The inequality uses the decreasing integrand, and the integral follows by parts. The sum of the arguments has absolute value at most $`cH_n|z|`$. Thus $`|\operatorname{Im} A_n(z)|\le |A_n(z)|\min(1,cH_n|z|)`$. Substitute $`z=w/(cH_n)`$ in (1). The integrand becomes $`(\operatorname{Im} A_n(z))^4 g(z)/w^2`$, dominated by $`C\min(1,w^4)/w^2`$. For fixed $`w`$, expanding the logarithms gives $`A_n(w/(cH_n))\to e^{iw}`$ since $`\sum k^{-2}<\infty`$. This proves (1).
+The inequality uses the decreasing integrand, and the integral follows by parts. The sum of the arguments has absolute value at most $`cH_n|z|`$. Thus $`|\mathrm{Im} A_n(z)|\le |A_n(z)|\min(1,cH_n|z|)`$. Substitute $`z=w/(cH_n)`$ in (1). The integrand becomes $`(\mathrm{Im} A_n(z))^4 g(z)/w^2`$, dominated by $`C\min(1,w^4)/w^2`$. For fixed $`w`$, expanding the logarithms gives $`A_n(w/(cH_n))\to e^{iw}`$ since $`\sum k^{-2}<\infty`$. This proves (1).
 
 **Limit of the forms.** For a fixed $`P`$ use (1) on the integrals in $`S`$ of $`P(S)^2`$ times the two functions
 ```math

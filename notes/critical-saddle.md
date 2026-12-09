@@ -33,8 +33,7 @@ The 22 decimal rationals are given in the [model file](../scripts/critical_saddl
 ```math
  \frac{|M(t+iy)-\widehat M(t+iy)|}{\widehat M(t)}
  <\begin{cases}
- 4.7\cdot10^{-9} & 78\le t\le86,\\
- 2.38\cdot10^{-8} & 86\le t\le235 ,
+ 4.7\cdot10^{-9} & 78\le t\le86,\\  2.38\cdot10^{-8} & 86\le t\le235 ,
  \end{cases}\qquad |y|\le8.
 ```
 The first is proved below. For the second, the [split residual proof](critical-saddle-residual.md) inserts the approximation for the larger child in the exact split equation. It bounds the integrated defect on 76 overlapping disk neighborhoods by complex quadrature, and controls propagation under the true smaller-child law. Each application decreases the proposed bound on the error by more than the local defect. Separate estimates cover the [omitted contour pieces](critical-contour-remainders.md). We allow $`\epsilon=4\cdot10^{-8}`$ for inversion.

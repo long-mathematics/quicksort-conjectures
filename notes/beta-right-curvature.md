@@ -2,7 +2,7 @@
 
 **Research note · 8 December 2026.** Proposed proof awaiting independent review. The openness theorem applies at ordinary Quicksort and at median-of-three Quicksort. The widths of these parameter neighborhoods remain unknown.
 
-Let $`U\sim\operatorname{Beta}(a,a)`$, $`H=-U\log U-(1-U)\log(1-U)`$, $`\mu=\mathbb EH`$ and let $`X_a`$ be the [centered path-length limit](https://arxiv.org/pdf/1102.2541#page=6). Use $`Y_a=\mu X_a`$ with density $`g_a`$. Then
+Let $`U\sim\mathrm{Beta}(a,a)`$, $`H=-U\log U-(1-U)\log(1-U)`$, $`\mu=\mathbb EH`$ and let $`X_a`$ be the [centered path-length limit](https://arxiv.org/pdf/1102.2541#page=6). Use $`Y_a=\mu X_a`$ with density $`g_a`$. Then
 ```math
  Y_a\stackrel d=U Y_{a,1}+(1-U)Y_{a,2}+\mu-H
 ```

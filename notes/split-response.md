@@ -4,7 +4,7 @@
 
 ## A dichotomy with a signed test
 
-Fix a **constant** $`c>0`$, put $`Z_a=cY_a=c\mu_a X_a`$ and let $`f_a`$ be its density. Use $`V(a)=\operatorname{Var}(Z_a)`$. By the [variance formula](mass-response.md#the-variance-is-strictly-completely-monotone), $`V'(a)<0`$. Write
+Fix a **constant** $`c>0`$, put $`Z_a=cY_a=c\mu_a X_a`$ and let $`f_a`$ be its density. Use $`V(a)=\mathrm{Var}(Z_a)`$. By the [variance formula](mass-response.md#the-variance-is-strictly-completely-monotone), $`V'(a)<0`$. Write
 ```math
  h=h_{a,s}=f_a*\varphi_s,\qquad L=L(a,s,y)=\partial_y^2\log h(y),
 ```
@@ -34,7 +34,7 @@ In either alternative the leftmost contact must also satisfy the [split posterio
 
 ## An expansion over every generation
 
-Write $`U\sim\operatorname{Beta}(a,a)`$, $`W=1-U`$, $`H=-U\log U-W\log W`$ and
+Write $`U\sim\mathrm{Beta}(a,a)`$, $`W=1-U`$, $`H=-U\log U-W\log W`$ and
 ```math
  D=c(\mu_a-H)+U Z_1+W Z_2,\qquad
  \eta=\log(UW)-\mathbb E\log(UW).
@@ -43,9 +43,7 @@ The children are independent copies of $`Z_a`$ independent of the split. The dis
 ```math
  \begin{aligned}
  (\mathcal T z)(t)&=\mathbb E e^{itc(\mu_a-H)}
-       \left[z(tU)\phi(tW)+\phi(tU)z(tW)\right],\\
- B(t)&=\mathbb E[(\eta+itc\mu_a')e^{itD}],\\
- R(t)&=B(t)+V'(a)t^2\mathbb E[UW e^{itD}].
+       \left[z(tU)\phi(tW)+\phi(tU)z(tW)\right],\\  B(t)&=\mathbb E[(\eta+itc\mu_a')e^{itD}],\\  R(t)&=B(t)+V'(a)t^2\mathbb E[UW e^{itD}].
  \end{aligned}
 ```
 Only the beta weight and the centering at the root are differentiated in $`B`$. The last term of $`R`$ removes the change of variance contributed at that split. Equivalently this is the source obtained by changing the Gaussian variance added at each split. A total Gaussian variance $`s`$ requires variance $`2UWs`$ at the parent in addition to the two scaled child noises. Holding total variance fixed gives $`ds/da=-V'(a)`$, producing precisely the correction in $`R`$ after factoring out the common Gaussian transform. Set $`r=(\log h)'(y)`$ and define the real functional on conjugate-symmetric transforms
@@ -80,7 +78,7 @@ The rate $`q_3`$ is strictly smaller than the second-moment rate $`(a+1)/(2a+1)`
 ```
 At the contact the first variation of log curvature in a smoothed density direction $`g`$ is $`(g''-2rg'+r^2 g)/h`$ because $`h''=r^2h`$. Thus $`\Pi\dot\phi=\partial_a L`$, and $`\Pi P=V'L_{yy}/2`$ by the heat identity.
 
-The constant and linear coefficients of $`B`$ vanish by normalization and centering. The coefficient of $`t^2`$ is $`-(1-q_2)V'/2`$, where $`q_2=\mathbb E(U^2+W^2)`$. Indeed vary just the root, whose output variance is $`c^2\operatorname{Var}(H)+q_2 V`$ with child variance fixed, and differentiate the variance identity at the diagonal. Thus $`R`$ vanishes through order two. Taylor's inequality on the real line applied separately to its three summands gives $`|R(t)|\le C_3|t|^3`$. The same vanishing for $`\dot\phi-P`$ follows from the [small-frequency argument](mass-response.md#a-mass-biased-path) and local joint holomorphy there. In the norm $`\sup_{t\ne0}|z(t)|/|t|^3`$ the operator norm of $`\mathcal T`$ is at most $`q_3`$. Iteration now gives (3) for $`s>0`$. Integrating $`t^3(t^2+r^2)e^{-st^2/2}`$ gives (4).
+The constant and linear coefficients of $`B`$ vanish by normalization and centering. The coefficient of $`t^2`$ is $`-(1-q_2)V'/2`$, where $`q_2=\mathbb E(U^2+W^2)`$. Indeed vary just the root, whose output variance is $`c^2\mathrm{Var}(H)+q_2 V`$ with child variance fixed, and differentiate the variance identity at the diagonal. Thus $`R`$ vanishes through order two. Taylor's inequality on the real line applied separately to its three summands gives $`|R(t)|\le C_3|t|^3`$. The same vanishing for $`\dot\phi-P`$ follows from the [small-frequency argument](mass-response.md#a-mass-biased-path) and local joint holomorphy there. In the norm $`\sup_{t\ne0}|z(t)|/|t|^3`$ the operator norm of $`\mathcal T`$ is at most $`q_3`$. Iteration now gives (3) for $`s>0`$. Integrating $`t^3(t^2+r^2)e^{-st^2/2}`$ gives (4).
 
 For $`s=0`$ use $`|R(t)|\le C |t|^3 e^{-d|t|}`$ with some $`d>0`$. This follows at large frequencies by conditioning on the split and using the [exponential Fourier bound](split-shape.md#analyticity-and-strict-positivity) on both children. Select a path with independent retained fractions of law $`2u^3\,dP_a(u)/q_3`$, where $`P_a`$ denotes the beta probability measure. Write $`p_n`$ for the product of its first $`n`$ fractions, $`p_0=1`$, and $`w_i=p_{i-1}-p_i`$. Iteration expresses $`\mathcal T^n R`$ as $`q_3^n`$ times the expectation of $`p_n^{-3}R(tp_n)`$ multiplied by a phase of modulus one and the sibling factors $`\prod_{i=1}^n\phi(tw_i)`$. Bound only the largest mass $`M_n=\max(p_n,w_1,\ldots,w_n)`$ with exponential decay and use modulus at most one for the other sibling factors. This gives
 ```math
@@ -171,7 +169,7 @@ At the known contact the bounds above imply
 ```
 In particular the opposing residual is less than one tenth of the variance term throughout a neighborhood on the contact set, by continuity. There is a unique nearby contact curve for $`a>a_*`$ sufficiently close. Its variance has right derivative in $`(0.5303,0.5305)`$ at $`a_*`$, in the scale $`c=48`$. Indeed $`L_s=L_{yy}/2<0`$ and the Jacobian of $`(L,L_y)`$ in $`(s,y)`$ is invertible at the contact. The ordinary implicit function argument is valid up to $`s=0`$ by extending $`L`$ to negative $`s`$ by its first Taylor polynomial in $`s`$ at zero. The extension is continuously differentiable by the uniform spatial and parameter derivative bounds. The [global uniqueness of the critical contact](critical-saddle.md) and compactness of last-contact positions identify this curve with the [least global smoothing variance](gaussian-criterion.md#what-the-gaussian-test-detects-at-the-local-threshold) in a right neighborhood.
 
-The [global inversion at $`a_*`$](critical-saddle.md) proves $`S(a_*)=0`$. Thus global log-concavity on $`(0,a_*]`$ is now equivalent to the following single condition. There is no open subinterval of $`(0,a_*)`$ with $`S>0`$ on which **every** last contact has
+The [global inversion at the critical parameter](critical-saddle.md) proves $`S(a_*)=0`$. Thus global log-concavity on $`(0,a_*]`$ is now equivalent to the following single condition. There is no open subinterval of $`(0,a_*)`$ with $`S>0`$ on which **every** last contact has
 ```math
  \frac{-\mathcal R_m}{V'(a)\partial_y^m L/2}>1 .
 ```

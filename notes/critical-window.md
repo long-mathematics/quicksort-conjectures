@@ -69,8 +69,7 @@ Use the [Gaussian comparison proof](gaussian-window.md#gaussian-comparison) with
 ```math
  \begin{array}{c|cc|cc}
  &I_1&I_2&I_3&I_4\\ \hline
- &[-6.625,-6.5]&[-6.375,-6.25]&[61,62]&[64,65]\\
- f>&9\cdot10^{-24}&7\cdot10^{-20}&5\cdot10^{-24}&5\cdot10^{-24}.
+ &[-6.625,-6.5]&[-6.375,-6.25]&[61,62]&[64,65]\\  f>&9\cdot10^{-24}&7\cdot10^{-20}&5\cdot10^{-24}&5\cdot10^{-24}.
  \end{array}
 ```
 Use the monotone score and the checked values at the left endpoints of the first two intervals, at 65, and the score signs at $`-6.25,62`$. For the third interval, positivity and monotonicity of $`f`$ in the required direction follow also from $`r(0)<0`$ in the [original comparison](gaussian-window.md#input-bounds). The score drops by more than 1 on each step of $`(-6.5,-6.4375,-6.375)`$ and by more than $`0.003`$ on each step of $`(62,63,64)`$.

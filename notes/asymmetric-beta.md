@@ -57,7 +57,7 @@ The split-law perturbation entering the diagonal second derivative has an explic
 ```math
  \frac{\cosh(\delta L(u))}{\mathbb E_{p,0}\cosh(\delta L(U))}.
 ```
-This follows by averaging the two oriented beta densities. Thus the second imbalance derivative of the expectation of any bounded symmetric split function $`F`$ at $`\delta=0`$ is $`\operatorname{Cov}_{p,0}(F,L^2)`$. At $`\delta=\pm1/2`$ its first derivative is $`\pm\operatorname{Cov}_{p,\delta}(F,(2U-1)L)`$. The latter follows from $`\tanh(L/2)=2U-1`$. These identities specify the perturbations of the split law and of $`\mu`$ in the density recursion. The signs of $`p_c''(0)`$ and of the slopes of the two translated graphs remain undetermined here.
+This follows by averaging the two oriented beta densities. Thus the second imbalance derivative of the expectation of any bounded symmetric split function $`F`$ at $`\delta=0`$ is $`\mathrm{Cov}_{p,0}(F,L^2)`$. At $`\delta=\pm1/2`$ its first derivative is $`\pm\mathrm{Cov}_{p,\delta}(F,(2U-1)L)`$. The latter follows from $`\tanh(L/2)=2U-1`$. These identities specify the perturbations of the split law and of $`\mu`$ in the density recursion. The signs of $`p_c''(0)`$ and of the slopes of the two translated graphs remain undetermined here.
 
 The [global tilted-inversion certificate](critical-saddle.md) gives strictly negative log curvature away from the single contact at $`a_*`$. Thus each of these three graphs gives a **global** classification for parameters in a neighborhood of its base point. The two uniform tail estimates and compactness keep the curvature strictly negative outside the contact window at all nearby parameters. For $`p<p_c(\delta)`$ it is strictly negative everywhere, and for equality it has a unique zero. For $`p>p_c(\delta)`$ there is exactly one interval of positive curvature, with two simple zeros as endpoints. This follows from $`D_{xx}<0`$ on the contact window and negative endpoint values. At fixed $`\delta`$ the two endpoints relative to the critical contact $`x_c`$ have leading displacements
 ```math
@@ -65,7 +65,7 @@ The [global tilted-inversion certificate](critical-saddle.md) gives strictly neg
 ```
 where the derivatives are evaluated at that contact. Taylor expansion at the smooth maximizer gives this formula using $`D_x=0`$ and $`D_{xx}<0`$.
 
-**Every law in these neighborhoods has exactly one peak**, including those with positive curvature. At the base parameter the density is strictly unimodal. Its mode $`m_0`$ lies strictly to the left of the entire contact window. Indeed, for any smooth unimodal density with exponential tails, $`-(x-m_0)f'(x)\,dx`$ is a probability measure. Integration by parts gives its first two moments about the mode as $`2\mathbb E(Z-m_0)`$ and $`3\mathbb E(Z-m_0)^2`$. Nonnegative variance gives $`|m_0-\mathbb E Z|\le\sqrt{3\operatorname{Var}Z}`$. The boundary terms vanish here by monotonicity in each tail and finiteness of all exponential moments. In the $`Z=48Y`$ scale the [transition moment bounds](beta-transition.md#2-interpolation-in-the-split-parameter) give $`\operatorname{Var}Z<4/(1-12/23)=92/11`$ and $`\mathbb E Z=0`$. Hence $`m_0<5.01`$, whereas the contact window begins above $`5.61`$. The score is strictly negative throughout that compact window and remains so for nearby parameters. To its right the score strictly decreases. To its left it also strictly decreases, and integrability forces it to be positive somewhere to the left. It thus has exactly one zero, giving the claimed peak count.
+**Every law in these neighborhoods has exactly one peak**, including those with positive curvature. At the base parameter the density is strictly unimodal. Its mode $`m_0`$ lies strictly to the left of the entire contact window. Indeed, for any smooth unimodal density with exponential tails, $`-(x-m_0)f'(x)\,dx`$ is a probability measure. Integration by parts gives its first two moments about the mode as $`2\mathbb E(Z-m_0)`$ and $`3\mathbb E(Z-m_0)^2`$. Nonnegative variance gives $`|m_0-\mathbb E Z|\le\sqrt{3\mathrm{Var}Z}`$. The boundary terms vanish here by monotonicity in each tail and finiteness of all exponential moments. In the $`Z=48Y`$ scale the [transition moment bounds](beta-transition.md#2-interpolation-in-the-split-parameter) give $`\mathrm{Var}Z<4/(1-12/23)=92/11`$ and $`\mathbb E Z=0`$. Hence $`m_0<5.01`$, whereas the contact window begins above $`5.61`$. The score is strictly negative throughout that compact window and remains so for nearby parameters. To its right the score strictly decreases. To its left it also strictly decreases, and integrability forces it to be positive somewhere to the left. It thus has exactly one zero, giving the claimed peak count.
 
 The [concentration theorem](asymmetric-beta-concentration.md) gives a separate two-dimensional region of failure and a spatial witness there.
 
@@ -75,7 +75,7 @@ We give the changes required in the [symmetric right-tail proof](beta-right-curv
 ```math
  \pi_j=c e^{\mu t}\Gamma(j)(t\lambda)^{-j},\qquad \sum_{(j,k)}\pi_j=1,\qquad \bar j=\sum_{(j,k)}j\pi_j .
 ```
-The unique solution has $`t\lambda`$ exponentially large in $`t`$, uniformly bounded above and below by exponentials with strictly positive rates for large $`t`$. The equation for the derivative is $`(\log(t\lambda))'=\mu/\bar j`$. Also $`\bar j=m+O(1/t)`$, since the ratio of the two weights for unequal shapes is bounded by $`C e^{-c_1|a-b|t}`$ for the larger shape over the smaller, and $`s e^{-c_1st}=O(1/t)`$. Differentiation gives $`\bar j'=-(\mu/\bar j)\operatorname{Var}_\pi(j)`$. Consequently
+The unique solution has $`t\lambda`$ exponentially large in $`t`$, uniformly bounded above and below by exponentials with strictly positive rates for large $`t`$. The equation for the derivative is $`(\log(t\lambda))'=\mu/\bar j`$. Also $`\bar j=m+O(1/t)`$, since the ratio of the two weights for unequal shapes is bounded by $`C e^{-c_1|a-b|t}`$ for the larger shape over the smaller, and $`s e^{-c_1st}=O(1/t)`$. Differentiation gives $`\bar j'=-(\mu/\bar j)\mathrm{Var}_\pi(j)`$. Consequently
 ```math
  \lambda'/\lambda=\mu/m+O(1/t),\qquad |\lambda''|=O(\lambda).
 ```
@@ -84,7 +84,7 @@ Both labeled weights in the scale equation are needed for uniformity across the 
 Set $`w(t)=t\log t+K(t)`$ and $`v=t\min(U,1-U)`$. The exact joint posterior density for the smaller child's shape label $`j`$ and its argument under the exponential tilt is
 ```math
  \frac{\pi_j\lambda^j}{\Gamma(j)}v^{j-1}(1-v/t)^{k-1}
- \exp\{w(v)+w(t-v)-w(t)\}\,dv,\qquad 0<v<t/2 .
+ \exp\{w(v)+w(t-v)-w(t)\}\,dv,\qquad 0 < v < t/2 .
 ```
 It follows by putting $`v=tu`$ separately at the two ends of the real split integral. In particular $`w''=1/t+K''>0`$.
 

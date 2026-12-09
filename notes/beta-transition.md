@@ -2,7 +2,7 @@
 
 **Research note · 8 December 2026.** Computer-assisted proof awaiting independent review. The local crossing below and the [global tilted inversion](critical-saddle.md) identify the largest globally log-concave symmetric beta parameter.
 
-For $`U\sim\operatorname{Beta}(a,a)`$, put $`V=1-U`$, $`H=-U\log U-V\log V`$ and $`\mu=\mathbb E H=\psi(2a+1)-\psi(a+1)`$. Use the [centered split-tree limit](beta-shape.md) $`X_a`$ from [Broutin and Holmgren, Theorem 2.1](https://arxiv.org/pdf/1102.2541#page=6) and set
+For $`U\sim\mathrm{Beta}(a,a)`$, put $`V=1-U`$, $`H=-U\log U-V\log V`$ and $`\mu=\mathbb E H=\psi(2a+1)-\psi(a+1)`$. Use the [centered split-tree limit](beta-shape.md) $`X_a`$ from [Broutin and Holmgren, Theorem 2.1](https://arxiv.org/pdf/1102.2541#page=6) and set
 ```math
  Z_a=48\mu X_a,\qquad Z_a\stackrel d=U Z_{a,1}+V Z_{a,2}+48(\mu-H).
 ```
@@ -40,15 +40,13 @@ The [total rank decrease](transition-singularities.md) has a singularity of at l
 The [verifier](../scripts/check_beta_transition.py) establishes these inequalities. For a parameter derivative the bound is for almost every $`a`$ at each fixed $`x`$, with local Lipschitz continuity as proved below.
 ```math
  \begin{array}{lll}
- -4\cdot10^{-6}<D_{xx}<-10^{-6},\quad 3\cdot10^{-7}<D_a<10^{-6} & (12\le a\le12.02,\ x\in J),\\
- D_a(a,x_0)>10^{-7} & (12\le a\le12.75).
+ -4\cdot10^{-6} < D_{xx}<-10^{-6},\quad 3\cdot10^{-7} < D_a<10^{-6} & (12\le a\le12.02,\ x\in J),\\  D_a(a,x_0)>10^{-7} & (12\le a\le12.75).
  \end{array}
 ```
 Write $`a_-,a_+`$ for the two displayed decimal bounds. The additional tests are
 ```math
  \begin{aligned}
- D(a_-,x_0)+D_x(a_-,x_0)^2/(2\cdot10^{-6})&<0,\quad D(a_+,x_0)>0,\\
- |D_x(a,x_0)|&<2\cdot10^{-17}\qquad(a_-\le a\le a_+).
+ D(a_-,x_0)+D_x(a_-,x_0)^2/(2\cdot10^{-6})&<0,\quad D(a_+,x_0)>0,\\  |D_x(a,x_0)|&<2\cdot10^{-17}\qquad(a_-\le a\le a_+).
  \end{aligned}
 ```
 The first expression bounds the maximum on $`J`$ by completing the square in the upper Taylor parabola. Integrating the parameter inequality shows that $`\max_J D`$ is strictly increasing on $`[12,12.02]`$. This maximum is continuous by joint continuity. The endpoint tests give the unique zero. Strict spatial concavity and the slope bound force the maximizer there to be interior and within $`2\cdot10^{-11}`$ of $`x_0`$. At contact $`D=D_x=0`$, hence $`D_{xx}=g^2(\log f)^{(4)}`$. Above the crossing the positive maximum suffices up to $`12.02`$, and the single test at $`x_0`$ suffices from $`a_+`$ to $`12.75`$. The [continuum moment certificate](beta-continuum.md) handles every larger parameter.
@@ -56,7 +54,7 @@ The first expression bounds the maximum on $`J`$ by completing the square in the
 For the square-root bounds integrate the spatial inequalities twice from contact at $`a_*`$, then integrate the parameter inequalities at fixed $`x`$. With $`r=x-x_*`$ this gives
 ```math
  3\cdot10^{-7}\delta-2\cdot10^{-6}r^2
- <D(a_*+\delta,x)<10^{-6}\delta-\tfrac12\cdot10^{-6}r^2.
+ < D(a_*+\delta,x)<10^{-6}\delta-\tfrac12\cdot10^{-6}r^2.
 ```
 The upper bound is negative at the ends of $`J`$ and the lower bound is positive at the contact point. Strict concavity gives the two zeros and the distance estimates.
 
@@ -108,7 +106,7 @@ Fix one real parameter node. Set $`h=1/10`$, $`d=48h`$, $`B_a=B(a,a)`$ and
 ```
 This is the fixed-point identity after the substitution $`v=zU`$. The linear term in the phase centers the oscillation. Write $`m_j=\mathbb E Z_a^j`$. The [beta moment recurrence](beta-matrix.md) computes the moments through order 160 with the change of scale $`(12/a)^j`$. For real arguments we repeatedly use
 ```math
- \left|\phi_a(t)-\sum_{j<p}\frac{(it)^j m_j}{j!}\right|
+ \left|\phi_a(t)-\sum_{j < p}\frac{(it)^j m_j}{j!}\right|
  \le |t|^p m_p/p!\qquad(p\ \text{even}).
 ```
 
@@ -168,13 +166,13 @@ Section 2 and the interpolation norm imply, for all parameters on the interval,
 ```math
  |\phi_a(t)|\le B e^{-bt},\qquad
  |\partial_a\phi_a(t)|\le H_1 e^{-bt}\quad(0\le t\le L),\qquad
- |\phi_a(t)|<q\quad(t\ge4.3).
+ |\phi_a(t)| < q\quad(t\ge4.3).
 ```
 For the derivative use Markov's polynomial inequality on the interpolant with factor $`(8/3)103^2`$, valid for complex polynomials by taking a rotated real part. The analytic interpolation errors are included. For the last bound, a first contact beyond $`L`$ is impossible since the larger child frequency lies between $`t/2`$ and $`t`$ almost surely, and the smaller factor has modulus at most one.
 
 Let $`m=\min(U,V)`$, $`M=1-m`$. Throughout the parameter interval
 ```math
- \Pr(m<0.15)\le\frac{2(0.15)^{12}}{12 B(13,13)}<p,\qquad
+ \Pr(m<0.15)\le\frac{2(0.15)^{12}}{12 B(13,13)} < p,\qquad
  \mathbb E m^{-3}\le 2\mathbb E U^{-3}<22 .
 ```
 The first uses monotonicity of the unnormalized integrand and the beta integral. For the second use $`\prod_{j=1}^3(2a-j)/(a-j)`$, decreasing in $`a`$. Put

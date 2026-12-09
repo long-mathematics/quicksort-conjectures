@@ -5,7 +5,7 @@
 Use $`X=-Y_a`$ as in the [entropy rank test](entropy-ranks.md), with density $`f_a`$, distribution function $`F_a`$, quantile $`Q_a`$, score $`r_a=(\log f_a)'`$ and log curvature $`L_a=r_a'`$. Fix $`b>0`$ where $`f_b`$ is log-concave and where one side of $`b`$ consists locally of failures. This includes $`b=b_{\rm first}`$ if the first failure parameter is positive. Approach $`b`$ on the chosen failing side, writing $`\delta=|a-b|`$. Let $`w(a)`$ be the greatest length of an interval component of $`\{x:L_a(x)>0\}`$. Define
 ```math
  A(a)=\int_{\mathbb R}[L_a(x)]_+\,dx,\qquad
- N_{\min}(a)=\min\{N\ge2:\min_{1\le k<N}g_{N,k}(a)\le0\}.
+ N_{\min}(a)=\min\{N\ge2:\min_{1\le k < N}g_{N,k}(a)\le0\}.
 ```
 The same conclusions hold with $`<0`$ in place of $`\le0`$.
 
@@ -38,7 +38,7 @@ On either side separately there is a positive integer $`q`$ such that, on writin
 ```math
  z^m+\sum_{j=2}^m c_j(s) z^{m-j},\qquad c_j(0)=0 ,
 ```
-where $`s`$ is the nonnegative displacement on the chosen side, with coefficients defined on a neighborhood of zero. If all the coefficients vanish identically the centered roots are zero. Otherwise set $`p/q_0=\min_j \operatorname{ord}_0(c_j)/j`$ in lowest terms, omitting zero germs. Substitute $`s=t^{q_0}`$ and $`z=t^p y`$, then divide by $`t^{p m}`$. The new coefficients extend in $`\mathcal C`$ by coordinate division. At least one is nonzero at zero. The new centered polynomial there has at least two distinct roots, since a single distinct root would have to be zero. Factor and apply the induction hypothesis to smaller degrees, taking common multiples of the needed powers. Undo the scaling and translation. This proves the assertion.
+where $`s`$ is the nonnegative displacement on the chosen side, with coefficients defined on a neighborhood of zero. If all the coefficients vanish identically the centered roots are zero. Otherwise set $`p/q_0=\min_j \mathrm{ord}_0(c_j)/j`$ in lowest terms, omitting zero germs. Substitute $`s=t^{q_0}`$ and $`z=t^p y`$, then divide by $`t^{p m}`$. The new coefficients extend in $`\mathcal C`$ by coordinate division. At least one is nonzero at zero. The new centered polynomial there has at least two distinct roots, since a single distinct root would have to be zero. Factor and apply the induction hypothesis to smaller degrees, taking common multiples of the needed powers. Undo the scaling and translation. This proves the assertion.
 
 Two branches either agree as germs or separate with a nonzero leading power. The same test on imaginary parts selects the real branches. In particular real roots have fixed order and multiplicities for sufficiently small $`t>0`$. These are statements about local smooth functions of a fractional power. Their formal series need not converge.
 
@@ -52,7 +52,7 @@ Consider one such component $`(l_i,r_i)`$ in a disk of multiplicity $`m`$. Write
 ```
 Write $`w_i=r_i-l_i\sim c_i t^{d_i}`$ with $`c_i>0`$, $`d_i\ge1`$ integral. Set
 ```math
- e_{ij}=\min(d_i,\operatorname{ord}_0(l_i-z_j)),\qquad H_i=\sum_j e_{ij},
+ e_{ij}=\min(d_i,\mathrm{ord}_0(l_i-z_j)),\qquad H_i=\sum_j e_{ij},
 ```
 using infinite order for an identically zero difference. Then
 ```math
@@ -93,11 +93,10 @@ The limiting-law gaps in either experiment test the same local average. Let $`j=
 ```math
  T_{n,j}(h)=
  \begin{cases}
- N(N+1)(\pi_{n,j+1}(h)-\pi_{n,j}(h))/h,&h>0,\\
- (N+1)g_{N,k},&h=0 .
+ N(N+1)(\pi_{n,j+1}(h)-\pi_{n,j}(h))/h,&h>0,\\  (N+1)g_{N,k},&h=0 .
  \end{cases}
 ```
-For $`j/n\to u\in(0,1)`$ let $`B_n`$ have law $`\operatorname{Beta}(j+2,n-j+1)`$ and put $`x=Q_a(B_n)`$. On a fixed small spatial neighborhood of $`Q_b(u)`$ the quantity averaged to obtain $`T_{n,j}`$ is
+For $`j/n\to u\in(0,1)`$ let $`B_n`$ have law $`\mathrm{Beta}(j+2,n-j+1)`$ and put $`x=Q_a(B_n)`$. On a fixed small spatial neighborhood of $`Q_b(u)`$ the quantity averaged to obtain $`T_{n,j}`$ is
 ```math
  -\frac{f_a(x-h)}{f_a(x)^2}\int_0^1 L_a(x-vh)\,dv .
  \tag{4}

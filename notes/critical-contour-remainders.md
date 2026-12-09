@@ -16,7 +16,7 @@ On $`200\le x\le12n`$ use $`r_2=0.658-(\log(12n_0)-c+0.021)/n_0`$, since the log
 
 For $`v\ge12`$ the density is decreasing by convexity of $`w(v)=(a-1+v)\log v+K(v)`$ on $`[12,\infty)`$ and symmetry of $`w(v)+w(t-v)`$. Use $`tp_t(12)/2`$ and the rate $`r_2`$ at $`x=12n`$. Its upper bound after replacing $`t`$ by 235 decreases for $`n\ge n_0`$ since $`a/n_0<12r_2`$. These three contributions times $`n_1`$ total less than $`1.882\cdot10^{-24}`$. This also bounds $`n`$ times the omitted horizontal term of the [normalized contour](beta-right-cutoff.md#centered-fourier-estimates), since $`|\rho R_z(v)|\le1`$ for $`t-v\ge t/2\ge43>2(a-1)`$.
 
-For the converse mean estimate on the retained interval, convexity of $`w`$ and its upper derivative bound yield a lower density $`\phi_a(x)\exp(x(\log x-c-1.66)/n)`$. Use $`x(\log x-c-1.66)\ge-\exp(c+0.66)`$ and $`\int_0^{160} x\phi_a(x)\,dx>11.99`$, the latter by the same tail tangent. Consequently $`n\mathbb E_t[v\,;\,nv\le160]>4`$.
+For the converse mean estimate on the retained interval, convexity of $`w`$ and its upper derivative bound yield a lower density $`\phi_a(x)\exp(x(\log x-c-1.66)/n)`$. Use $`x(\log x-c-1.66)\ge-\exp(c+0.66)`$ and $`\int_0^{160} x\phi_a(x)\,dx>11.99`$, the latter by the same tail tangent. Consequently $`n\mathbb E_t[v\mathbf1_{\{nv\le160\}}]>4`$.
 
 ## Vertical part for the true transform
 
@@ -30,8 +30,7 @@ For $`H`$ first separate $`-c-(a+1)d/2`$. The [model polynomial](../scripts/crit
 ```math
  \begin{split}
  |\log x+H(v)| \le{}&
- \sqrt{(\log160-c-(a+1)d/2)^2+0.45^2}\\
- &+d(6.2)/2-\log(1-6.2/86)
+ \sqrt{(\log160-c-(a+1)d/2)^2+0.45^2}\\  &+d(6.2)/2-\log(1-6.2/86)
  +(a+1)/(2(86-6.2))+0.09874 .
  \end{split}
 ```

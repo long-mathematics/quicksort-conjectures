@@ -27,8 +27,7 @@ One may further require $`C_4(s,y)\le3s^2`$ without changing the equivalence. If
 In raw expectations the simultaneous equations are simply
 ```math
  \begin{aligned}
- B_0 B_2-B_1^2-s B_0^2&=0,\\
- B_0^2 B_3-3B_0B_1B_2+2B_1^3&=0.
+ B_0 B_2-B_1^2-s B_0^2&=0,\\  B_0^2 B_3-3B_0B_1B_2+2B_1^3&=0.
  \end{aligned}
 ```
 The [left](beta-left-curvature.md) and [right](beta-right-curvature.md) tail results supply the extra curvature hypothesis for every $`a>0`$ in the symmetric beta family. The bounded search region can be chosen uniformly on any compact interval of positive parameters. For the entropy scaling $`Y_a`$, the [left-tail argument at zero](beta-left-zero.md) allows the interval to include zero too. Neither theorem asserts that testing finitely many points in that region suffices.
@@ -46,12 +45,12 @@ Indeed differentiation of an expectation under $`Q_{s,y}`$ with respect to $`y`$
 
 There is also a direct link to the polynomial criterion. Write $`r=f'/f`$. Integrating the derivative of $`(x-m)e^{-(x-y)^2/(2s)} f(x)`$ over the line gives
 ```math
- \frac{V}{s}-1=\operatorname{Cov}_{Q_{s,y}}(X,r(X)).
+ \frac{V}{s}-1=\mathrm{Cov}_{Q_{s,y}}(X,r(X)).
  \tag{1}
 ```
 For a log-concave density $`r`$ is nonincreasing and cannot be constant on the entire line. The independent-copy covariance formula and positivity of the weighted density make (1) strictly negative, including when the original curvature has isolated zeros. This proves 1 implies 2, and 2 implies 3 immediately.
 
-Conversely, if log-concavity fails then $`(\log f)''(y)>0`$ somewhere. At this same fixed $`y`$, Gaussian approximation gives $`L_s''(y)>0`$ for small positive $`s`$, so $`V>s`$. As $`s\to\infty`$ the weights converge boundedly to 1 and $`V\to\operatorname{Var}X`$. Continuity gives a solution of $`V=s`$ in between, proving Theorem 1. In particular the Gaussian family detects every violation found by an arbitrary polynomial square.
+Conversely, if log-concavity fails then $`(\log f)''(y)>0`$ somewhere. At this same fixed $`y`$, Gaussian approximation gives $`L_s''(y)>0`$ for small positive $`s`$, so $`V>s`$. As $`s\to\infty`$ the weights converge boundedly to 1 and $`V\to\mathrm{Var}X`$. Continuity gives a solution of $`V=s`$ in between, proving Theorem 1. In particular the Gaussian family detects every violation found by an arbitrary polynomial square.
 
 ## Why a zero third moment can be required
 
@@ -94,9 +93,7 @@ Take $`X=Y_a=\mu_a X_a`$ and any $`b>0`$. This includes the choice $`b=a_*`$ fro
 **Theorem 3.** All the densities for $`0<a\le b`$ are log-concave **if and only if** the following three equations have no solution with $`0<a<b`$, $`s>0`$, $`y\in\mathbb R`$.
 ```math
  \boxed{\begin{aligned}
- V&=s,\\
- C_3&=0,\\
- 2s w(a)\,\partial_a V&=(1+s)w'(a)(C_4-3s^2).
+ V&=s,\\  C_3&=0,\\  2s w(a)\,\partial_a V&=(1+s)w'(a)(C_4-3s^2).
  \end{aligned}}
 ```
 One can again require $`C_4\le3s^2`$. The parameter derivative is taken at fixed $`s,y`$. Any continuously differentiable weight positive in the interior and zero at both ends works.
@@ -114,7 +111,7 @@ extends continuously by zero to both endpoints since the fraction lies in $`[0,1
 ```
 Thus $`V(a,s(a),y_0)-s(a)`$ has a local maximum of zero at $`a_0`$. This argument needs no derivative of $`S`$ and no uniqueness of the contact. At fixed $`a,y`$,
 ```math
- \partial_s V=\frac{\operatorname{Cov}_{Q_{s,y}}((X-m)^2,(X-y)^2)}{2s^2}
+ \partial_s V=\frac{\mathrm{Cov}_{Q_{s,y}}((X-m)^2,(X-y)^2)}{2s^2}
  =\frac{C_4-V^2+2(m-y)C_3}{2s^2}.
 ```
 At the contact $`V=s`$ and $`C_3=0`$. Differentiating at the maximum therefore gives the third equation. Conversely, the first equation alone at any positive variance witnesses failure by Theorem 1.
@@ -172,7 +169,7 @@ For $`b=a_*`$, the [wide-window proof](beta-window.md) rules out the inequality 
 Use $`Z=48Y_a`$ and the [local contact](beta-transition.md) $`(a_*,x_*)`$. Write $`g_s`$ for $`\pi`$ times the density of $`Z`$ smoothed with Gaussian variance $`s`$, allowing $`s=0`$. Let $`D=g_s g_s''-(g_s')^2`$. For $`a>a_*`$ sufficiently close to the threshold, the Gaussian test has a solution near the contact. Its variance satisfies
 ```math
  s_{\rm loc}(a)=c(a-a_*)+o(a-a_*),\qquad
- 0.5303<c<0.5305 .
+ 0.5303 < c<0.5305 .
 ```
 This branch also gives the least variance $`S(a)`$ at which the entire density becomes log-concave, for $`a>a_*`$ sufficiently close. Indeed the [global theorem](critical-saddle.md) gives $`S(a_*)=0`$ and exactly one curvature zero there. The continuity of $`S`$ and the uniform compactness of last-contact positions, proved above, force any sequence of last contacts as $`a\downarrow a_*`$ to tend to $`(0,x_*)`$ in variance and position. Local uniqueness from the implicit function theorem below then gives $`S(a)=s_{\rm loc}(a)`$.
 
